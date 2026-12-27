@@ -109,7 +109,7 @@
     "proj-yatal": {
       "title": "YATAL: Daemon di telemetria Linux per HPC & AI",
       "description": "Daemon di telemetria Linux in Rust (v2.1.4) per il cluster HPC4AI. Separa il polling bloccante dell'hardware dall'esportazione asincrona su rete, con hot path a zero allocazioni, spooling via `io_uring`, collector Redfish/Modbus e prove formali in Bend 2.",
-      "longDescription": "Sviluppato come tesi triennale per il cluster HPC4AI, YATAL (Yet Another Telemetry Agent for Linux) raccoglie telemetria di nodo, GPU e infrastruttura con basso overhead su Linux x86_64 e arm64 (kernel 5.1+ consigliato). Il workspace comprende `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline` e `benches`, unendo interfacce kernel (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) con BMC Redfish REST, PDU Modbus TCP e Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, il profilo con 9 collector (0.20 Hz) e 5 exporter ha registrato in media 53.84 MB RSS (54.88 MB max) e 0.0921% CPU in modalità base, e 63.16 MB RSS (70.55 MB max) e 0.2041% CPU con `redfish`, `pandorafms` e `modbus` attivi. La tesi confronta inoltre jemalloc e mimalloc, mostrando perché il decay purging in background evita l'accumulo persistente della RSS.",
+      "longDescription": "Sviluppato come tesi triennale per il cluster HPC4AI, YATAL (Yet Another Telemetry Agent for Linux) raccoglie telemetria di nodo, GPU e infrastruttura con basso overhead su Linux x86_64 e arm64 (kernel 5.1+ consigliato). Il workspace comprende `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline` e `benches`, unendo interfacce kernel (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) con BMC Redfish REST, PDU Modbus TCP e Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, il profilo con 9 collector (0.20 Hz) e 5 exporter ha registrato in media 53.84 MB RSS (54.88 MB max) e 0.0921% CPU in modalità base, e 63.16 MB RSS (70.55 MB max) e 0.2041% CPU con `redfish`, `pandorafms` e `modbus` attivi. La tesi confronta inoltre jemalloc e mimalloc, mostrando perché il decay purging in background evita l'accumulo persistente della RSS. Il codice sorgente è in una repository privata.",
       "role": "Ingegnere del software di sistema e tesista",
       "duration": "Apr 2026 - Nov 2026",
       "features": [
@@ -134,11 +134,7 @@
         "Fast path lock-free `AtomicBool` per il recovery (22.39 ns mediani riportati nel changelog v2.1.4), spooling WAL spostato su `spawn_blocking`, `HeaderMap` pre-costruiti per `HttpTransport` e cache dei metadati NVML.",
         "Correzioni di sicurezza fino alla v2.1.4 (2026-11-27): refresh 401 serializzato su Redfish, risoluzione DNS Modbus differita al reconnect, limiti finiti sullo schema intero `bmc_power`, salto del cooldown sui 4xx permanenti, validazione config prima del teardown e supporto IPv6.",
         "Suite di benchmark Criterion estesa a 61 casi (nominali, edge, adversarial e fan-out) con `Throughput::Elements`/`Throughput::Bytes`, migrazione a `jiff`/`serde_json`, regole `cargo-deny` (`deny.toml`) e sandbox containerizzate con InfluxDB loopback e systemd opt-in."
-      ],
-      "links": {
-        "thesis": "Documentazione tesi",
-        "benchmarks": "Report benchmark"
-      }
+      ]
     },
     "proj-librbipc": {
       "title": "librbipc: Ring buffer IPC lock-free a memoria condivisa",
@@ -525,7 +521,7 @@
       "description": "Applicazione web per un centro fitness locale (Powerline 2.0), divisa tra sito pubblico e pannello staff per abbonamenti, schede, attrezzature e orari. Realizzata con PHP, MySQL, jQuery e Bulma CSS.",
       "longDescription": "Progetto freelance che ha sostituito i registri cartacei di una palestra locale con un'applicazione PHP e MySQL dedicata a presenze, abbonamenti, schede di allenamento, inventario attrezzature e orari dei corsi. Usa sessioni lato server PHP senza framework pesanti, ospitata su hosting condiviso Apache/Linux (AlterVista). Il codice sorgente è in una repository privata.",
       "role": "Sviluppatore full-stack (Freelance)",
-      "duration": "2022 - 2023",
+      "duration": "Ago 2023 - Mag 2024",
       "features": [
         "Homepage pubblica separata dalla dashboard autenticata per lo staff.",
         "Gestione di abbonamenti attivi, rinnovi e registro presenze.",
@@ -540,8 +536,7 @@
       "implementation": [
         "Password salvate tramite l'API nativa `password_hash` con salt.",
         "Flussi di login separati tra soci e personale.",
-        "Query SQL dirette per il registro presenze e la reportistica amministrativa.",
-        "Nota cronologica: questo progetto non dispone di un repository Git pubblico da cui verificare i timestamp; da confermare manualmente rispetto alla voce esperienza `Powerline 2.0` (Ago 2023 - Mag 2024)."
+        "Query SQL dirette per il registro presenze e la reportistica amministrativa."
       ]
     }
   },

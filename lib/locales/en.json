@@ -109,7 +109,7 @@
     "proj-yatal": {
       "title": "YATAL: Linux Telemetry Daemon for HPC & AI",
       "description": "Linux telemetry daemon in Rust (v2.1.4) built for the HPC4AI cluster. Separates blocking hardware polling from async network export with zero-allocation hot paths, `io_uring` spooling, Redfish/Modbus collectors, and Bend 2 formal proofs.",
-      "longDescription": "Built as my B.Sc. thesis for the HPC4AI cluster, YATAL (Yet Another Telemetry Agent for Linux) collects node health, GPU, and facility metrics with low overhead on Linux x86_64 and arm64 (kernel 5.1+ recommended). The workspace splits into `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline`, and `benches`, combining kernel interfaces (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) with BMC Redfish REST, Modbus TCP PDUs, and Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, the 9-collector (0.20 Hz), 5-exporter profile averaged 53.84 MB RSS (54.88 MB max) and 0.0921% CPU in base mode, or 63.16 MB RSS (70.55 MB max) and 0.2041% CPU with optional `redfish`, `pandorafms`, and `modbus` collectors enabled. The thesis also compares jemalloc and mimalloc, explaining why background decay purging prevents persistent RSS pinning.",
+      "longDescription": "Built as my B.Sc. thesis for the HPC4AI cluster, YATAL (Yet Another Telemetry Agent for Linux) collects node health, GPU, and facility metrics with low overhead on Linux x86_64 and arm64 (kernel 5.1+ recommended). The workspace splits into `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline`, and `benches`, combining kernel interfaces (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) with BMC Redfish REST, Modbus TCP PDUs, and Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, the 9-collector (0.20 Hz), 5-exporter profile averaged 53.84 MB RSS (54.88 MB max) and 0.0921% CPU in base mode, or 63.16 MB RSS (70.55 MB max) and 0.2041% CPU with optional `redfish`, `pandorafms`, and `modbus` collectors enabled. The thesis also compares jemalloc and mimalloc, explaining why background decay purging prevents persistent RSS pinning. Source code is kept in a private repository.",
       "role": "Systems Software Engineer & Thesis Student",
       "duration": "Apr 2026 - Nov 2026",
       "features": [
@@ -134,11 +134,7 @@
         "Lock-free `AtomicBool` recovery fast-path (22.39 ns median reported in v2.1.4 changelog), offloaded WAL disk spooling via `spawn_blocking`, pre-built `HttpTransport` `HeaderMap`s, and cached NVML device metadata.",
         "Security fixes through v2.1.4 (2026-11-27): serialized Redfish 401 refresh, deferred Modbus DNS resolution on reconnect, finite integer-schema bounds on `bmc_power`, permanent 4xx retry cooldown bypass, validated config reloads before teardown, and IPv6 target support.",
         "Criterion benchmark suite expanded to 61 nominal, edge, adversarial, and fan-out cases with `Throughput::Elements` and `Throughput::Bytes`, plus `jiff`/`serde_json` migrations, `cargo-deny` policy (`deny.toml`), and containerized loopback InfluxDB / opt-in systemd sandboxes."
-      ],
-      "links": {
-        "thesis": "Thesis docs",
-        "benchmarks": "Benchmark report"
-      }
+      ]
     },
     "proj-librbipc": {
       "title": "librbipc: Lock-Free Shared-Memory Ring Buffer IPC",
@@ -525,7 +521,7 @@
       "description": "Web application for a local fitness center (Powerline 2.0), split into a public site and a staff dashboard for memberships, training plans, equipment, and schedules. Built with PHP, MySQL, jQuery, and Bulma CSS.",
       "longDescription": "Freelance project replacing paper tracking at a local gym with a PHP and MySQL application covering check-ins, memberships, training plans, equipment inventory, and class scheduling. Uses server-side PHP sessions without a heavy application framework, hosted on Apache/Linux shared hosting (AlterVista). Source code is kept in a private repository.",
       "role": "Full-Stack Developer (Freelance)",
-      "duration": "2022 - 2023",
+      "duration": "Aug 2023 - May 2024",
       "features": [
         "Separate public homepage and authenticated staff administration dashboard.",
         "Membership tracking for active subscriptions, renewals, and attendance logs.",
@@ -540,8 +536,7 @@
       "implementation": [
         "Passwords hashed using PHP's salted `password_hash` API.",
         "Role-separated login flows distinguishing members from gym staff.",
-        "Direct SQL queries driving attendance logs and administrative reporting.",
-        "Note on timeline: this project has no public Git repository to cross-check timestamps against; verify manually against the `Powerline 2.0` experience entry (Aug 2023 - May 2024)."
+        "Direct SQL queries driving attendance logs and administrative reporting."
       ]
     }
   },

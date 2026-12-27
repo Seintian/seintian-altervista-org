@@ -6,8 +6,8 @@ export const projects: ProjectType[] = [
         slug: "yatal",
         titleKey: "projects.proj-yatal.title",
         descriptionKey: "projects.proj-yatal.description",
-        url: "https://github.com/alpha-unito/yatal",
-        repo: "https://github.com/alpha-unito/yatal",
+        url: "",
+        repo: "", // Private repository
         technologies: ["Rust", "Linux Systems", "io_uring", "Tokio", "jemalloc", "InfluxDB"],
         category: "featured",
         origin: "university",
@@ -15,19 +15,7 @@ export const projects: ProjectType[] = [
         isPrivateRepo: true,
         themeColor: "indigo",
         roleKey: "projects.proj-yatal.role",
-        durationKey: "projects.proj-yatal.duration",
-        customLinks: [
-            {
-                labelKey: "projects.proj-yatal.links.thesis",
-                url: "https://github.com/alpha-unito/yatal/tree/main/docs",
-                icon: "document"
-            },
-            {
-                labelKey: "projects.proj-yatal.links.benchmarks",
-                url: "https://github.com/alpha-unito/yatal/blob/main/docs/benchmarks/COMPARISON_REPORT.md",
-                icon: "external"
-            }
-        ]
+        durationKey: "projects.proj-yatal.duration"
     },
     {
         id: "proj-librbipc",
