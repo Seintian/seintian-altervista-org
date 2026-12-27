@@ -22,6 +22,17 @@ export default function ProjectSidebar({ project }: ProjectSidebarProps) {
           </dd>
         </div>
 
+        {project.collaboration && (
+          <div className="py-4">
+            <dt className="font-mono text-xs text-[var(--ink-muted)]">
+              {t("projects.details.collaboration", "Team")}
+            </dt>
+            <dd className="mt-1 font-medium text-[var(--ink)]">
+              {t(`projects.collaboration.${project.collaboration}`, project.collaboration)}
+            </dd>
+          </div>
+        )}
+
         {project.roleKey && (
           <div className="py-4">
             <dt className="font-mono text-xs text-[var(--ink-muted)]">

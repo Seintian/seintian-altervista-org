@@ -17,9 +17,11 @@ export default function ProjectHeader({ project }: ProjectHeaderProps) {
   if (project.origin) {
     metaParts.push(t(`projects.origins.${project.origin}`, project.origin));
   }
-  metaParts.push(
-    t(`projects.categories.${project.category}`, project.category.replace("-", " "))
-  );
+  if (project.collaboration) {
+    metaParts.push(
+      t(`projects.collaboration.${project.collaboration}`, project.collaboration)
+    );
+  }
   if (project.durationKey) {
     metaParts.push(t(project.durationKey));
   }
@@ -68,8 +70,8 @@ export default function ProjectHeader({ project }: ProjectHeaderProps) {
         {formatCodeSpans(t(project.descriptionKey))}
       </p>
 
-      <div className="flex flex-wrap gap-3 pt-2">
-        {project.repo && (
+      <div className="flex flex-wrap items-center gap-3 pt-2">
+        {project.repo && !project.isPrivateRepo && (
           <a
             href={project.repo}
             target="_blank"
@@ -84,22 +86,32 @@ export default function ProjectHeader({ project }: ProjectHeaderProps) {
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
+            className={`inline-flex min-h-[44px] items-center justify-center rounded-sm border px-5 py-2.5 text-sm font-semibold transition-colors ${
+              project.repo && !project.isPrivateRepo
+                ? "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+                : "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
+            }`}
           >
             {t("common.live_demo", "Live site")}
           </a>
         )}
-        {project.customLinks?.map((link, idx) => (
-          <a
-            key={idx}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
-          >
-            {t(link.labelKey)}
-          </a>
-        ))}
+        {!project.isPrivateRepo &&
+          project.customLinks?.map((link, idx) => (
+            <a
+              key={idx}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
+            >
+              {t(link.labelKey)}
+            </a>
+          ))}
+        {project.isPrivateRepo && (
+          <span className="inline-flex min-h-[44px] items-center rounded-sm border border-[var(--rule)] bg-[var(--surface-muted)] px-4 font-mono text-xs text-[var(--ink-muted)]">
+            {t("common.private_repo_detail", "Private repository (source available on request)")}
+          </span>
+        )}
       </div>
     </header>
   );

@@ -4,17 +4,24 @@ import ProjectCard, { ProjectArchiveRow } from "@/components/ProjectCard";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { X } from "lucide-react";
-import { ProjectType } from "@/types/portfolio";
+import { CollaborationType, OriginType, ProjectType } from "@/types/portfolio";
 import { useResonance } from "@/lib/context/ResonanceContext";
 
 interface ProjectsSectionProps {
   projects?: ProjectType[];
 }
 
+type OriginFilter = "all" | OriginType;
+type CollaborationFilter = "all" | CollaborationType;
+
 export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [originFilter, setOriginFilter] = useState<OriginFilter>("all");
+  const [collabFilter, setCollabFilter] = useState<CollaborationFilter>("all");
   const { selectedTech, clearResonance, matchesTech } = useResonance();
+
+  const allProjects = projects ?? [];
 
   const sanitizedQuery = searchQuery
     .slice(0, 100)
@@ -22,37 +29,62 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
     .toLowerCase()
     .trim();
 
-  const filteredProjects =
-    projects?.filter((project) => {
-      if (!sanitizedQuery) return true;
+  const filteredProjects = allProjects.filter((project) => {
+    if (originFilter !== "all" && project.origin !== originFilter) {
+      return false;
+    }
+    if (collabFilter !== "all" && project.collaboration !== collabFilter) {
+      return false;
+    }
+    if (!sanitizedQuery) return true;
 
-      const title = t(project.titleKey).toLowerCase();
-      const description = t(project.descriptionKey).toLowerCase();
-      const technologies = project.technologies.map((tech) => tech.toLowerCase());
-      const category = (project.category || "").toLowerCase();
-      const origin = (project.origin || "").toLowerCase();
+    const title = t(project.titleKey).toLowerCase();
+    const description = t(project.descriptionKey).toLowerCase();
+    const technologies = project.technologies.map((tech) => tech.toLowerCase());
+    const category = (project.category || "").toLowerCase();
+    const origin = (project.origin || "").toLowerCase();
+    const collaboration = (project.collaboration || "").toLowerCase();
 
-      return (
-        title.includes(sanitizedQuery) ||
-        description.includes(sanitizedQuery) ||
-        technologies.some((tech) => tech.includes(sanitizedQuery)) ||
-        category.includes(sanitizedQuery) ||
-        origin.includes(sanitizedQuery)
-      );
-    }) ?? [];
+    return (
+      title.includes(sanitizedQuery) ||
+      description.includes(sanitizedQuery) ||
+      technologies.some((tech) => tech.includes(sanitizedQuery)) ||
+      category.includes(sanitizedQuery) ||
+      origin.includes(sanitizedQuery) ||
+      collaboration.includes(sanitizedQuery)
+    );
+  });
+
+  const originCounts: Record<OriginFilter, number> = {
+    all: allProjects.length,
+    university: allProjects.filter((p) => p.origin === "university").length,
+    personal: allProjects.filter((p) => p.origin === "personal").length,
+    freelance: allProjects.filter((p) => p.origin === "freelance").length,
+  };
 
   const featuredProjects = filteredProjects.filter((p) => p.category === "featured");
-  const archiveProjects = filteredProjects.filter((p) => p.category !== "featured");
-  const matchingCount = projects?.filter((p) => matchesTech(p.technologies)).length || 0;
+  const moreProjects = filteredProjects.filter((p) => p.category !== "featured");
+  const matchingCount = allProjects.filter((p) => matchesTech(p.technologies)).length;
+  const hasFacetFilter = originFilter !== "all" || collabFilter !== "all";
+
+  const resetAllFilters = () => {
+    setSearchQuery("");
+    setOriginFilter("all");
+    setCollabFilter("all");
+    clearResonance();
+  };
+
+  const originOptions: OriginFilter[] = ["all", "university", "personal", "freelance"];
+  const collabOptions: CollaborationFilter[] = ["all", "solo", "group"];
 
   return (
     <section
       id="projects"
       className="scroll-mt-20 border-t border-[var(--rule)] py-12 md:py-16"
     >
-      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mb-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="mb-2 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+          <p className="mb-2 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
             01
           </p>
           <h2 className="mb-2 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight text-[var(--ink)]">
@@ -96,6 +128,81 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
       </div>
 
+      <div className="mb-8 flex flex-col gap-3 border-b border-[var(--rule)] pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div
+          role="group"
+          aria-label={t("projects.filters.origin_label", "Filter by origin")}
+          className="flex flex-wrap gap-2"
+        >
+          {originOptions.map((option) => {
+            const isSelected = originFilter === option;
+            const label =
+              option === "all"
+                ? t("projects.filters.all", "All")
+                : t(`projects.origins.${option}`, option);
+
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setOriginFilter(option)}
+                aria-pressed={isSelected}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border px-3 text-xs font-medium transition-colors sm:min-h-[36px] ${
+                  isSelected
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
+                    : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+                }`}
+              >
+                <span>{label}</span>
+                <span
+                  className={`font-mono tabular-nums ${
+                    isSelected ? "text-[var(--accent-ink)]" : "text-[var(--ink-muted)]"
+                  }`}
+                >
+                  {originCounts[option]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="group"
+            aria-label={t("projects.filters.collab_label", "Filter by team size")}
+            className="flex flex-wrap gap-1.5"
+          >
+            {collabOptions.map((option) => {
+              const isSelected = collabFilter === option;
+              const label =
+                option === "all"
+                  ? t("projects.filters.any_team", "Any team")
+                  : t(`projects.collaboration.${option}`, option);
+
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setCollabFilter(option)}
+                  aria-pressed={isSelected}
+                  className={`inline-flex min-h-[44px] items-center rounded-sm border px-3 text-xs font-medium transition-colors sm:min-h-[36px] ${
+                    isSelected
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "border-[var(--rule)] bg-[var(--surface-muted)] text-[var(--ink)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+            {filteredProjects.length}/{allProjects.length}
+          </p>
+        </div>
+      </div>
+
       {selectedTech && (
         <div
           role="status"
@@ -124,14 +231,11 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
       {filteredProjects.length === 0 ? (
         <div className="rounded-sm border border-[var(--rule)] bg-[var(--surface)] px-5 py-8 text-sm">
           <p className="mb-4 text-[var(--ink)]">
-            {t("projects.empty_state", "No projects match the current search query.")}
+            {t("projects.empty_state", "No projects match the current filter.")}
           </p>
           <button
             type="button"
-            onClick={() => {
-              setSearchQuery("");
-              clearResonance();
-            }}
+            onClick={resetAllFilters}
             className="inline-flex min-h-[44px] items-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface-muted)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg)]"
           >
             {t("common.reset_filters", "Reset filters")}
@@ -141,9 +245,11 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         <div className="space-y-12">
           {featuredProjects.length > 0 && (
             <div>
-              <h3 className="mb-4 font-mono text-xs font-medium text-[var(--ink-muted)]">
-                {t("sections.projects.featured_heading", "Systems & featured work")}
-              </h3>
+              {!hasFacetFilter && (
+                <h3 className="mb-4 font-mono text-xs font-medium text-[var(--ink-muted)]">
+                  {t("sections.projects.featured_heading", "Featured work")}
+                </h3>
+              )}
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {featuredProjects.map((project) => (
                   <ProjectCard
@@ -156,19 +262,23 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     duration={project.durationKey ? t(project.durationKey) : undefined}
                     technologies={project.technologies}
                     origin={project.origin}
+                    collaboration={project.collaboration}
+                    isPrivateRepo={project.isPrivateRepo}
                   />
                 ))}
               </div>
             </div>
           )}
 
-          {archiveProjects.length > 0 && (
+          {moreProjects.length > 0 && (
             <div>
-              <h3 className="mb-2 font-mono text-xs font-medium text-[var(--ink-muted)]">
-                {t("sections.projects.archive_heading", "Coursework & web projects")}
-              </h3>
+              {!hasFacetFilter && (
+                <h3 className="mb-2 font-mono text-xs font-medium text-[var(--ink-muted)]">
+                  {t("sections.projects.archive_heading", "More projects")}
+                </h3>
+              )}
               <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                {archiveProjects.map((project) => (
+                {moreProjects.map((project) => (
                   <ProjectArchiveRow
                     key={project.id}
                     title={t(project.titleKey)}
@@ -179,6 +289,8 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     duration={project.durationKey ? t(project.durationKey) : undefined}
                     technologies={project.technologies}
                     origin={project.origin}
+                    collaboration={project.collaboration}
+                    isPrivateRepo={project.isPrivateRepo}
                   />
                 ))}
               </div>

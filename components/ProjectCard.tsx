@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { formatCodeSpans } from "@/lib/formatText";
 import { useResonance, isTechMatch } from "@/lib/context/ResonanceContext";
+import { CollaborationType, OriginType } from "@/types/portfolio";
 
 interface ProjectItemProps {
   title: string;
@@ -13,7 +14,9 @@ interface ProjectItemProps {
   slug?: string;
   duration?: string;
   technologies: string[];
-  origin?: "university" | "personal" | "freelance";
+  origin?: OriginType;
+  collaboration?: CollaborationType;
+  isPrivateRepo?: boolean;
 }
 
 function TechFilterTag({ tech }: { tech: string }) {
@@ -48,6 +51,8 @@ export default function ProjectCard({
   duration,
   technologies,
   origin,
+  collaboration,
+  isPrivateRepo,
 }: ProjectItemProps) {
   const projectSlug = slug || repo?.split("/").pop();
   const { t } = useTranslation();
@@ -57,6 +62,10 @@ export default function ProjectCard({
   const isAnyTechActive = activeTech !== null;
   const isDimmed = isAnyTechActive && !hasFilterMatch;
   const isHighlighted = isAnyTechActive && hasFilterMatch;
+
+  const metaItems: string[] = [];
+  if (origin) metaItems.push(t(`projects.origins.${origin}`, origin));
+  if (collaboration) metaItems.push(t(`projects.collaboration.${collaboration}`, collaboration));
 
   return (
     <article
@@ -69,7 +78,7 @@ export default function ProjectCard({
       }`}
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
-        <span>{origin ? t(`projects.origins.${origin}`, origin) : ""}</span>
+        <span>{metaItems.join(" · ")}</span>
         {duration && <span className="tabular-nums">{duration}</span>}
       </div>
 
@@ -105,7 +114,7 @@ export default function ProjectCard({
             {t("common.read_notes", "Read project notes")}
           </Link>
         )}
-        {repo && (
+        {repo && !isPrivateRepo && (
           <a
             href={repo}
             target="_blank"
@@ -114,6 +123,11 @@ export default function ProjectCard({
           >
             {t("common.source_code", "Source")}
           </a>
+        )}
+        {isPrivateRepo && (
+          <span className="inline-flex min-h-[36px] items-center font-mono text-xs text-[var(--ink-muted)]">
+            {t("common.private_repo", "Private repo")}
+          </span>
         )}
         {url && (
           <a
@@ -139,6 +153,8 @@ export function ProjectArchiveRow({
   duration,
   technologies,
   origin,
+  collaboration,
+  isPrivateRepo,
 }: ProjectItemProps) {
   const projectSlug = slug || repo?.split("/").pop();
   const { t } = useTranslation();
@@ -149,6 +165,10 @@ export function ProjectArchiveRow({
   const isDimmed = isAnyTechActive && !hasFilterMatch;
   const isHighlighted = isAnyTechActive && hasFilterMatch;
 
+  const metaItems: string[] = [];
+  if (origin) metaItems.push(t(`projects.origins.${origin}`, origin));
+  if (collaboration) metaItems.push(t(`projects.collaboration.${collaboration}`, collaboration));
+
   return (
     <article
       className={`grid grid-cols-1 gap-4 py-5 transition-opacity md:grid-cols-12 md:gap-6 ${
@@ -157,7 +177,7 @@ export function ProjectArchiveRow({
     >
       <div className="flex flex-row flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs text-[var(--ink-muted)] md:col-span-3 md:flex-col md:gap-1">
         {duration && <span className="tabular-nums">{duration}</span>}
-        {origin && <span>{t(`projects.origins.${origin}`, origin)}</span>}
+        {metaItems.length > 0 && <span>{metaItems.join(" · ")}</span>}
       </div>
 
       <div className="min-w-0 md:col-span-9">
@@ -179,7 +199,7 @@ export function ProjectArchiveRow({
             )}
           </h4>
           <div className="flex shrink-0 items-center gap-4 text-xs">
-            {repo && (
+            {repo && !isPrivateRepo && (
               <a
                 href={repo}
                 target="_blank"
@@ -188,6 +208,11 @@ export function ProjectArchiveRow({
               >
                 {t("common.source_code", "Source")}
               </a>
+            )}
+            {isPrivateRepo && (
+              <span className="inline-flex min-h-[32px] items-center font-mono text-[var(--ink-muted)]">
+                {t("common.private_repo", "Private repo")}
+              </span>
             )}
             {url && (
               <a
