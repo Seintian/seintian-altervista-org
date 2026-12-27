@@ -23,6 +23,7 @@ No Google Fonts fetch, no runtime backend, and no client data-fetching library a
 - Client-side text filtering with explicit empty states and reset controls
 - Bilingual UI (EN/IT) with localized CV links and post-hydration language detection
 - Light/dark/system themes and keyboard navigation with `:focus-visible` outlines and `prefers-reduced-motion` support
+- Zero third-party resources on page load, zero HTTP cookies, explicit-only `localStorage` persistence (`i18nextLng`, `theme`), `Referrer-Policy: same-origin`, and a bilingual GDPR notice at `/privacy/`
 
 ## Directory layout
 
@@ -31,6 +32,8 @@ app/
   layout.tsx            # Root shell, Header, Footer, skip link
   globals.css           # Design tokens, base a11y rules, reduced motion
   page.tsx              # Home page sections
+  not-found.tsx         # Custom static 404 page
+  privacy/              # Bilingual GDPR privacy notice (/privacy/)
   [repo]/               # Statically generated project dossier pages
 components/
   project/              # Dossier header, content sections, spec sidebar
