@@ -262,7 +262,8 @@
         "Build CMake (`CMakeLists.txt`, `cmake/`) collegata a `Threads`, `hwloc` (2.0+) e `libnuma` via `pkg-config`, con `-Wall -Wextra`, `-O0 -g` e `compile_commands.json` in Debug, e `-O3 -march=native` con rilevamento LTO/IPO in Release.",
         "Test unitari, di integrazione, `hwloc`, QEMU e User-Mode Linux (UML) in `tests/` (`mcs_lock.c`, `rws_lock.c`, `ring_buffer.c`, `messaging.c`, `balancer.c`), più `docs/TESTING.md` e `docs/Doxyfile.in`.",
         "Documentazione architetturale in `docs/design/` (`memory_layout.md`, `locking_protocol.md`, `topology_mapping.md`) ed esempi C (`01_hello_numa.c`, `02_arena_alloc.c`, `03_topology_query.c`).",
-        "Attività ancora aperte dichiarate in `TODO.md`: audit prestazionale LTO/IPO cross-modulo e verifica del padding contro false sharing."
+        "Attività ancora aperte dichiarate in `TODO.md`: audit prestazionale LTO/IPO cross-modulo e verifica del padding contro false sharing.",
+        "Nota: `include/numakit/numakit.h` e il tag Git dichiarano v0.1.0 mentre `CMakeLists.txt` dichiara VERSION 1.0.0."
       ],
       "links": {
         "testing": "Guida ai test"
@@ -386,6 +387,37 @@
         "`crowdfunding-protocol` compila Solidity 0.8.24 con Hardhat 2.22.17, OpenZeppelin 5.1.0, script `scripts/deploy.ts` e `scripts/seed.ts`, interfacce (`ICrowdfundingFactory.sol`, `ICrowdfundingCampaign.sol`), mock avversariali (`MockFeeToken.sol`, `MaliciousReentrantToken.sol`) e quattro ADR (`ADR-001` fino a `ADR-004`).",
         "La cronologia complessiva copre il periodo 2026-08-25 (`master`) fino al 2026-09-04 (`payment-communities`) e al 2026-10-02 (`crowdfunding-protocol`), con Seintian unico autore."
       ]
+    },
+    "proj-qday": {
+      "title": "AevumCoP: Pagamenti stablecoin protetti e payroll (QDay Aevum)",
+      "description": "Workspace indipendente in Rust (Edition 2024, zero-`unsafe`) e Solidity Foundry (0.8.28) realizzato per QDay Aevum Builder Challenge #1 (Chain ID 44005, `tUSD8`). Implementa Confirmation of Payee, rilevamento address poisoning, escrow protetto, payroll batch atomico e streaming con vesting lineare e cliff.",
+      "longDescription": "Progetto hackathon extracurricolare indipendente (Apache-2.0, 32 commit upstream di Seintian il 2026-12-06, distinto dal corso INF0422) sviluppato per QDay Aevum Builder Challenge #1 (finestra 16 Nov - 11 Dic 2026). Opera su QDay Aevum Testnet (Chain ID 44005 / `0xABE5`) con `tUSD8` canonico (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimali). Unisce quattro crate Rust (`aevum-core`, `aevum-evm`, `aevum-web`, `aevum-cli`), lo smart contract Foundry `AevumCoPVault.sol` e una UI HTML/CSS/JS senza framework protetta da `CSP` stretta via Axum.",
+      "role": "Ingegnere Rust e smart contract (Hackathon)",
+      "duration": "Dic 2026",
+      "features": [
+        "Confirmation of Payee (CoP) e protezione da address poisoning: commitment on-chain `Keccak256(normalized_name:salt)`, confronti a tempo costante `ct_eq_32` e scansione di indirizzi sosia tramite chiavi `u64` compatte (`addr[0..4] || addr[16..20]`).",
+        "Flussi on-chain in `AevumCoPVault.sol`: `registerPayee`, `verifyPayee`, escrow `tUSD8` a due fasi (`createGuardedPayment`, `confirmAndClaim`, `cancelExpired`), `batchGuardedPay` atomico e streaming lineare con cliff (`createStream`, `vestedOf`, `claimableOf`, `claimStream`, `revokeStream`).",
+        "`aevum-core` adattivo all'hardware: allineamento `CachePadded<T>` (128 B su x86_64/aarch64/powerpc64, 64 B su riscv64/s390x), probing runtime `HardwareProfile::detect()` di CPU e cache sysfs Linux e dimensionamento chunk `TuningConfig`.",
+        "Layout Structure-of-Arrays (`PayeeDirectorySoa`, `VestingBatchSoa`, `PayrollBatchSoa`) con decodifica esadecimale branchless SWAR (`ascii_to_nibble`, `decode_hex_fixed`), `matching_edge_nibbles` e aritmetica `u128` in virgola fissa.",
+        "Pipeline witness-carrying (`DraftPayment` -> `VerifiedPayment` -> `AuthorizedPayment` -> `SettledPayment`) priva di `PhantomData` e di campi `Option` morti.",
+        "BFF Axum (`aevum-web`) su `127.0.0.1:8080` con `CSP` (`default-src 'self'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, limite body 512 KiB e rate limiter `ConnectInfo` da 120 req/60s."
+      ],
+      "theory": [
+        "Impacchettare prefisso e suffisso dell'indirizzo in una singola chiave `u64` consente di mantenere da 8 a 16 contatti per linea di cache durante la scansione anti-poisoning.",
+        "Struct witness distinte per ogni stadio rendono non rappresentabile a compile-time un regolamento non verificato o non autorizzato senza campi nullable.",
+        "Il vesting branchless in micro-unità intere garantisce la conservazione (`vested + refunded == total`) senza errori di arrotondamento in virgola mobile.",
+        "Aggiornamenti di stato CEI, guard `nonReentrant`, custom error e wrapper `_safeTransfer`/`_safeTransferFrom` proteggono da reentrancy e token ERC-20 non standard."
+      ],
+      "implementation": [
+        "Workspace Rust (Edition 2024, `rust-version = \"1.88\"`) con `unsafe_code = \"forbid\"`, `unwrap_used = \"deny\"`, `expect_used = \"deny\"`, `panic = \"deny\"`, `todo = \"deny\"`, `unimplemented = \"deny\"` e `indexing_slicing = \"deny\"`.",
+        "Throughput riportato nel README su x86_64 (10 CPU, 32 KiB L1d): 10.000 stream di vesting SoA in 156 us (~15,6 ns/stream) e 10.000 righe batch CoP + policy in 372 us (~37,2 ns/riga).",
+        "`Dockerfile` a 4 stadi (`cargo-chef` + `musl` statico + `gcr.io/distroless/static-debian12:nonroot`, ~13 MB riportati nel README) eseguito come `nonroot` con `--healthcheck` integrato senza dipendenze.",
+        "Suite di verifica locali: 40 funzioni di test Rust, 10 test Foundry Solidity (`AevumCoPVault.t.sol` e fork test live `tUSD8` `AevumCoPVaultFork.t.sol`) e 7 flussi Playwright E2E (`demo-video/scripts/test-ui.mjs`) con 4 verifiche negative HTTP 400."
+      ],
+      "links": {
+        "architecture": "Architettura",
+        "context": "Contesto hackathon"
+      }
     },
     "proj-7": {
       "title": "Libreria Algoritmi e Strutture Dati (C / TDD)",

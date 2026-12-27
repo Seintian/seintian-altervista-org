@@ -262,7 +262,8 @@
         "CMake build (`CMakeLists.txt`, `cmake/`) linking `Threads`, `hwloc` (2.0+), and `libnuma` via `pkg-config`, compiling with `-Wall -Wextra`, `-O0 -g` plus `compile_commands.json` in Debug, and `-O3 -march=native` with conditional LTO/IPO detection in Release.",
         "Unit, integration, `hwloc`, QEMU, and User-Mode Linux (UML) NUMA test harnesses under `tests/` (`mcs_lock.c`, `rws_lock.c`, `ring_buffer.c`, `messaging.c`, `balancer.c`), plus `docs/TESTING.md` and `docs/Doxyfile.in`.",
         "Design documentation under `docs/design/` (`memory_layout.md`, `locking_protocol.md`, `topology_mapping.md`) and runnable C examples (`01_hello_numa.c`, `02_arena_alloc.c`, `03_topology_query.c`).",
-        "Open roadmap items tracked honestly in `TODO.md`: cross-module LTO/IPO performance audit and cache-line padding false-sharing audit."
+        "Open roadmap items tracked honestly in `TODO.md`: cross-module LTO/IPO performance audit and cache-line padding false-sharing audit.",
+        "Note: `include/numakit/numakit.h` and Git tag declare v0.1.0 while `CMakeLists.txt` declares VERSION 1.0.0."
       ],
       "links": {
         "testing": "Testing guide"
@@ -386,6 +387,37 @@
         "`crowdfunding-protocol` compiles Solidity 0.8.24 with Hardhat 2.22.17, OpenZeppelin 5.1.0, deployment/seeding scripts (`scripts/deploy.ts`, `scripts/seed.ts`), interfaces (`ICrowdfundingFactory.sol`, `ICrowdfundingCampaign.sol`), adversarial mocks (`MockFeeToken.sol`, `MaliciousReentrantToken.sol`), and four ADRs (`ADR-001` through `ADR-004`).",
         "Master repo timeline spans 2026-08-25 (`master`) through 2026-09-04 (`payment-communities`) and 2026-10-02 (`crowdfunding-protocol`), all authored by Seintian."
       ]
+    },
+    "proj-qday": {
+      "title": "AevumCoP: Guarded Stablecoin Payments & Payroll (QDay Aevum)",
+      "description": "Independent Rust (Edition 2024, zero-`unsafe`) and Foundry Solidity (0.8.28) workspace built for QDay Aevum Builder Challenge #1 (Chain ID 44005, `tUSD8`). Implements Confirmation of Payee commitments, lookalike address-poisoning detection, guarded escrow, atomic batch payroll, and linear-cliff vesting streams.",
+      "longDescription": "Standalone extracurricular hackathon project (Apache-2.0, 32 upstream commits authored by Seintian on 2026-12-06, distinct from INF0422 coursework) built for QDay Aevum Builder Challenge #1 (build window Nov 16 to Dec 11, 2026). Targets QDay Aevum Testnet (Chain ID 44005 / `0xABE5`) using canonical `tUSD8` (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimals). The workspace combines four Rust crates (`aevum-core`, `aevum-evm`, `aevum-web`, `aevum-cli`), the `AevumCoPVault.sol` Foundry smart contract, and a zero-framework XSS-proof HTML/CSS/JS control panel served by Axum with strict CSP headers.",
+      "role": "Rust & Smart Contract Engineer (Hackathon)",
+      "duration": "Dec 2026",
+      "features": [
+        "Confirmation of Payee (CoP) and address-poisoning guard: on-chain `Keccak256(normalized_name:salt)` commitments, constant-time `ct_eq_32` checks, and packed `u64` edge-key (`addr[0..4] || addr[16..20]`) lookalike scanning.",
+        "On-chain `AevumCoPVault.sol` workflows: `registerPayee`, `verifyPayee`, two-step guarded `tUSD8` escrow (`createGuardedPayment`, `confirmAndClaim`, `cancelExpired`), atomic `batchGuardedPay`, and linear-cliff vesting (`createStream`, `vestedOf`, `claimableOf`, `claimStream`, `revokeStream`).",
+        "Hardware-adaptive `aevum-core`: `CachePadded<T>` alignment (128 B on x86_64/aarch64/powerpc64, 64 B on riscv64/s390x), runtime `HardwareProfile::detect()` probing CPUs and Linux sysfs cache sizes, and `TuningConfig` chunking.",
+        "Data-oriented SoA layouts (`PayeeDirectorySoa`, `VestingBatchSoa`, `PayrollBatchSoa`) with branchless SWAR hex decoding (`ascii_to_nibble`, `decode_hex_fixed`), `matching_edge_nibbles`, and overflow-safe `u128` fixed-point vesting math.",
+        "Witness-carrying payment pipeline (`DraftPayment` -> `VerifiedPayment` -> `AuthorizedPayment` -> `SettledPayment`) without `PhantomData` or dead `Option` fields.",
+        "Axum BFF (`aevum-web`) binding `127.0.0.1:8080` by default with CSP (`default-src 'self'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, 512 KiB body limit, and a 120 req/60s `ConnectInfo` rate limiter."
+      ],
+      "theory": [
+        "Packing address prefix and suffix bytes into a single `u64` edge key places 8 to 16 contacts per cache line for dense lookalike screening against vanity address-poisoning attacks.",
+        "Distinct per-stage witness structs make unverified or unauthorized settlement unrepresentable at compile time without carrying nullable state fields.",
+        "Branchless fixed-point micro-unit vesting preserves conservation (`vested + refunded == total`) across arbitrary cliff and revocation timestamps with zero floating-point rounding drift.",
+        "On-chain CEI state updates, `nonReentrant` guards, custom errors, and low-level `_safeTransfer`/`_safeTransferFrom` wrappers block reentrancy and non-standard ERC-20 return handling."
+      ],
+      "implementation": [
+        "Rust workspace (Edition 2024, `rust-version = \"1.88\"`) enforcing `unsafe_code = \"forbid\"`, `unwrap_used = \"deny\"`, `expect_used = \"deny\"`, `panic = \"deny\"`, `todo = \"deny\"`, `unimplemented = \"deny\"`, and `indexing_slicing = \"deny\"`.",
+        "Reported README throughput on x86_64 (10 CPUs, 32 KiB L1d): 10,000 branchless SoA vesting streams in 156 us (~15.6 ns/stream) and 10,000 SoA CoP plus policy batch rows in 372 us (~37.2 ns/row).",
+        "4-stage `Dockerfile` (`cargo-chef` + static `musl` + `gcr.io/distroless/static-debian12:nonroot`, ~13 MB reported in README) running as `nonroot` with a built-in zero-dependency `--healthcheck` probe.",
+        "Quality checks verified locally: 40 Rust unit/integration test functions, 10 Foundry Solidity tests (`AevumCoPVault.t.sol` and live `tUSD8` fork test `AevumCoPVaultFork.t.sol`), and a 7-flow headless Playwright E2E suite (`demo-video/scripts/test-ui.mjs`) covering 4 negative HTTP 400 guards."
+      ],
+      "links": {
+        "architecture": "Architecture docs",
+        "context": "Hackathon context"
+      }
     },
     "proj-7": {
       "title": "Algorithms & Data Structures Library (C / TDD)",
