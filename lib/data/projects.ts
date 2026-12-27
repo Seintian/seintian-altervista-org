@@ -157,6 +157,24 @@ export const projects: ProjectType[] = [
         themeColor: "red",
         roleKey: "projects.proj-4.role",
         durationKey: "projects.proj-4.duration",
+        screenshots: [
+            {
+                src: "/images/projects/libnumakit/cli-topology.webp",
+                width: 1200,
+                height: 605,
+                altKey: "projects.proj-4.screenshots.topology.alt",
+                captionKey: "projects.proj-4.screenshots.topology.caption",
+                kind: "cli"
+            },
+            {
+                src: "/images/projects/libnumakit/cli-integration.webp",
+                width: 1200,
+                height: 820,
+                altKey: "projects.proj-4.screenshots.integration.alt",
+                captionKey: "projects.proj-4.screenshots.integration.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-4.links.testing",

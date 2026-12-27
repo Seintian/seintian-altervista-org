@@ -289,6 +289,16 @@
       ],
       "links": {
         "testing": "Testing guide"
+      },
+      "screenshots": {
+        "topology": {
+          "alt": "libnumakit example binaries reporting 1 NUMA node, 10 CPUs, 1 MB arena allocation, and distance matrix",
+          "caption": "Built with `hwloc 2.12.0` and `libnuma 2.0.19`: running `01_hello_numa`, `02_arena_alloc` (1,048,576-byte node-0 arena), and `03_topology_query` on WSL."
+        },
+        "integration": {
+          "alt": "libnumakit integration suite passing topology, pinning, and messaging checks with single-node skips",
+          "caption": "Output of `nkit_integration_tests all`: topology, core/node pinning, and 2,000/2,000 node-0 messages pass; multi-node routing and migration tests skip cleanly on a 1-node host."
+        }
       }
     },
     "proj-5": {
@@ -375,8 +385,8 @@
         "One-second hardware polling via `LibreHardwareMonitorLib` (0.9.6) covering CPU load, NVIDIA/AMD/Intel GPU load, available RAM, per-drive disk speeds/utilization, and network upload/download throughput.",
         "Click-through ghost mode allowing pointer input to pass directly to games and desktop applications beneath the overlay.",
         "Adaptive visibility detecting Steam Overlay (`gameoverlayui64.exe`), paired with manual global toggle hotkey `Alt + Shift + H`.",
-        "Dynamic readability sampling pixels beneath the overlay 60 times per second to flip text between bright green (dark backgrounds) and dark grey (light backgrounds).",
-        "Multi-monitor switching from the system tray icon, automatic Windows Startup registration, and persistent settings stored at `%AppData%\\WinHUD\\config.json`."
+        "Dynamic readability sampling pixels beneath the overlay every 500ms (`BackgroundAnalyzer` in v0.4.0) to flip text between bright green (`#00FF00`, dark backgrounds) and dark grey (`#1E1E1E`, light backgrounds).",
+        "Multi-monitor switching from the system tray icon and persistent settings stored at `%AppData%\\WinHUD\\config.json` (`StartupManager.EnsureAppRunsAtStartup()` is present in source but not invoked in v0.4.0)."
       ],
       "theory": [
         "Non-activating click-through window styles keep the overlay visible above full-screen/borderless apps without stealing keyboard or mouse focus.",

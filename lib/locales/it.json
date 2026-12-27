@@ -289,6 +289,16 @@
       ],
       "links": {
         "testing": "Guida ai test"
+      },
+      "screenshots": {
+        "topology": {
+          "alt": "Esempi libnumakit che rilevano 1 nodo NUMA, 10 CPU, allocazione arena da 1 MB e matrice delle distanze",
+          "caption": "Compilato con `hwloc 2.12.0` e `libnuma 2.0.19`: esecuzione di `01_hello_numa`, `02_arena_alloc` (arena da 1.048.576 byte su nodo 0) e `03_topology_query` su WSL."
+        },
+        "integration": {
+          "alt": "Suite di integrazione libnumakit con test topologia, pinning e messaggistica superati e skip su nodo singolo",
+          "caption": "Output di `nkit_integration_tests all`: superati topologia, pinning core/nodo e 2.000/2.000 messaggi su nodo 0; test routing multi-nodo e migrazione saltati su host a 1 nodo."
+        }
       }
     },
     "proj-5": {
@@ -375,8 +385,8 @@
         "Campionamento al secondo tramite `LibreHardwareMonitorLib` (0.9.6) per CPU, GPU NVIDIA/AMD/Intel, RAM libera, velocità/carico per disco e banda di rete.",
         "Modalità ghost click-through che lascia passare gli input del mouse verso giochi e applicazioni sottostanti.",
         "Visibilità adattiva con rilevazione dello Steam Overlay (`gameoverlayui64.exe`) e scorciatoia globale `Alt + Shift + H`.",
-        "Contrasto dinamico: campiona i pixel sottostanti 60 volte al secondo alternando testo verde brillante (sfondi scuri) e grigio scuro (sfondi chiari).",
-        "Spostamento multi-monitor dalla tray icon, avvio automatico con Windows e configurazione salvata in `%AppData%\\WinHUD\\config.json`."
+        "Contrasto dinamico: campiona i pixel sottostanti ogni 500ms (`BackgroundAnalyzer` in v0.4.0) alternando testo verde brillante (`#00FF00`, sfondi scuri) e grigio scuro (`#1E1E1E`, sfondi chiari).",
+        "Spostamento multi-monitor dalla tray icon e configurazione salvata in `%AppData%\\WinHUD\\config.json` (`StartupManager.EnsureAppRunsAtStartup()` è presente nei sorgenti ma non richiamato nella v0.4.0)."
       ],
       "theory": [
         "Stili finestra click-through non attivanti mantengono visibile l'overlay sopra giochi a schermo intero o borderless senza rubare focus.",

@@ -13,7 +13,7 @@ export function formatCodeSpans(text: string): React.ReactNode {
       return (
         <code
           key={index}
-          className="rounded-sm border border-[var(--rule)] bg-[var(--surface-muted)] px-1 py-0.5 font-mono text-[0.86em] text-[var(--ink)]"
+          className="rounded-sm border border-[var(--rule)] bg-[var(--surface-muted)] px-1 py-0.5 font-mono text-[0.86em] text-[var(--ink)] [overflow-wrap:anywhere]"
         >
           {code}
         </code>
