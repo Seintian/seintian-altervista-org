@@ -11,6 +11,8 @@ export const projects: ProjectType[] = [
         technologies: ["Rust", "Linux Systems", "io_uring", "Tokio", "jemalloc", "InfluxDB"],
         category: "featured",
         origin: "university",
+        collaboration: "solo",
+        isPrivateRepo: true,
         themeColor: "indigo",
         roleKey: "projects.proj-yatal.role",
         durationKey: "projects.proj-yatal.duration",
@@ -37,18 +39,19 @@ export const projects: ProjectType[] = [
         technologies: ["C23", "Linux Systems", "Shared Memory", "Lock-Free", "Futex", "AVX2 / SIMD"],
         category: "featured",
         origin: "personal",
+        collaboration: "solo",
         themeColor: "cyan",
         roleKey: "projects.proj-librbipc.role",
         durationKey: "projects.proj-librbipc.duration",
         customLinks: [
             {
                 labelKey: "projects.proj-librbipc.links.readme",
-                url: "https://github.com/Seintian/librbipc/blob/main/README.md",
+                url: "https://github.com/Seintian/librbipc/blob/main/ARCHITECTURE.md",
                 icon: "document"
             },
             {
                 labelKey: "projects.proj-librbipc.links.benchmarks",
-                url: "https://github.com/Seintian/librbipc/tree/main/benchmarks",
+                url: "https://github.com/Seintian/librbipc/blob/main/BENCHMARKS.md",
                 icon: "external"
             }
         ]
@@ -63,6 +66,7 @@ export const projects: ProjectType[] = [
         technologies: ["C", "CMake", "NUMA", "IPC"],
         category: "featured",
         origin: "personal",
+        collaboration: "solo",
         themeColor: "red",
         roleKey: "projects.proj-4.role",
         durationKey: "projects.proj-4.duration"
@@ -77,6 +81,7 @@ export const projects: ProjectType[] = [
         technologies: ["Java", "Compilers", "JVM", "Parsers"],
         category: "featured",
         origin: "university",
+        collaboration: "group",
         themeColor: "purple",
         roleKey: "projects.proj-5.role",
         durationKey: "projects.proj-5.duration",
@@ -103,6 +108,7 @@ export const projects: ProjectType[] = [
         technologies: ["C", "POSIX", "IPC", "Multithreading", "Makefile"],
         category: "featured",
         origin: "university",
+        collaboration: "group",
         themeColor: "indigo",
         roleKey: "projects.proj-6.role",
         durationKey: "projects.proj-6.duration"
@@ -117,6 +123,7 @@ export const projects: ProjectType[] = [
         technologies: ["C#", ".NET 10", "WPF"],
         category: "featured",
         origin: "personal",
+        collaboration: "solo",
         themeColor: "slate",
         roleKey: "projects.proj-3.role",
         durationKey: "projects.proj-3.duration"
@@ -131,6 +138,7 @@ export const projects: ProjectType[] = [
         technologies: ["C", "TDD", "Algorithms", "Data Structs"],
         category: "core-cs",
         origin: "university",
+        collaboration: "group",
         themeColor: "cyan",
         roleKey: "projects.proj-7.role",
         durationKey: "projects.proj-7.duration"
@@ -145,6 +153,7 @@ export const projects: ProjectType[] = [
         technologies: ["Java", "Spring Boot", "React", "Docker", "PostgreSQL"],
         category: "core-cs",
         origin: "university",
+        collaboration: "solo",
         themeColor: "emerald",
         roleKey: "projects.proj-1.role",
         durationKey: "projects.proj-1.duration",
@@ -166,6 +175,7 @@ export const projects: ProjectType[] = [
         technologies: ["React", "TypeScript", "Vite", "Bootstrap", "UX/UI Design"],
         category: "core-cs",
         origin: "university",
+        collaboration: "group",
         themeColor: "blue",
         roleKey: "projects.proj-2.role",
         durationKey: "projects.proj-2.duration"
@@ -180,6 +190,7 @@ export const projects: ProjectType[] = [
         technologies: ["Python", "Pandas", "PyArrow", "Jupyter", "Data Analysis"],
         category: "core-cs",
         origin: "university",
+        collaboration: "group",
         themeColor: "amber",
         roleKey: "projects.proj-8.role",
         durationKey: "projects.proj-8.duration"
@@ -194,6 +205,8 @@ export const projects: ProjectType[] = [
         technologies: ["Vanilla PHP", "MySQL", "jQuery", "Bulma CSS", "Session API"],
         category: "web",
         origin: "freelance",
+        collaboration: "solo",
+        isPrivateRepo: true,
         themeColor: "rose",
         roleKey: "projects.proj-gym.role",
         durationKey: "projects.proj-gym.duration"

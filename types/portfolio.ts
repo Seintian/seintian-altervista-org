@@ -1,5 +1,7 @@
 export type OriginType = "university" | "personal" | "freelance";
 
+export type CollaborationType = "solo" | "group";
+
 export type ThemeColor =
     | "blue"
     | "emerald"
@@ -27,6 +29,8 @@ export interface ProjectType {
     technologies: string[];
     category: "featured" | "core-cs" | "web" | string;
     origin?: OriginType;
+    collaboration?: CollaborationType;
+    isPrivateRepo?: boolean;
     coverImage?: string;
     themeColor?: ThemeColor;
     roleKey?: string;
