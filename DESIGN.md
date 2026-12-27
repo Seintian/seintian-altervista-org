@@ -1,64 +1,102 @@
 # Design Direction: Christian Santarelli Portfolio
 
-> Proposed direction written during the anti-slop redesign (no pre-existing `DESIGN.md` was present in the repository). Adjust any field here to steer future UI changes.
+> Updated with live `antislop-pixel` reference measurements (2026-12-27). The current live CSS still implements the interim Warm Paper serif theme documented under **Current Implementation**; the **Measured Reference Direction** below is ready for confirmation before rebuilding visuals.
 
 ## Identity & Tone
 
-Personal systems-engineering portfolio and technical project archive for tech leads, systems engineers, and technical recruiters. Grounded in an editorial monograph and engineering field-notes aesthetic inspired by technical journals (calm typography, hairline rules, honest evidence), not dark-neon SaaS templates.
+Personal systems-engineering portfolio and technical project archive for tech leads, systems engineers, and technical recruiters.
 
-- **Design Read:** Personal systems-engineering portfolio and technical dossier for tech leads and recruiters, in a calm editorial monograph style.
-- **Dial:** `ENERGY 1 / RHYTHM 2 / MOTION 1`
+- **Design Read:** Personal systems-engineering archive and technical dossier site, shifting from calm editorial serif toward a sharper, high-contrast systems publication inspired by working Rust/systems engineers.
+- **Target Dial (Reference Direction):** `ENERGY 2 / RHYTHM 3 / MOTION 1`
+- **Current Live Dial:** `ENERGY 1 / RHYTHM 2 / MOTION 1`
 
-## Palette (2 neutral cores + 1 accent)
+## Reference Candidates Evaluated (`antislop-pixel`)
 
-All text pairings verified at >= 4.5:1 (WCAG AA) and interactive borders verified at >= 3.0:1 using `contrast-check.py`.
-
-| Role | Light (Warm Paper) | Dark (Matte Graphite) | Purpose |
+| Candidate | Status | Viewport Captured | What It Contributes / Why Chosen or Rejected |
 | --- | --- | --- | --- |
-| `--bg` | `#F7F6F2` | `#111315` | Page canvas |
-| `--surface` | `#FFFFFF` | `#191C20` | Primary elevated card/control fill |
-| `--surface-muted` | `#EEEDE7` | `#22262C` | Code spans, subtle tag fills, hover wash |
-| `--ink` | `#17191C` | `#F0EEE9` | Primary headings and body text |
-| `--ink-muted` | `#4E555E` | `#A8B0BA` | Metadata, secondary copy, labels |
-| `--rule` | `#DAD7CE` | `#2B3036` | Decorative hairline dividers |
-| `--border-strong` | `#747067` | `#6A737E` | Interactive control borders (3:1+ non-text contrast) |
-| `--accent` | `#1B4D7A` | `#7CB2E8` | Single deliberate accent: active filters, links, primary CTA, focus ring |
-| `--accent-hover` | `#153E63` | `#98C4EE` | Hover state for primary CTA and links |
-| `--accent-ink` | `#FFFFFF` | `#111315` | Foreground text on `--accent` fill |
+| `https://fasterthanli.me` | **Primary** | `1520x848` (`3598px` full, dsf `1.25`, 331 elements) | Crisp white canvas anchored by dark `#161a2b` header/footer bands, saturated cobalt `#2454cf` accent, left-date article index, compact 3-up active projects strip, and grounded `6px-8px` radii. Fits a low-level Rust/C systems archive. |
+| `https://rauno.me` | Rejected (secondary craft note only) | `1520x848` (`6056px` full, dsf `1.25`, 187 elements) | Experimental infinite canvas (`#ededed` + `#ffff02`, `85px` body / `720px` `h3` measured). Great micro-interaction craft, unsuitable as a readable structured project dossier. |
 
-## Typography (offline-safe, zero network fetch)
+## Measured Reference Tokens (`https://fasterthanli.me`)
 
-- **Display / Headings (`--font-serif`):** `"Iowan Old Style", "Bitstream Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif`
-  - Gives academic/technical-paper character without depending on Google Fonts or default sans clichés.
-- **Body / UI (`--font-sans`):** `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
-  - Fast native legibility across Linux, macOS, and Windows.
-- **Technical / Indices / Dates (`--font-mono`):** `ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace`
-  - Used strictly for section indices (`01` to `04`), tabular dates, code identifiers, and repo metadata.
+Extracted strictly by `antislop-pixel` `capture.py` + `spec.py` (unmeasured properties omitted):
 
-## Layout & Rhythm
+```css
+:root {
+  --color-bg: #ffffff;
+  --color-surface-1: #000000;
+  --color-surface-2: #2454cf;
+  --color-surface-3: #161a2b;
+  --color-surface-4: rgba(255, 255, 255, 0.07);
+  --color-surface-5: #f3f5fa;
+  --color-text: #1a1a1e;
+  --color-text-2: #636363;
+  --color-text-3: #16171c;
+  --color-text-4: #2454cf;
+  --color-border: #e2e8f0;
+  --color-border-2: #161a2b;
+  --color-border-3: #e3e7f0;
+  --color-accent: #2454cf;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-display: Jost, Futura, sans-serif;
+  --text-h1: 65.2467px;
+  --text-h2: 25.9504px;
+  --text-h3: 17.7946px;
+  --text-body: 12.6045px;
+  --leading-body: 21.1755px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --space-gap-1: 4.44864px;
+  --space-gap-2: 6.67296px;
+  --space-gap-3: 8.15584px;
+  --space-gap-4: 14.8288px;
+  --space-gap-5: 16.3117px;
+  --shadow-1: rgba(0, 0, 0, 0.12) 0px 1px 2px 0px, rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset;
+}
+```
 
-- Single-column container (`max-w-5xl`), generous vertical spacing between numbered sections (`01 Selected Projects`, `02 Experience`, `03 Technical Skills`, `04 Education & Certifications`).
-- **Compositional breaks (RHYTHM 2):**
-  - Hero: asymmetric split (intro + actions on left, compact factual index on right).
-  - Projects: featured systems projects in a 2-column ruled grid; coursework and web archive in a flatter compact row list below.
-  - Experience: single-column tabular ledger with date column beside description column.
-  - Skills: category-by-row specification index with plain-text proficiency legend and toggleable cross-filtering.
-  - Education: ruled academic entries with a left-accented thesis block linking to `/yatal`.
-  - Project dossier pages (`/[repo]`): clean editorial reading column beside a sticky `<dl>` metadata rail, ending with previous/next dossier links.
+### Measured Font Stack & GDPR Adaptation
 
-## Radii, Elevation & Motion
+- Reference loads `Figtree (300 900)`, `Source Sans 3 (200 900)`, and `Jost (100 900)`.
+- **GDPR constraint:** This portfolio makes zero third-party requests on page load. If adopting this direction, either self-host subsetted WOFF2 files for `Jost` / `Source Sans 3` (matching `fasterthanli.me`'s approach) or pair local system geometric sans (`Futura`, `"Avenir Next"`, `system-ui`) with system monospace (`ui-monospace`). Never load Google Fonts from a CDN.
 
-- **Radii:** restrained (`4px` to `6px` for controls, cards, and tags). No pill-shaped everything; no `rounded-3xl` boxes.
-- **Elevation:** flat surfaces separated by `1px` hairline rules. No ambient card shadows, no glassmorphism, no colored glows, no background grids.
-- **Motion (`MOTION 1`):** color, border, and underline transitions only. No `animate-pulse`, no scroll-linked lines, no 3D card tilts, no cursor spotlights, no hover scaling. Respects `prefers-reduced-motion: reduce`.
+### Reference Layout Rhythm (`RHYTHM 3`)
 
-## Identity Motif
+- **Dark structural masthead (`#161a2b`)** framing stark white reading space (`#ffffff`).
+- **Large left-aligned intro** + compact primary link bar (no boxed spec-sheet clutter).
+- **Featured lead card** (latest/flagship thesis or systems release, single `#2454cf` CTA).
+- **Date-indexed compact archive table** (`MMM DD, YYYY` | bold title + concise 1-2 line summary | key tag/metric).
+- **Compact active-work shelf** (3-up or 2-up low-chrome project blocks separated by `#e3e7f0` hairlines).
+- **Dark structured footer (`#161a2b`)** holding direct external links and privacy link.
 
-- Numbered monospace section indices (`01` to `04`) paired with hairline rules and serif display headings, repeated consistently across the landing page and project dossier pages.
+## Current Implementation (Active Until Rebuild Confirmed)
+
+All text pairings currently in `app/globals.css` are verified >= 4.5:1 (WCAG AA) and interactive borders >= 3.0:1:
+
+| Role | Light (Warm Paper) | Dark (Matte Graphite) |
+| --- | --- | --- |
+| `--bg` | `#F7F6F2` | `#111315` |
+| `--surface` | `#FFFFFF` | `#191C20` |
+| `--surface-muted` | `#EEEDE7` | `#22262C` |
+| `--ink` | `#17191C` | `#F0EEE9` |
+| `--ink-muted` | `#4E555E` | `#A8B0BA` |
+| `--rule` | `#DAD7CE` | `#2B3036` |
+| `--border-strong` | `#747067` | `#6A737E` |
+| `--accent` | `#1B4D7A` | `#7CB2E8` |
+| `--accent-hover` | `#153E63` | `#98C4EE` |
+| `--accent-ink` | `#FFFFFF` | `#111315` |
+
+## Cross-Repo Differentiation
+
+| Repo | Reference Source | Canvas & Accent | Radius & Elevation | Dial |
+| --- | --- | --- | --- | --- |
+| `seintian-altervista-org` | `fasterthanli.me` | `#ffffff` + `#161a2b` bands + `#2454cf` | `6px-8px`, flat + subtle 1px inset | `ENERGY 2 / RHYTHM 3 / MOTION 1` |
+| `crowdfunding-protocol` | `juicebox.money` (+ `opencollective.com`) | `#fff7e8` warm cream + `#4864c8` | `8px-12px`, soft `0 6px 10px` card lift | `ENERGY 2 / RHYTHM 2 / MOTION 1` |
+| `qday-aevum` | `moderntreasury.com` (+ `tigerbeetle.com` dark) | `#ffffff` / `#f8f5f4` + `#151515` + `#29735c`/`#bae0cf` | `2px-4px`, inset `1px` crisp rings | `ENERGY 2 / RHYTHM 3 / MOTION 1` |
 
 ## Rules & Constraints
 
-- No rainbow origin/category color palettes; distinguish origins (`University`, `Personal`, `Freelance`) with plain text labels.
-- No fake metrics, placeholder stats, or buzzwords; every claim reflects the repository's real source data.
-- Both Light and Dark modes remain fully functional via the header toggle (respecting system preference by default).
-- Every interactive control stays keyboard-operable with a high-contrast `:focus-visible` ring and at least a 44px touch target on mobile.
+- Zero external network requests on load, zero HTTP cookies, explicit-only `localStorage`.
+- Both Light and Dark modes remain functional, accessible, and WCAG AA verified.
+- Keep copy human and direct: let metadata chips carry origin/date/team info instead of repeating course names or raw git commit counts inside every paragraph.
