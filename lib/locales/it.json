@@ -319,7 +319,17 @@
         "grammar": "Grammatica",
         "study": "Materiale di studio"
       },
-      "implementation_last": "Cronologia autori: i miei contributi si fermano al 2026-01-23, seguiti da due fix su `CodeGenerator`/`exprlistp` di ItsGio2003 il 2026-02-14."
+      "implementation_last": "Cronologia autori: i miei contributi si fermano al 2026-01-23, seguiti da due fix su `CodeGenerator`/`exprlistp` di ItsGio2003 il 2026-02-14.",
+      "screenshots": {
+        "parser": {
+          "alt": "Output CLI del parser LL(1) su input validi, errore lessicale ed errore sintattico",
+          "caption": "Esecuzione di `exercises.ex3.part2.Parser` su OpenJDK 21.0.13.1: accetta `input.lft` (`Input OK`), segnala `@` in `lex_error.lft` e `]` mancante in `synt_error.lft`."
+        },
+        "translator": {
+          "alt": "Output CLI del traduttore che compila logic_test.lft in assembly Jasmin Output.j",
+          "caption": "Esecuzione di `exercises.ex4.part2.Translator` su `logic_test.lft` (47 token letti) con estratto delle righe 30-52 e 70-71 del file Jasmin `Output.j` da 77 righe."
+        }
+      }
     },
     "proj-6": {
       "title": "Simulazione Sistemi Operativi POSIX",
@@ -377,7 +387,17 @@
         "Struttura tipo MVVM sotto `WinHUD/` (`Core/`, `Models/`, `Services/`, `ViewModels/`, `Views/`, `assets/`), target `net10.0-windows` con `<Nullable>enable</Nullable>` e `<EnableWindowsTargeting>true</EnableWindowsTargeting>`.",
         "Logging strutturato su file tramite `Serilog` (4.2.0) e `Serilog.Sinks.File` (6.0.0), con soppressione esplicita dei finalizzatori GC in `PerformanceMonitor` e `TrayService`.",
         "Makefile che legge `<Version>` da `WinHUD/WinHUD.csproj` e genera pacchetti self-contained single-file `win-x64` (`PublishSingleFile=true`, `PublishReadyToRun=true`, `IncludeNativeLibrariesForSelfExtract=true`) in `.exe`, `.zip` e `.tar.gz`."
-      ]
+      ],
+      "screenshots": {
+        "dark": {
+          "alt": "Overlay WinHUD v0.4.0 attivo con letture CPU, RAM, GPU, disco e rete in verde brillante su sfondo scuro",
+          "caption": "Overlay `WinHUD` v0.4.0 in esecuzione su Windows con `Mode: ForceShow` su sfondo scuro `#0f121d`: `BackgroundAnalyzer` imposta il testo in verde brillante (`#00FF00`)."
+        },
+        "light": {
+          "alt": "Overlay WinHUD v0.4.0 attivo con letture CPU, RAM, GPU, disco e rete in grigio scuro su sfondo chiaro",
+          "caption": "Stessa sessione `WinHUD` v0.4.0 su sfondo chiaro `#f3f5fa`: `BackgroundAnalyzer` imposta il testo in grigio scuro (`#1E1E1E`)."
+        }
+      }
     },
     "proj-blockchain": {
       "title": "Blockchain e Sistemi Decentralizzati",

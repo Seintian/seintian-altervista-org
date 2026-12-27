@@ -179,6 +179,24 @@ export const projects: ProjectType[] = [
         themeColor: "purple",
         roleKey: "projects.proj-5.role",
         durationKey: "projects.proj-5.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-formal-languages-and-compilers-25-26/cli-parser.webp",
+                width: 1200,
+                height: 648,
+                altKey: "projects.proj-5.screenshots.parser.alt",
+                captionKey: "projects.proj-5.screenshots.parser.caption",
+                kind: "cli"
+            },
+            {
+                src: "/images/projects/unito-formal-languages-and-compilers-25-26/cli-translator.webp",
+                width: 1200,
+                height: 950,
+                altKey: "projects.proj-5.screenshots.translator.alt",
+                captionKey: "projects.proj-5.screenshots.translator.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-5.links.grammar",
@@ -237,7 +255,23 @@ export const projects: ProjectType[] = [
         collaboration: "solo",
         themeColor: "slate",
         roleKey: "projects.proj-3.role",
-        durationKey: "projects.proj-3.duration"
+        durationKey: "projects.proj-3.duration",
+        screenshots: [
+            {
+                src: "/images/projects/WinHUD/overlay-dark.webp",
+                width: 460,
+                height: 204,
+                altKey: "projects.proj-3.screenshots.dark.alt",
+                captionKey: "projects.proj-3.screenshots.dark.caption"
+            },
+            {
+                src: "/images/projects/WinHUD/overlay-light.webp",
+                width: 460,
+                height: 204,
+                altKey: "projects.proj-3.screenshots.light.alt",
+                captionKey: "projects.proj-3.screenshots.light.caption"
+            }
+        ]
     },
     {
         id: "proj-blockchain",
