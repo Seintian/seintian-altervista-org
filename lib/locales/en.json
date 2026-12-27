@@ -325,12 +325,12 @@
     },
     "proj-8": {
       "title": "Anime Dataset Analysis (HCI)",
-      "description": "Python ETL and analysis pipeline (Pandas, PyArrow, Jupyter) over more than 130M rows covering anime titles, characters, voice actors, and user ratings.",
-      "longDescription": "End-to-end data pipeline built in Python and JupyterLab for an HCI data storytelling course project. Converts raw CSV files covering over 130 million records into Parquet, cleans anomalies, and produces static and geospatial charts exploring trends over time.",
+      "description": "Python data pipeline (Pandas, PyArrow, Jupyter) for extracting, cleaning, and analyzing more than 130M rows covering anime titles, characters, voice actors, and user ratings.",
+      "longDescription": "End-to-end ETL (Extract, Transform, Load) and analysis pipeline built in Python and JupyterLab for an HCI data storytelling course project. Converts raw CSV files covering over 130 million records into Parquet, cleans anomalies, and produces static and geospatial charts exploring trends over time.",
       "role": "Data Analyst",
       "duration": "Dec 2025 - Feb 2026",
       "features": [
-        "ETL pipeline converting raw CSV exports into columnar Parquet files.",
+        "ETL (Extract, Transform, Load) pipeline converting raw CSV exports into columnar Parquet files.",
         "Exploratory analysis identifying temporal shifts and outliers across the catalog.",
         "Multi-dimensional static plots built with Matplotlib and Seaborn.",
         "Interactive maps built with Geopandas and Folium."
