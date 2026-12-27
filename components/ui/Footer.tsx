@@ -17,7 +17,7 @@ export default function Footer() {
             Christian Santarelli
           </p>
           <p className="text-xs text-[var(--ink-muted)]">
-            {t("common.footer_note", "Turin, Italy. Static site exported with Next.js.")}
+            {t("common.footer_note", "Turin, Italy")}
           </p>
         </div>
 
