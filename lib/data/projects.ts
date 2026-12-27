@@ -166,11 +166,11 @@ export const projects: ProjectType[] = [
     },
     {
         id: "proj-6",
-        slug: "unito-operative-systems-24-25",
+        slug: "unito-operating-systems-24-25",
         titleKey: "projects.proj-6.title",
         descriptionKey: "projects.proj-6.description",
         url: "",
-        repo: "https://github.com/Seintian/unito-operative-systems-24-25",
+        repo: "https://github.com/Seintian/unito-operating-systems-24-25",
         technologies: ["C", "POSIX", "IPC", "Multithreading", "Makefile"],
         category: "featured",
         origin: "university",
@@ -181,7 +181,7 @@ export const projects: ProjectType[] = [
         customLinks: [
             {
                 labelKey: "projects.proj-6.links.design",
-                url: "https://github.com/Seintian/unito-operative-systems-24-25/blob/main/app/docs/design_report.md",
+                url: "https://github.com/Seintian/unito-operating-systems-24-25/blob/main/app/docs/design_report.md",
                 icon: "document"
             }
         ]
