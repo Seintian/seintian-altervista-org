@@ -19,6 +19,18 @@ export interface CustomLink {
     icon?: "document" | "video" | "link" | "external";
 }
 
+export interface SubProjectRef {
+    id: string;
+    titleKey: string;
+    descriptionKey: string;
+    repo: string;
+    url?: string;
+    durationKey?: string;
+    collaboration?: CollaborationType;
+    technologies: string[];
+    customLinks?: CustomLink[];
+}
+
 export interface ProjectType {
     id: string;
     slug?: string;
@@ -36,6 +48,7 @@ export interface ProjectType {
     roleKey?: string;
     durationKey?: string;
     customLinks?: CustomLink[];
+    subprojects?: SubProjectRef[];
 }
 
 export type SkillTier = "advanced" | "proficient" | "familiar";
