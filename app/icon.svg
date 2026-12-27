@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="56" fill="#f8fafc"/>
-  
-  <text x="28" y="195" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="160" fill="#2563eb">S</text>
-  
-  <path d="M 138 210 L 188 46 L 228 46 L 178 210 Z" fill="#0f172a"/>
+  <rect width="256" height="256" rx="24" fill="#f7f6f2" />
+  <text x="28" y="194" font-family="Georgia, serif" font-weight="700" font-size="164" fill="#1b4d7a">S</text>
+  <path d="M 142 208 L 188 48 L 222 48 L 176 208 Z" fill="#17191c" />
 </svg>
