@@ -73,10 +73,10 @@
     "resonance_reset": "Clear filter",
     "details": {
       "overview": "Overview",
-      "subprojects": "Included exam sub-projects",
+      "subprojects": "Sub-projects",
       "features": "Key features",
-      "theory": "Academic background and design notes",
-      "implementation": "Implementation and verification details",
+      "theory": "Background & design",
+      "implementation": "Implementation",
       "type": "Category",
       "collaboration": "Team",
       "role": "Role",
@@ -85,8 +85,8 @@
       "previous": "Previous project",
       "next": "Next project",
       "adjacent_nav": "Adjacent projects",
-      "screenshots": "Captured output & interface",
-      "enlarge_screenshot": "Enlarge screenshot"
+      "screenshots": "Figures",
+      "enlarge_screenshot": "Open figure"
     },
     "categories": {
       "core-cs": "Core computer science",
@@ -139,8 +139,8 @@
       ],
       "screenshots": {
         "telemetry": {
-          "alt": "YATAL CLI stdout exporter output showing node_memory, node_cpu, system_stats, pressure stall information, and daemon health measurements on Linux x86_64",
-          "caption": "Isolated 3-second run with the stdout exporter emitting one sample per collected measurement (memory, CPU, system stats, PSI pressure, and internal daemon health)."
+          "alt": "YATAL stdout exporter samples for memory, CPU, system stats, PSI, and daemon health",
+          "caption": "Stdout exporter samples across memory, CPU, system stats, PSI, and daemon health."
         }
       }
     },
@@ -180,8 +180,8 @@
       },
       "screenshots": {
         "bench": {
-          "alt": "librbipc CLI output showing ABI v3 geometry checks, wait-free unit tests passing, and the isolated 1,000,000-iteration pthread benchmark summary",
-          "caption": "Isolated run of ABI v3 geometry checks, Nikolaev wCQ wait-free unit tests, and the 1,000,000-iteration pthread scalar exchange benchmark."
+          "alt": "librbipc ABI v3 geometry checks, wait-free tests, and 1,000,000-iteration pthread benchmark",
+          "caption": "ABI v3 geometry checks, Nikolaev wCQ wait-free tests, and 1,000,000-iteration pthread benchmark."
         }
       }
     },
@@ -193,7 +193,7 @@
       "duration": "Nov 2026 - Dec 2026",
       "features": [
         "Static recovery and implementation of all four vendor SCSI opcode families: `0xF7` (`SendCosCmd`, 16-byte CDB, 2-phase APDU tunnel), `0xF8` (`ExecuteCmd` / `ExecuteCmd_ext`, all 19 biometric sub-opcodes from `UserTool.exe` plus `0xB0` `PassThroughCMD`), `0xFB` (auth, key challenges, verify mode `0x5A`/`0xA5`, PrivDisk unlock/lock), and `0xFC` (firmware, LUN, serial `FC 04`, disk info table).",
-        "Biometric commands verified against live Linux hardware (`/dev/sg3`, kernel 7.3): `DetectFinger` (`0x02`) and `VrfAuth` (`0xAA`), matching vendor manual specs (10 enrolled fingers max, 6 presses/finger, 160x160 8-bit grayscale raw sensor image = 25,600 B).",
+        "Biometric commands tested on `/dev/sg3` (Linux 7.3): `DetectFinger` (`0x02`) and `VrfAuth` (`0xAA`), matching vendor manual specs (10 enrolled fingers max, 6 presses/finger, 160x160 8-bit grayscale raw sensor image = 25,600 B).",
         "Pure-Python FIPS 46-3 DES / 3DES-EDE-ECB implementation and `CalcTransKey` (SHA-256) `CheckInSD` proof builder validated against NIST FIPS 46-3 known-answer vectors.",
         "Cross-platform transport layer: Linux `SG_IO` (`0x2285`) on `/dev/sg*` with non-root `udev` `TAG+=\"uaccess\"` (0.2-0.4 ms per SCSI command, ~110 ms end-to-end `probe auto`), Windows 32/64-bit `SPTD` (`IOCTL_SCSI_PASS_THROUGH`), optional `PyUsbBotTransport` (`usb://<vid>:<pid>[:<lun>]`), and `MockScsiTransport`.",
         "Modular `anchuan-ctl` CLI (`device`, `finger`, `security`, `capture` command groups), `python -m anchuan_sccii` entrypoint, and zero-copy `mmap` USBPcap / BOT CBW-CSW transaction decoder (`anchuan-ctl parse-capture`).",
@@ -209,7 +209,7 @@
         "Data-oriented pure-Python DES/3DES engine using precomputed 8x64 fused SP-boxes, branchless O(1) E-expansion, byte-indexed `IP`/`FP` tables, LRU-cached subkeys, and `struct` 32-bit word swapping with zero mandatory runtime dependencies (`pyusb` optional).",
         "Centralized SCSI `execute()` argument validation in `transport.base`, domain exception hierarchy (`Transport`, `Protocol`, etc.), and deduplicated two-phase `cos.py` error handling.",
         "Full static and dynamic documentation under `docs/`: `PROTOCOL_SPEC.md` (CDB byte tables, stack offsets, RVAs), `ARCHITECTURE.md`, `BINARY_ANALYSIS.md`, `CAPTURE_GUIDE.md`, `CLI_REFERENCE.md`, `FEATURE_MATRIX.md`, `HARDWARE_DISCOVERY.md`, and `LINUX_QUICKSTART.md`.",
-        "Quality gates verified across Python 3.11-3.14 on Linux, Windows, and macOS in GitHub Actions: `pytest --cov=anchuan_sccii --cov-fail-under=100` (branch + statement), `hypothesis` property tests, `mypy --strict`, `ruff` (including `S` bandit rules), and `uv build`.",
+        "CI checks across Python 3.11-3.14 on Linux, Windows, and macOS in GitHub Actions: `pytest --cov=anchuan_sccii --cov-fail-under=100` (branch + statement), `hypothesis` property tests, `mypy --strict`, `ruff` (including `S` bandit rules), and `uv build`.",
         "Supply-chain controls: SHA-pinned Actions, Dependabot (`uv` + `github-actions`), Dependency Review, CodeQL, Secret Scanning, dynamic Hatchling versioning, PEP 735 `[dependency-groups]`, and tag-triggered releases publishing wheel, sdist, and `SHA256SUMS.txt`."
       ],
       "links": {
@@ -219,8 +219,8 @@
       },
       "screenshots": {
         "tests": {
-          "alt": "anchuan-sccii CLI help listing device discovery, probe, unlock, lock, and capture-parsing commands followed by 105 passed pytest results",
-          "caption": "CLI command summary (`python -m anchuan_sccii --help`) and isolated unit test run without physical USB hardware (105 passed in 1.26s)."
+          "alt": "anchuan-sccii CLI reference and pytest summary (105 passed)",
+          "caption": "CLI reference and unit test summary (105 passed)."
         }
       }
     },
@@ -256,15 +256,15 @@
       },
       "screenshots": {
         "tests": {
-          "alt": "privvault CLI help listing encrypt, decrypt, verify, passwd, rotate-recovery, recover, and status subcommands followed by 172 passed pytest results",
-          "caption": "CLI command interface (`privvault --help`) and isolated pytest suite passing 172 tests in 7.93s."
+          "alt": "privvault CLI reference and pytest summary (172 passed)",
+          "caption": "CLI reference and test summary (172 passed)."
         }
       }
     },
     "proj-4": {
       "title": "libnumakit: Topology-Aware NUMA C Toolkit",
       "description": "C library (`CMake`, GPL, v0.1.0) bridging `hwloc` topology discovery with node-local hugepage bump-pointer arenas, queue-based MCS spinlocks, partitioned counters, and declarative thread affinity policies on multi-socket NUMA systems.",
-      "longDescription": "`libnumakit` (v0.1.0 tag, GPL) addresses remote-node memory latency, false sharing, and lock contention on multi-socket servers (AMD EPYC, Intel Xeon, and ARM64 Graviton/Ampere). Rather than exposing only topology queries like `hwloc` alone, it ships node-bound allocators, queue-based spinlocks, NUMA-aware concurrent data structures, and declarative thread placement policies under clean public headers (`numakit.h`, `memory.h`, `sched.h`, `sync.h`, `topology.h`, `structs/ring_buffer.h`, `structs/hash_table.h`, `structs/skip_list.h`). Note: the repository README labels its illustrative performance table as MOCK DATA, so no synthetic numbers are quoted here.",
+      "longDescription": "`libnumakit` (v0.1.0, GPL) addresses remote-node memory latency, false sharing, and lock contention on multi-socket servers (AMD EPYC, Intel Xeon, and ARM64 Graviton/Ampere). It ships node-bound allocators, queue-based spinlocks, NUMA-aware concurrent data structures, and declarative thread placement policies under public headers (`numakit.h`, `memory.h`, `sched.h`, `sync.h`, `topology.h`, `structs/ring_buffer.h`, `structs/hash_table.h`, `structs/skip_list.h`).",
       "role": "Systems Software Engineer",
       "duration": "Feb 2026 - Mar 2026",
       "features": [
@@ -284,20 +284,20 @@
         "CMake build (`CMakeLists.txt`, `cmake/`) linking `Threads`, `hwloc` (2.0+), and `libnuma` via `pkg-config`, compiling with `-Wall -Wextra`, `-O0 -g` plus `compile_commands.json` in Debug, and `-O3 -march=native` with conditional LTO/IPO detection in Release.",
         "Unit, integration, `hwloc`, QEMU, and User-Mode Linux (UML) NUMA test harnesses under `tests/` (`mcs_lock.c`, `rws_lock.c`, `ring_buffer.c`, `messaging.c`, `balancer.c`), plus `docs/TESTING.md` and `docs/Doxyfile.in`.",
         "Design documentation under `docs/design/` (`memory_layout.md`, `locking_protocol.md`, `topology_mapping.md`) and runnable C examples (`01_hello_numa.c`, `02_arena_alloc.c`, `03_topology_query.c`).",
-        "Open roadmap items tracked honestly in `TODO.md`: cross-module LTO/IPO performance audit and cache-line padding false-sharing audit.",
-        "Note: `include/numakit/numakit.h` and Git tag declare v0.1.0 while `CMakeLists.txt` declares VERSION 1.0.0."
+        "Open items in `TODO.md`: cross-module LTO/IPO performance audit and cache-line padding false-sharing audit.",
+        "`include/numakit/numakit.h` and Git tag specify v0.1.0; `CMakeLists.txt` declares `VERSION 1.0.0`."
       ],
       "links": {
         "testing": "Testing guide"
       },
       "screenshots": {
         "topology": {
-          "alt": "libnumakit example binaries reporting 1 NUMA node, 10 CPUs, 1 MB arena allocation, and distance matrix",
-          "caption": "Built with `hwloc 2.12.0` and `libnuma 2.0.19`: running `01_hello_numa`, `02_arena_alloc` (1,048,576-byte node-0 arena), and `03_topology_query` on WSL."
+          "alt": "libnumakit example output showing 1 NUMA node, 10 CPUs, 1 MB arena, and distance matrix",
+          "caption": "Example programs reporting node count, 1 MB arena allocation, and distance matrix."
         },
         "integration": {
-          "alt": "libnumakit integration suite passing topology, pinning, and messaging checks with single-node skips",
-          "caption": "Output of `nkit_integration_tests all`: topology, core/node pinning, and 2,000/2,000 node-0 messages pass; multi-node routing and migration tests skip cleanly on a 1-node host."
+          "alt": "libnumakit integration suite output on a single-node host",
+          "caption": "Integration checks on a single-node host (routing and migration skipped)."
         }
       }
     },
@@ -323,21 +323,20 @@
         "Reusable packages under `exercises/common/lex` (`Lexer`, `Token`, `Tag`, `Word`, `NumberTok`) and `exercises/common/backend` (`CodeGenerator`, `SymbolTable`, `Instruction`, `OpCode`).",
         "Per-exercise Makefiles plus direct `javac -sourcepath .` and `java -jar lib/jasmin.jar Output.j` execution workflow.",
         "Eight progressive study modules (`study/01-automata-theory-and-formal-languages.md` through `08-pedagogy-and-context.md`) indexed by `STUDY_BRIEF.md`.",
-        "Note on timeline: Seintian's commits span 2025-12-24 to 2026-01-23, while collaborator ItsGio2003 landed two `CodeGenerator`/`exprlistp` fixes on 2026-02-14."
+        "Contribution window: 2025-12-24 to 2026-01-23 (two `CodeGenerator`/`exprlistp` fixes by ItsGio2003 on 2026-02-14)."
       ],
       "links": {
         "grammar": "Grammar",
         "study": "Study notes"
       },
-      "implementation_last": "Author timeline: my contributions run through 2026-01-23, followed by two `CodeGenerator`/`exprlistp` fixes from teammate ItsGio2003 on 2026-02-14.",
       "screenshots": {
         "parser": {
-          "alt": "LL(1) parser CLI run on valid, lexical-error, and syntax-error inputs",
-          "caption": "Running `exercises.ex3.part2.Parser` on OpenJDK 21.0.13.1: accepts `input.lft` (`Input OK`), flags `@` in `lex_error.lft`, and reports missing `]` in `synt_error.lft`."
+          "alt": "LL(1) parser output on valid, lexical-error, and syntax-error inputs",
+          "caption": "LL(1) parser (`ex3/part2/Parser`) on valid, lexical-error, and syntax-error inputs."
         },
         "translator": {
-          "alt": "Translator CLI run compiling logic_test.lft into Jasmin Output.j bytecode assembly",
-          "caption": "Running `exercises.ex4.part2.Translator` on `logic_test.lft` (47 tokens scanned) and excerpting lines 30-52 and 70-71 of the generated 77-line Jasmin `Output.j` file."
+          "alt": "Translator input and Jasmin Output.j bytecode excerpt",
+          "caption": "Translator (`ex4/part2/Translator`) input and `Output.j` excerpt (lines 30-52 and 70-71 of 77)."
         }
       }
     },
@@ -370,8 +369,8 @@
       },
       "screenshots": {
         "tests": {
-          "alt": "Operating Systems C simulation Unity test output ending with 51 Tests 0 Failures 0 Ignored OK",
-          "caption": "Unity unit test tail from `make test` covering configuration parsing, prime sizing, and hash table operations (51 tests, 0 failures)."
+          "alt": "Unity unit test summary for POSIX simulation (51 passed)",
+          "caption": "Unity test summary covering config parsing, prime sizing, and hash tables (51 passed)."
         }
       }
     },
@@ -400,12 +399,12 @@
       ],
       "screenshots": {
         "dark": {
-          "alt": "Live WinHUD v0.4.0 overlay rendering bright green CPU, RAM, GPU, disk, and network readouts over a dark backdrop",
-          "caption": "Live `WinHUD` v0.4.0 overlay on Windows with `Mode: ForceShow` over a dark `#0f121d` backdrop: `BackgroundAnalyzer` switches text to bright green (`#00FF00`)."
+          "alt": "WinHUD v0.4.0 overlay over a dark backdrop with #00FF00 text",
+          "caption": "Dark backdrop (`#0f121d`): `#00FF00` foreground."
         },
         "light": {
-          "alt": "Live WinHUD v0.4.0 overlay rendering dark grey CPU, RAM, GPU, disk, and network readouts over a light backdrop",
-          "caption": "Same `WinHUD` v0.4.0 session over a light `#f3f5fa` backdrop: `BackgroundAnalyzer` switches text to dark grey (`#1E1E1E`)."
+          "alt": "WinHUD v0.4.0 overlay over a light backdrop with #1E1E1E text",
+          "caption": "Light backdrop (`#f3f5fa`): `#1E1E1E` foreground."
         }
       }
     },
@@ -423,20 +422,20 @@
           "docs_link": "Protocol docs",
           "screenshots": {
             "cli": {
-              "alt": "payment-communities Typer CLI help listing channel, watchtower, eltoo, sphinx, PTLC, and submarine swap commands followed by 163 passed pytest results",
-              "caption": "CLI command overview (`python -m payment_communities.main --help`) and isolated pytest run (163 passed in 1.90s)."
+              "alt": "payment-communities CLI commands and pytest summary (163 passed)",
+              "caption": "CLI commands and test summary (163 passed)."
             }
           }
         },
         "crowdfunding-protocol": {
           "title": "crowdfunding-protocol (All-or-Nothing Dual-ERC-20 Escrow)",
-          "description": "Ethereum All-or-Nothing escrow (Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, React 18.3.1 + Vite 8.4.6 frontend). Uses the Factory-Instance pattern (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) to isolate each campaign across separate funding and reward ERC-20 tokens. Enforces 100% upfront reward collateralization (`Threshold * RewardRate / RATE_PRECISION`), strict All-or-Nothing settlement exclusivity, early withdrawal before threshold, Pull-over-Push withdrawals (`SWC-128` DoS immunity), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20`, and custom errors. Verified by 53 tests using `MockERC20`, `MockFeeToken`, and `MaliciousReentrantToken` (100% statement/function/line coverage documented in the README), plus ADRs 001-004.",
+          "description": "Ethereum All-or-Nothing escrow (Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, React 18.3.1 + Vite 8.4.6 frontend). Uses the Factory-Instance pattern (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) to isolate each campaign across separate funding and reward ERC-20 tokens. Enforces 100% upfront reward collateralization (`Threshold * RewardRate / RATE_PRECISION`), strict All-or-Nothing settlement exclusivity, early withdrawal before threshold, Pull-over-Push withdrawals (`SWC-128` DoS immunity), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20`, and custom errors. 53 tests using `MockERC20`, `MockFeeToken`, and `MaliciousReentrantToken` (100% statement/function/line coverage in README), plus ADRs 001-004.",
           "duration": "Aug 2026 - Oct 2026",
           "adr_link": "Architecture ADRs",
           "screenshots": {
             "web": {
-              "alt": "All-or-Nothing Crowdfunding React web console with summary strip, status filters, wallet prompt, and empty campaign state",
-              "caption": "Crowdfunding escrow web interface built with React 18 and Vite 8.4.6 before connecting a browser wallet."
+              "alt": "All-or-Nothing Crowdfunding campaign console before wallet connection",
+              "caption": "Campaign console prior to wallet connection."
             }
           }
         }
@@ -445,7 +444,7 @@
         "Clean Git-submodule parent repository (`payment-communities/` and `crowdfunding-protocol/` tracked via `.gitmodules`) cloned recursively with `git clone --recurse-submodules`.",
         "Bitcoin Layer-2 (`payment-communities`): authentic SegWit v0 witness stacks, `VerifyScript` consensus checks, Poon-Dryja breach remedy sweeps, BOLT #13 Watchtower, BOLT #4 Sphinx onion routing, BOLT #3 anchors, PTLCs, Eltoo, submarine swaps, and Dijkstra fee routing.",
         "Ethereum EVM (`crowdfunding-protocol`): isolated per-campaign escrows, 100% upfront reward collateralization, dual-ERC-20 settlement exclusivity, Pull-over-Push claims, and early refund rights prior to reaching threshold.",
-        "Verified live React 18 + Vite Web3 frontend (`crowdfunding-frontend-theta.vercel.app`) connecting to MetaMask via Ethers.js v6 for local Hardhat or Sepolia testing."
+        "React 18 + Vite 8.4.6 frontend (`crowdfunding-frontend-theta.vercel.app`) connecting via Ethers.js v6 to local Hardhat or Sepolia."
       ],
       "theory": [
         "Bitcoin scalability via off-chain bilateral channels anchors only funding and settlement transactions on Layer 1 while asymmetric commitments, HTLCs/PTLCs, and revocation penalties enforce game-theoretic honesty off-chain.",
@@ -483,7 +482,7 @@
         "Rust workspace (Edition 2024, `rust-version = \"1.88\"`) enforcing `unsafe_code = \"forbid\"`, `unwrap_used = \"deny\"`, `expect_used = \"deny\"`, `panic = \"deny\"`, `todo = \"deny\"`, `unimplemented = \"deny\"`, and `indexing_slicing = \"deny\"`.",
         "Reported README throughput on x86_64 (10 CPUs, 32 KiB L1d): 10,000 branchless SoA vesting streams in 156 us (~15.6 ns/stream) and 10,000 SoA CoP plus policy batch rows in 372 us (~37.2 ns/row).",
         "4-stage `Dockerfile` (`cargo-chef` + static `musl` + `gcr.io/distroless/static-debian12:nonroot`, ~13 MB reported in README) running as `nonroot` with a built-in zero-dependency `--healthcheck` probe.",
-        "Quality checks verified locally: 40 Rust unit/integration test functions, 10 Foundry Solidity tests (`AevumCoPVault.t.sol` and live `tUSD8` fork test `AevumCoPVaultFork.t.sol`), and a 7-flow headless Playwright E2E suite (`demo-video/scripts/test-ui.mjs`) covering 4 negative HTTP 400 guards."
+        "Test suites: 40 Rust unit/integration test functions, 10 Foundry Solidity tests (`AevumCoPVault.t.sol` and `AevumCoPVaultFork.t.sol`), and 7 Playwright E2E flows (`demo-video/scripts/test-ui.mjs`) covering 4 negative HTTP 400 guards."
       ],
       "links": {
         "architecture": "Architecture docs",
@@ -491,12 +490,12 @@
       },
       "screenshots": {
         "web": {
-          "alt": "AevumCoP Confirmation of Payee web interface flagging a spoofed lookalike address matching 16 hex nibbles of Alice Treasury Ltd",
-          "caption": "Live `aevum-web` interface catching a spoofed lookalike address (`poisoning_suspected`, 16 matching nibbles)."
+          "alt": "AevumCoP CoP check flagging a spoofed lookalike address matching 16 edge nibbles",
+          "caption": "CoP check flagging a lookalike address (`poisoning_suspected`, 16 matching edge nibbles)."
         },
         "cli": {
-          "alt": "aevum-cli info and hw JSON output printing QDay Aevum Testnet chain ID 44005, tUSD8 token address, and detected host CPU cache geometry",
-          "caption": "Release binary output from `aevum-cli info && aevum-cli hw` showing testnet parameters and detected cache-line tuning."
+          "alt": "aevum-cli info and hw output with chain ID 44005, tUSD8 address, and cache geometry",
+          "caption": "Testnet parameters and host cache geometry."
         }
       }
     },
@@ -521,12 +520,12 @@
       "implementation": [
         "Per-exercise directory isolation (`ex1/`, `ex2/`, `ex3/`, `ex3-4/`) each with its own `Makefile`, `src/`, `lib/`, and `tests/` separating library objects from driver and Unity test binaries.",
         "Dynamic heap management (`malloc`/`free`) audited for leaks and invalid accesses with Valgrind.",
-        "Timeline note: GitHub import happened in Sep 2025; actual team history runs from 2024-10-09 to 2025-01-18 (course template begins 2024-09-17)."
+        "Development window: 2024-10-09 to 2025-01-18 (imported to GitHub in Sep 2025; course template from 2024-09-17)."
       ],
       "screenshots": {
         "tests": {
-          "alt": "Algorithms and Data Structures Unity test output showing ex1 passing 20 tests and ex3-4 passing 16 tests with 0 failures",
-          "caption": "C Unity test suites for `ex1` (20 tests, 0 failures) and `ex3-4` (16 tests, 0 failures) built and executed with GCC."
+          "alt": "Unity test output for ex1 (20 passed) and ex3-4 (16 passed)",
+          "caption": "Unity suites for `ex1` (20 passed) and `ex3-4` (16 passed)."
         }
       }
     },
@@ -558,12 +557,12 @@
       },
       "screenshots": {
         "perf": {
-          "alt": "Grafana panel showing GreenHabits REST API average request durations across endpoints from 4.25 ms to 106 ms",
-          "caption": "Grafana average request duration panel recorded in the repository (`docs/assets/requests_average_duration.png`)."
+          "alt": "Grafana panel of mean REST API request duration from 4.25 ms to 106 ms",
+          "caption": "Mean API request duration (`docs/assets/requests_average_duration.png`)."
         },
         "components": {
-          "alt": "GreenHabits frontend component hierarchy diagram showing Router, Layout, AuthGuard, Public Access Zone, and feature modules",
-          "caption": "Frontend component hierarchy diagram from the project presentation (`docs/presentation/assets/UI-components-1.png`)."
+          "alt": "GreenHabits frontend component hierarchy diagram",
+          "caption": "Frontend component hierarchy (`docs/presentation/assets/UI-components-1.png`)."
         }
       }
     },
@@ -587,12 +586,12 @@
       "implementation": [
         "React 19.2.0, TypeScript 5.9.3, `rolldown-vite@7.2.5`, Bootstrap 5.3.8, React-Bootstrap 2.10.10, React Router 7.10.1, Framer Motion 12.23.25, and React Icons 5.5.0.",
         "State managed via React Context API; linted with ESLint flat config (`typescript-eslint` 8.46.4, React Hooks/Refresh plugins).",
-        "Automated build and deployment to GitHub Pages via GitHub Actions (`https://seintian.github.io/unito-human-computer-interaction-25-26`, verified HTTP 200)."
+        "Automated build and deployment to GitHub Pages via GitHub Actions (`https://seintian.github.io/unito-human-computer-interaction-25-26`)."
       ],
       "screenshots": {
         "portal": {
-          "alt": "School Outreach Portal homepage displaying bilingual Computer Science for Schools hero banner, navigation bar, and action links",
-          "caption": "Live GitHub Pages homepage of the bilingual Computer Science for Schools outreach portal."
+          "alt": "Computer Science for Schools outreach portal landing page",
+          "caption": "Portal landing page (GitHub Pages)."
         }
       }
     },
@@ -615,7 +614,7 @@
       ],
       "implementation": [
         "Python >=3.14 project managed with `uv` and Hatchling (`packages = [\"solution\"]`), installed editable (`uv pip install -e .`) for shared notebook imports.",
-        "Verified dependencies in `pyproject.toml`: `pandas>=2.3.3`, `pyarrow>=22.0.0`, `matplotlib>=3.10.8`, `seaborn>=0.13.2`, `plotly>=6.5.2`, `geopandas>=1.1.1`, `folium>=0.20.0`, `scikit-learn>=1.8.0`, `scipy>=1.17.0`, `statsmodels>=0.14.6`, `ppscore>=1.1.0`, and `jupyterlab>=4.5.1`.",
+        "Core dependencies (`pyproject.toml`): `pandas>=2.3.3`, `pyarrow>=22.0.0`, `matplotlib>=3.10.8`, `seaborn>=0.13.2`, `plotly>=6.5.2`, `geopandas>=1.1.1`, `folium>=0.20.0`, `scikit-learn>=1.8.0`, `scipy>=1.17.0`, `statsmodels>=0.14.6`, `ppscore>=1.1.0`, and `jupyterlab>=4.5.1`.",
         "Automated checks under `solution/tests/` verify shared transformation helpers before notebooks consume processed Parquet tables."
       ],
       "links": {
@@ -623,12 +622,12 @@
       },
       "screenshots": {
         "dist": {
-          "alt": "Histogram and fitted normal distribution curve of anime score ratings exported from the exploratory notebook",
-          "caption": "Score distribution with fitted normal curve exported from `solution/notebooks/02_exploration.ipynb`."
+          "alt": "Anime score histogram with normal fit",
+          "caption": "Score distribution with normal fit (`02_exploration.ipynb`)."
         },
         "hexbin": {
-          "alt": "Hexbin density plot comparing member counts against score ratings exported from the exploratory notebook",
-          "caption": "Members vs. score hexbin density plot exported from `solution/notebooks/02_exploration.ipynb`."
+          "alt": "Hexbin density plot of members versus score",
+          "caption": "Members versus score density (`02_exploration.ipynb`)."
         }
       }
     },
@@ -656,8 +655,8 @@
       ],
       "screenshots": {
         "home": {
-          "alt": "Live Powerline 2.0 fitness center homepage showing navigation menu, gym contact details, and membership pricing cards",
-          "caption": "Live public homepage hosted on AlterVista (`avid3959134.altervista.org`)."
+          "alt": "Powerline 2.0 public homepage with navigation and pricing",
+          "caption": "Public homepage (`avid3959134.altervista.org`)."
         }
       }
     }

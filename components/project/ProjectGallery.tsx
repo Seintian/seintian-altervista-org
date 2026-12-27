@@ -49,7 +49,7 @@ export default function ProjectGallery({
     <section className={compact ? "mt-5" : "py-8 first:pt-0"}>
       {!compact && (
         <h2 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[var(--ink)]">
-          {heading || t("projects.details.screenshots", "Captured output & interface")}
+          {heading || t("projects.details.screenshots", "Figures")}
         </h2>
       )}
 
@@ -66,7 +66,7 @@ export default function ProjectGallery({
               <button
                 type="button"
                 onClick={(e) => openLightbox(shot, e.currentTarget)}
-                aria-label={`${t("projects.details.enlarge_screenshot", "Enlarge screenshot")}: ${alt}`}
+                aria-label={`${t("projects.details.enlarge_screenshot", "Open figure")}: ${alt}`}
                 className="block w-full bg-[var(--surface-muted)] text-left transition-opacity hover:opacity-95 focus-visible:outline-offset-[-2px]"
               >
                 <Image
@@ -95,7 +95,7 @@ export default function ProjectGallery({
             handleClose();
           }
         }}
-        aria-label={activeShot ? t(activeShot.altKey) : t("projects.details.screenshots", "Captured output & interface")}
+        aria-label={activeShot ? t(activeShot.altKey) : t("projects.details.screenshots", "Figures")}
         className="m-auto max-h-[92vh] w-[min(94vw,1280px)] max-w-none overflow-auto rounded-md border border-[var(--border-strong)] bg-[var(--surface)] p-0 text-[var(--ink)] backdrop:bg-black/75"
       >
         {activeShot && (

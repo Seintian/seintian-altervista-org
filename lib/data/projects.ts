@@ -20,7 +20,7 @@ export const projects: ProjectType[] = [
             {
                 src: "/images/projects/yatal/cli-telemetry.webp",
                 width: 1200,
-                height: 519,
+                height: 283,
                 altKey: "projects.proj-yatal.screenshots.telemetry.alt",
                 captionKey: "projects.proj-yatal.screenshots.telemetry.caption",
                 kind: "cli"
@@ -45,7 +45,7 @@ export const projects: ProjectType[] = [
             {
                 src: "/images/projects/librbipc/cli-bench.webp",
                 width: 1200,
-                height: 541,
+                height: 519,
                 altKey: "projects.proj-librbipc.screenshots.bench.alt",
                 captionKey: "projects.proj-librbipc.screenshots.bench.caption",
                 kind: "cli"
@@ -87,7 +87,7 @@ export const projects: ProjectType[] = [
             {
                 src: "/images/projects/anchuan-sccii-linux/cli-tests.webp",
                 width: 1200,
-                height: 627,
+                height: 713,
                 altKey: "projects.proj-anchuan.screenshots.tests.alt",
                 captionKey: "projects.proj-anchuan.screenshots.tests.caption",
                 kind: "cli"
@@ -129,7 +129,7 @@ export const projects: ProjectType[] = [
             {
                 src: "/images/projects/privvault/cli-tests.webp",
                 width: 1200,
-                height: 800,
+                height: 756,
                 altKey: "projects.proj-privvault.screenshots.tests.alt",
                 captionKey: "projects.proj-privvault.screenshots.tests.caption",
                 kind: "cli"
@@ -318,7 +318,7 @@ export const projects: ProjectType[] = [
                     {
                         src: "/images/projects/unito-blockchain-25-26/payment-communities-cli.webp",
                         width: 1200,
-                        height: 778,
+                        height: 993,
                         altKey: "projects.proj-blockchain.subprojects.payment-communities.screenshots.cli.alt",
                         captionKey: "projects.proj-blockchain.subprojects.payment-communities.screenshots.cli.caption",
                         kind: "cli"
@@ -387,7 +387,7 @@ export const projects: ProjectType[] = [
             {
                 src: "/images/projects/qday-aevum/cli-hw.webp",
                 width: 1200,
-                height: 605,
+                height: 584,
                 altKey: "projects.proj-qday.screenshots.cli.alt",
                 captionKey: "projects.proj-qday.screenshots.cli.caption",
                 kind: "cli"

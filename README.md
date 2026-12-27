@@ -16,9 +16,9 @@ No Google Fonts fetch, no runtime backend, and no client data-fetching library a
 
 ## Features
 
-- Editorial typography and layout documented in [`DESIGN.md`](DESIGN.md)
-- Separate featured systems project grid and compact coursework/web archive
-- Static per-project dossier pages (`app/[repo]/page.tsx`) with per-page `generateMetadata`, optional grouped sub-project sections (`ProjectSubprojects.tsx`), and previous/next navigation
+- Typography, palette, and layout documented in [`DESIGN.md`](DESIGN.md)
+- Featured systems grid and compact coursework/web archive
+- Static per-project dossier pages (`app/[repo]/page.tsx`) with per-page `generateMetadata`, nested sub-project sections (`ProjectSubprojects.tsx`), figure galleries (`ProjectGallery.tsx`), and previous/next navigation
 - Cross-section technology filtering (`ResonanceContext`) across skills, projects, and experience
 - Client-side text filtering with explicit empty states and reset controls
 - Bilingual UI (EN/IT) with localized CV links and post-hydration language detection
@@ -36,7 +36,7 @@ app/
   privacy/              # Bilingual GDPR privacy notice (/privacy/)
   [repo]/               # Statically generated project dossier pages
 components/
-  project/              # Dossier header, sub-projects, content sections, spec sidebar
+  project/              # Dossier header, gallery, sub-projects, content sections, sidebar
   sections/             # Hero, Projects, Experience, Skills, Education
   ui/                   # Header, Footer, theme/language switchers, ContactButton
   ProjectCard.tsx       # Featured card and archive row components
@@ -49,7 +49,7 @@ lib/
   locales/              # en.json and it.json copy
   formatText.tsx        # Inline backtick code-span rendering
   i18n.ts               # i18next initialization
-public/                 # CVs, GitHub SVG icon, Apache .htaccess
+public/                 # CVs, project WebP figures, SVG icons, Apache .htaccess
 scripts/profile_sizes.py
 types/portfolio.ts
 ```
