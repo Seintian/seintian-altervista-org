@@ -1,44 +1,35 @@
 "use client";
 
-import { formatCodeSpans } from "@/lib/formatText";
-
 import { useTranslation } from "react-i18next";
-import { CheckCircle2 } from "lucide-react";
+import { formatCodeSpans } from "@/lib/formatText";
 import { ProjectType } from "@/types/portfolio";
 
 interface ProjectFeaturesProps {
-    project: ProjectType;
+  project: ProjectType;
 }
 
 export default function ProjectFeatures({ project }: ProjectFeaturesProps) {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    const rawFeatures = t(`projects.${project.id}.features`, {
-        returnObjects: true,
-        defaultValue: []
-    });
+  const rawFeatures = t(`projects.${project.id}.features`, {
+    returnObjects: true,
+    defaultValue: [],
+  });
 
-    const features = Array.isArray(rawFeatures) ? (rawFeatures as string[]) : [];
+  const features = Array.isArray(rawFeatures) ? (rawFeatures as string[]) : [];
 
-    if (features.length === 0) return null;
+  if (features.length === 0) return null;
 
-    return (
-        <section className="bg-white dark:bg-slate-900/60 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 transition-colors">
-            <h2 className="text-2xl font-bold mb-6 text-slate-900 dark:text-slate-50 flex items-center gap-2.5 -ml-2">
-                <CheckCircle2 className="w-6 h-6 text-blue-500 shrink-0" />
-                {t("projects.details.features", "Key Features")}
-            </h2>
-            <ul className="space-y-4">
-                {features.map((feature, idx) => (
-                    <li
-                        key={idx}
-                        className="flex items-start gap-3.5 text-slate-700 dark:text-slate-300 leading-relaxed group"
-                    >
-                        <span className="w-2 h-2 mt-2.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform shrink-0" />
-                        <span className="text-sm sm:text-[15px]">{formatCodeSpans(feature)}</span>
-                    </li>
-                ))}
-            </ul>
-        </section>
-    );
+  return (
+    <section className="py-8 first:pt-0">
+      <h2 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[var(--ink)]">
+        {t("projects.details.features", "Key features")}
+      </h2>
+      <ul className="max-w-2xl list-disc space-y-3 pl-5 text-[15px] leading-relaxed text-[var(--ink)] marker:text-[var(--ink-muted)]">
+        {features.map((feature, idx) => (
+          <li key={idx}>{formatCodeSpans(feature)}</li>
+        ))}
+      </ul>
+    </section>
+  );
 }
