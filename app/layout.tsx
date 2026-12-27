@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import Providers from "@/components/Providers";
 import "./globals.css";
 import NextTopLoader from "nextjs-toploader";
-
 import Header from "@/components/ui/Header";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
+import Footer from "@/components/ui/Footer";
 
 export const metadata: Metadata = {
-  title: "Christian Santarelli | Software Engineering",
-  description: "Crafting robust architectures and stunning digital experiences.",
+  title: "Christian Santarelli | Systems Software Engineer",
+  description:
+    "Portfolio and technical project notes by Christian Santarelli: Linux telemetry, shared-memory IPC, NUMA C libraries, compilers, and web engineering.",
 };
 
 export default function RootLayout({
@@ -23,22 +18,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 antialiased transition-colors duration-300`}>
+      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)] antialiased">
+        <a href="#main-content" className="skip-link rounded-sm">
+          Skip to main content
+        </a>
         <NextTopLoader
-          color="#3b82f6"
+          color="#1b4d7a"
           initialPosition={0.08}
           crawlSpeed={200}
-          height={3}
+          height={2}
           crawl={true}
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px #3b82f6,0 0 5px #3b82f6"
+          shadow={false}
           showForHashAnchor={false}
         />
         <Providers>
           <Header />
-          {children}
+          <div className="flex-1">{children}</div>
+          <Footer />
         </Providers>
       </body>
     </html>

@@ -1,46 +1,132 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeSwitcher from "./ThemeSwitcher";
-import Link from "next/link";
-import { useTranslation } from "react-i18next";
+
+const NAV_ITEMS = [
+  { href: "/#projects", key: "nav.projects", fallback: "Projects" },
+  { href: "/#experience", key: "nav.experience", fallback: "Experience" },
+  { href: "/#skills", key: "nav.skills", fallback: "Skills" },
+  { href: "/#education", key: "nav.education", fallback: "Education" },
+];
 
 export default function Header() {
-    const { t } = useTranslation();
-    return (
-        <header className="sticky top-0 z-50 w-full border-b border-slate-200/50 dark:border-slate-800/50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md transition-colors duration-300">
-            <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+  const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-                <Link href="/" className="flex items-center gap-3 group cursor-pointer">
-                    {/* Logo Section */}
-                    <div className="flex items-center gap-3">
-                        <div className="relative flex items-center justify-center w-10 h-10 transition-all duration-300 transform-gpu group-hover:-translate-y-0.5">
-                            <div className="absolute inset-0 transition-transform duration-500 transform-gpu group-hover:rotate-12 group-hover:scale-110 will-change-transform rounded-[9px] shadow-sm group-hover:shadow-md">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-full h-full block">
-                                    <rect width="256" height="256" rx="56" className="fill-slate-50 dark:fill-slate-800 transition-colors duration-300" />
-                                    <text x="28" y="195" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="160" textRendering="geometricPrecision" style={{ willChange: "transform", WebkitFontSmoothing: "antialiased", transform: "translateZ(0)" }} className="fill-blue-600 dark:fill-blue-400 transition-colors duration-300">S</text>
-                                    <path d="M 138 210 L 188 46 L 228 46 L 178 210 Z" className="fill-slate-900 dark:fill-slate-50 transition-colors duration-300" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div className="flex flex-col">
-                            <span className="text-lg font-black tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-slate-200 dark:to-slate-400">
-                                SEINT<span className="text-blue-600 dark:text-blue-400">IAN</span>
-                            </span>
-                            <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-slate-500 uppercase mt-0.5 opacity-80 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-                                {t("common.header_subtitle", "Software Engineer")}
-                            </span>
-                        </div>
-                    </div>
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--rule)] bg-[var(--bg)]">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-h-[44px] min-w-0 items-center gap-2.5 text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          onClick={() => setMenuOpen(false)}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 256 256"
+            className="h-7 w-7 shrink-0 rounded-sm border border-[var(--rule)]"
+            aria-hidden="true"
+          >
+            <rect width="256" height="256" fill="#f7f6f2" />
+            <text
+              x="28"
+              y="194"
+              fontFamily="Georgia, serif"
+              fontWeight="700"
+              fontSize="164"
+              fill="#1b4d7a"
+            >
+              S
+            </text>
+            <path d="M 142 208 L 188 48 L 222 48 L 176 208 Z" fill="#17191c" />
+          </svg>
+          <span className="font-serif text-base font-bold tracking-tight sm:text-lg">
+            <span className="sm:hidden">Seintian</span>
+            <span className="hidden sm:inline">Christian Santarelli</span>
+          </span>
+        </Link>
+
+        <div className="flex shrink-0 items-center gap-2 sm:gap-5">
+          <nav
+            aria-label={t("common.primary_nav_label", "Primary navigation")}
+            className="hidden md:block"
+          >
+            <ul className="flex items-center gap-5">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+                  >
+                    {t(item.key, item.fallback)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? t("common.close_menu", "Close menu") : t("common.open_menu", "Open menu")}
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)] md:hidden"
+            >
+              {menuOpen ? (
+                <X className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{t("common.menu", "Menu")}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label={t("common.primary_nav_label", "Primary navigation")}
+          className="border-t border-[var(--rule)] bg-[var(--surface)] md:hidden"
+        >
+          <ul className="mx-auto flex max-w-5xl flex-col px-5 py-2 sm:px-6">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href} className="border-b border-[var(--rule)] last:border-b-0">
+                <Link
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-[44px] items-center text-sm font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {t(item.key, item.fallback)}
                 </Link>
-
-                {/* Actions Section */}
-                <div className="flex items-center gap-2">
-                    <LanguageSwitcher />
-                    <ThemeSwitcher />
-                </div>
-
-            </div>
-        </header>
-    );
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
 }

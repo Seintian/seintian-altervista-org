@@ -1,5 +1,3 @@
-import { ExternalLink } from "lucide-react";
-
 interface ContactButtonProps {
   label: string;
   url: string;
@@ -8,18 +6,20 @@ interface ContactButtonProps {
 }
 
 export default function ContactButton({ label, url, id, isPrimary }: ContactButtonProps) {
+  const isExternal = id !== "email";
+
   return (
     <a
       href={url}
-      target={id !== "email" ? "_blank" : "_self"}
-      rel="noopener noreferrer"
-      className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center gap-2 ${isPrimary
-        ? "bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-700 shadow-md hover:shadow-lg dark:hover:shadow-blue-900/40"
-        : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600"
-        }`}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className={`inline-flex min-h-[44px] items-center justify-center rounded-sm border px-5 py-2.5 text-sm font-semibold transition-colors ${
+        isPrimary
+          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
+          : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+      }`}
     >
       {label}
-      {id !== "email" && <ExternalLink size={18} />}
     </a>
   );
 }
