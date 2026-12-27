@@ -108,8 +108,8 @@
     },
     "proj-yatal": {
       "title": "YATAL: Linux Telemetry Daemon for HPC & AI",
-      "description": "Linux telemetry daemon in Rust (v2.1.4) built for the HPC4AI cluster at UniTO. Isolates blocking hardware polling from async network export with zero-allocation hot paths, `io_uring` spooling, Redfish/Modbus integration, and Bend 2 formal proofs.",
-      "longDescription": "Developed as my B.Sc. thesis in Computer Science at the University of Turin for the HPC4AI cluster, YATAL (Yet Another Telemetry Agent for Linux) collects node health, accelerator, and facility telemetry with low host overhead. Across 554 repository commits (553 authored by Seintian, plus 1 initial setup commit by birke on 2026-04-29), the workspace spans `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline`, and `benches`, targeting Linux x86_64 and arm64 (kernel 5.1+ recommended). It unifies kernel and hardware interfaces (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) with out-of-band BMC Redfish REST APIs, Modbus TCP PDUs, and Pandora FMS endpoints. In `docs/benchmarks/COMPARISON_REPORT.md`, the 9-collector (0.20 Hz), 5-exporter setup measured 53.84 MB average RSS (54.88 MB max) and 0.0921% average CPU in base mode, and 63.16 MB average RSS (70.55 MB max) and 0.2041% average CPU with optional `redfish`, `pandorafms`, and `modbus` collectors enabled. The thesis also evaluates concurrent allocators (jemalloc vs mimalloc), documenting why background decay purging prevents long-lived RSS pinning.",
+      "description": "Linux telemetry daemon in Rust (v2.1.4) built for the HPC4AI cluster. Separates blocking hardware polling from async network export with zero-allocation hot paths, `io_uring` spooling, Redfish/Modbus collectors, and Bend 2 formal proofs.",
+      "longDescription": "Built as my B.Sc. thesis for the HPC4AI cluster, YATAL (Yet Another Telemetry Agent for Linux) collects node health, GPU, and facility metrics with low overhead on Linux x86_64 and arm64 (kernel 5.1+ recommended). The workspace splits into `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline`, and `benches`, combining kernel interfaces (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) with BMC Redfish REST, Modbus TCP PDUs, and Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, the 9-collector (0.20 Hz), 5-exporter profile averaged 53.84 MB RSS (54.88 MB max) and 0.0921% CPU in base mode, or 63.16 MB RSS (70.55 MB max) and 0.2041% CPU with optional `redfish`, `pandorafms`, and `modbus` collectors enabled. The thesis also compares jemalloc and mimalloc, explaining why background decay purging prevents persistent RSS pinning.",
       "role": "Systems Software Engineer & Thesis Student",
       "duration": "Apr 2026 - Nov 2026",
       "features": [
@@ -143,7 +143,7 @@
     "proj-librbipc": {
       "title": "librbipc: Lock-Free Shared-Memory Ring Buffer IPC",
       "description": "Zero-dependency layered ISO C (C99 through C23/C2y) MPMC shared-memory ring buffer IPC library for Linux (v3.2.0). Delivers 0.1-0.2% idle CPU via `sys_futex_waitv`, `pidfd_open` crash recovery, `RBIPC_FLAG_SOA` batching up to 214.64 Mops/s, and SCQ `Cache_Remap`.",
-      "longDescription": "`librbipc` (v3.2.0, Apache 2.0, 534 commits authored by Seintian from 2026-10-05 to 2026-12-20) is a zero-dependency Linux inter-process communication library written in layered ISO C (C99 through C23/C2y). Public APIs are partitioned across `include/rbipc.h`, `include/rbipc_ipc.h`, and `include/rbipc_pubsub.h`. It implements a lock-free Multi-Producer / Multi-Consumer (MPMC) shared-memory ring buffer engineered for zero-syscall hot paths, 0.1-0.2% passive idle CPU, race-free crash recovery across separate POSIX processes (`memfd_create(2)` / `shm_open(3)`), B-Queue scatter-gather vector batching, non-temporal streaming stores, NAPI edge-coalesced `eventfd`/`epoll` signaling, and 1-to-N multicast publish-subscribe.",
+      "longDescription": "`librbipc` (v3.2.0, Apache-2.0) is a zero-dependency Linux inter-process communication library in layered ISO C (C99 through C23/C2y), with public headers split across `include/rbipc.h`, `include/rbipc_ipc.h`, and `include/rbipc_pubsub.h`. It implements a lock-free Multi-Producer / Multi-Consumer (MPMC) shared-memory ring buffer designed for zero-syscall hot paths, 0.1-0.2% passive idle CPU, race-free crash recovery across separate POSIX processes (`memfd_create(2)` / `shm_open(3)`), B-Queue scatter-gather vector batching, non-temporal streaming stores, NAPI edge-coalesced `eventfd`/`epoll` signaling, and 1-to-N multicast publish-subscribe.",
       "role": "Systems Software Engineer",
       "duration": "Oct 2026 - Dec 2026",
       "features": [
@@ -178,7 +178,7 @@
     "proj-anchuan": {
       "title": "anchuan-sccii-linux: Reverse-Engineered USB Biometric Driver",
       "description": "Cross-platform Python userspace driver and reverse-engineering toolkit (v0.2.0, GPL-3.0-or-later) for the Anchuan / AisinoChip SCCII USB Fingerprint Key (`VID 0xABCD`, `PID 0x1000`). Recovers all vendor SCSI opcodes (`0xF7`, `0xF8`, `0xFB`, `0xFC`) and FIPS 46-3 3DES auth with 100% test coverage.",
-      "longDescription": "Anchuan SCCII hardware-encrypted USB fingerprint drives ship exclusively with Windows x86 vendor binaries (`UserTool.exe`, `CmdDll.dll`, `DiskImage.dll`, `DEVICEIO.dll`). Across 87 commits (Seintian, 2026-11-29 to 2026-12-09, release v0.2.0), this repository recovers the vendor wire protocol via static disassembly (`pefile`, `capstone`, `rea-agents@6.10.1`) and provides a zero-runtime-dependency Python 3.11-3.14 userspace control plane and `anchuan-ctl` CLI for Linux, Windows, and macOS. Observed hardware (`AisinoChip UDisk Ver0.3.9.5_8064_ofilm`) exposes USB Mass Storage (`0x08/0x06/0x50` BOT) across three LUNs: public flash (LUN 0), hardware-gated PrivDisk (LUN 1, 0 B when locked), and virtual CD-ROM control interface (LUN 2).",
+      "longDescription": "Anchuan SCCII hardware-encrypted USB fingerprint drives ship only with Windows x86 vendor binaries (`UserTool.exe`, `CmdDll.dll`, `DiskImage.dll`, `DEVICEIO.dll`). Release v0.2.0 recovers the wire protocol via static disassembly (`pefile`, `capstone`, `rea-agents@6.10.1`) and provides a zero-runtime-dependency Python 3.11-3.14 userspace control plane and `anchuan-ctl` CLI for Linux, Windows, and macOS. Observed hardware (`AisinoChip UDisk Ver0.3.9.5_8064_ofilm`) exposes USB Mass Storage (`0x08/0x06/0x50` BOT) across three LUNs: public flash (LUN 0), hardware-gated PrivDisk (LUN 1, 0 B when locked), and virtual CD-ROM control interface (LUN 2).",
       "role": "Systems & Reverse-Engineering Developer",
       "duration": "Nov 2026 - Dec 2026",
       "features": [
@@ -211,7 +211,7 @@
     "proj-privvault": {
       "title": "privvault: In-Place Recursive Folder Encryption Engine",
       "description": "Cross-platform Python CLI and encryption engine (v0.2.0, GPL-3.0-or-later) providing in-place recursive folder encryption with envelope key slots (Argon2id + 256-bit recovery key), streaming 64 KiB AES-256-GCM chunks, authenticated JSON manifests, and crash-safe atomic replacement.",
-      "longDescription": "`privvault` (0.2.0 in `pyproject.toml`, 66 commits on `main` by Seintian from 2026-11-29 to 2026-12-09; automated Dependabot branches updated 2026-12-21) encrypts and decrypts directory trees in-place across Windows, Linux, and macOS using Python 3.11+, `cryptography>=47.0.0`, and `argon2-cffi>=23.1.0`. Designed for offline confidentiality against stolen laptops, lost USB media, and untrusted cloud backups, it follows an envelope-encryption model with a readable canonical JSON manifest (`.privvault.meta`, similar in concept to LUKS2 or KeePassXC headers), optional filename obfuscation (`<32-hex>.pvf`), and deterministic cross-platform POSIX path normalization.",
+      "longDescription": "`privvault` (v0.2.0, GPL-3.0-or-later) encrypts and decrypts directory trees in-place across Windows, Linux, and macOS using Python 3.11+, `cryptography>=47.0.0`, and `argon2-cffi>=23.1.0`. Designed for offline confidentiality against stolen laptops, lost USB media, and untrusted cloud backups, it follows an envelope-encryption model with a readable canonical JSON manifest (`.privvault.meta`, similar in concept to LUKS2 or KeePassXC headers), optional filename obfuscation (`<32-hex>.pvf`), and deterministic cross-platform POSIX path normalization.",
       "role": "Security & CLI Systems Developer",
       "duration": "Nov 2026 - Dec 2026",
       "features": [
@@ -242,7 +242,7 @@
     "proj-4": {
       "title": "libnumakit: Topology-Aware NUMA C Toolkit",
       "description": "C library (`CMake`, GPL, v0.1.0) bridging `hwloc` topology discovery with node-local hugepage bump-pointer arenas, queue-based MCS spinlocks, partitioned counters, and declarative thread affinity policies on multi-socket NUMA systems.",
-      "longDescription": "`libnumakit` (61 commits by Seintian from 2026-02-07 to 2026-03-06, tag v0.1.0) addresses remote-node memory latency, false sharing, and lock contention on multi-socket servers (AMD EPYC, Intel Xeon, and ARM64 Graviton/Ampere). Rather than exposing only topology queries like `hwloc` alone, it ships node-bound allocators, queue-based spinlocks, NUMA-aware concurrent data structures, and declarative thread placement policies under clean public headers (`numakit.h`, `memory.h`, `sched.h`, `sync.h`, `topology.h`, `structs/ring_buffer.h`, `structs/hash_table.h`, `structs/skip_list.h`). Note: the repository README labels its illustrative performance table as MOCK DATA, so no synthetic numbers are quoted here.",
+      "longDescription": "`libnumakit` (v0.1.0 tag, GPL) addresses remote-node memory latency, false sharing, and lock contention on multi-socket servers (AMD EPYC, Intel Xeon, and ARM64 Graviton/Ampere). Rather than exposing only topology queries like `hwloc` alone, it ships node-bound allocators, queue-based spinlocks, NUMA-aware concurrent data structures, and declarative thread placement policies under clean public headers (`numakit.h`, `memory.h`, `sched.h`, `sync.h`, `topology.h`, `structs/ring_buffer.h`, `structs/hash_table.h`, `structs/skip_list.h`). Note: the repository README labels its illustrative performance table as MOCK DATA, so no synthetic numbers are quoted here.",
       "role": "Systems Software Engineer",
       "duration": "Feb 2026 - Mar 2026",
       "features": [
@@ -270,9 +270,9 @@
       }
     },
     "proj-5": {
-      "title": "Formal Languages & Compilers (Java to JVM)",
-      "description": "Multi-pass Java compiler from scratch for UniTO coursework: DFA validators, manual lexer, LL(1) recursive-descent parser with error recovery, syntax-directed translation, and Jasmin JVM bytecode generation.",
-      "longDescription": "Developed as a group project for the Formal Languages and Compilers course (A.Y. 2025/2026) at the University of Turin (16 commits: 14 authored by Seintian from 2025-12-24 to 2026-01-23, and 2 fixes by ItsGio2003 on 2026-02-14). The repository modularizes both instructor-provided base listings and team-implemented extensions into clean Java packages under `exercises/common/` (`lex`, `backend`) and `exercises/ex1` through `ex4`, accompanied by `GRAMMAR.md` and eight structured study notes under `study/`. The target language pairs C-like control flow with prefix (Polish) arithmetic and boolean expressions, compiling to runnable `.class` JVM bytecode via Jasmin.",
+      "title": "Formal Languages & Compilers",
+      "description": "Multi-pass Java compiler built from scratch: DFA validators, manual lexer, LL(1) recursive-descent parser with error recovery, syntax-directed translation, and Jasmin JVM bytecode generation.",
+      "longDescription": "Team compiler project pairing C-like control flow with prefix (Polish) arithmetic and boolean expressions, compiling to runnable `.class` JVM bytecode via Jasmin. The repository separates instructor-provided base listings from team-implemented extensions under `exercises/common/` (`lex`, `backend`) and `exercises/ex1` through `ex4`, accompanied by `GRAMMAR.md` and eight study notes under `study/`.",
       "role": "Compiler Developer",
       "duration": "Dec 2025 - Feb 2026",
       "features": [
@@ -296,12 +296,13 @@
       "links": {
         "grammar": "Grammar",
         "study": "Study notes"
-      }
+      },
+      "implementation_last": "Author timeline: my contributions run through 2026-01-23, followed by two `CodeGenerator`/`exprlistp` fixes from teammate ItsGio2003 on 2026-02-14."
     },
     "proj-6": {
       "title": "POSIX Operating Systems Simulation",
-      "description": "Multi-process C simulation for UniTO OS coursework coordinating `director`, `worker`, `user`, `ticket_issuer`, `users_manager`, and logger processes over System V IPC and named pipes, with hardened builds and CPU register crash dumps.",
-      "longDescription": "Developed as a two-person group project for Operating Systems (A.Y. 2024/2025) at the University of Turin (166 commits from 2025-02-09 to 2025-07-24: 146 by Seintian, 20 by samuele2004; repository created 2024-11-28). The framework models a post office serving six operations (packages, letters/registered mail, Bancoposta withdrawals/deposits, payment slips, financial products, and watch/bracelet sales), tracking served, issued, unissued, and wait-time metrics across independent OS processes synchronized via System V IPC.",
+      "description": "Multi-process C simulation coordinating `director`, `worker`, `user`, `ticket_issuer`, `users_manager`, and logger processes over System V IPC and named pipes, with hardened builds and CPU register crash dumps.",
+      "longDescription": "Two-person C simulation modeling a post office serving six operations (packages, letters/registered mail, Bancoposta withdrawals/deposits, payment slips, financial products, and watch/bracelet sales). Tracks served, issued, unissued, and wait-time metrics across independent OS processes synchronized via System V IPC.",
       "role": "C Developer",
       "duration": "Feb 2025 - Jul 2025",
       "features": [
@@ -329,7 +330,7 @@
     "proj-3": {
       "title": "WinHUD: Lightweight Windows Performance Overlay",
       "description": "Windows desktop overlay (v0.4.0, GPL) in C# and `.NET 10` (WPF + Windows Forms tray) displaying real-time CPU, GPU, RAM, disk, and network stats with click-through ghost mode, Steam detection, and dynamic background contrast.",
-      "longDescription": "`WinHUD` (49 commits authored by Seintian from 2026-01-28 to 2026-02-28; five releases from v0.1.0 to v0.4.0 on 2026-02-26) is a minimal Windows telemetry overlay built on `net10.0-windows` with WPF and Windows Forms system-tray integration. It monitors CPU, GPU (NVIDIA, AMD, Intel), RAM, disk read/write speeds and load, and network bandwidth every second without taking window focus.",
+      "longDescription": "`WinHUD` (v0.4.0, five releases since v0.1.0) is a minimal Windows telemetry overlay built on `net10.0-windows` with WPF and Windows Forms system-tray integration. It monitors CPU, GPU (NVIDIA, AMD, Intel), RAM, disk read/write speeds and load, and network bandwidth every second without taking window focus.",
       "role": "C# / .NET Developer",
       "duration": "Jan 2026 - Feb 2026",
       "features": [
@@ -351,21 +352,21 @@
       ]
     },
     "proj-blockchain": {
-      "title": "Blockchain, Distributed & Decentralised Systems (INF0422)",
-      "description": "University of Turin INF0422 (A.Y. 2025/2026) master workspace uniting two solo exam implementations via Git submodules: a Python Bitcoin Lightning/micropayment channel engine (`payment-communities`) and a Solidity/React All-or-Nothing ERC-20 crowdfunding protocol (`crowdfunding-protocol`).",
-      "longDescription": "Parent repository (`Seintian/unito-blockchain-25-26`, 6 commits on 2026-08-25) tracking the two solo exam projects for INF0422 (Blockchain, Distributed and Decentralised Systems, B.Sc. in Computer Science, University of Turin, A.Y. 2025/2026, Prof. Andrea Bracciali and Prof. Claudio Schifanella). Across the parent workspace and both Git submodules (`payment-communities`: 55 commits, 2026-08-25 to 2026-09-04; `crowdfunding-protocol`: 23 commits, 2026-08-25 to 2026-10-02), all 84 commits were authored solely by Seintian. The course splits into Section B (Bitcoin Layer-2 scripts and off-chain channels) and Section S (Ethereum smart contracts and decentralized application escrow mechanics).",
-      "role": "Solo Coursework Author (Bitcoin & Ethereum)",
+      "title": "Blockchain & Decentralised Systems",
+      "description": "Parent repository uniting two solo implementations via Git submodules: a Python Bitcoin Lightning/micropayment channel engine (`payment-communities`) and a Solidity/React All-or-Nothing ERC-20 crowdfunding protocol (`crowdfunding-protocol`).",
+      "longDescription": "Master workspace for the Distributed and Decentralised Systems course (INF0422, taught by Prof. Andrea Bracciali and Prof. Claudio Schifanella), tracking both independent projects via Git submodules. Section B covers Bitcoin Layer-2 scripts and off-chain payment channels; Section S covers Ethereum smart contracts and dual-ERC-20 escrow mechanics.",
+      "role": "Solo Developer (Bitcoin & Ethereum)",
       "duration": "Aug 2026 - Oct 2026",
       "subprojects": {
         "payment-communities": {
           "title": "payment-communities (Bitcoin Micropayment Channels & Lightning Engine)",
-          "description": "Section B exam project (55 commits, Python 3.14+, `uv`, `python-bitcoinlib`, `Pydantic`, `Typer`, `httpx`, `ecdsa`, `cryptography`, Docker). Simulates and validates SegWit v0 off-chain micropayment channels (Signet/Testnet/Regtest) using `CMutableTransaction` and Bitcoin Core `VerifyScript`, implementing Poon-Dryja LN-Penalty revocation with justice sweeps, BOLT #13 Watchtower (16-byte hint), BOLT #4 Sphinx onion multi-hop routing, BOLT #3 330 sat anchor outputs with 16-block CSV and CPFP/RBF bumping, PTLCs with Schnorr adaptor signatures, Eltoo (BIP 118 `SIGHASH_ANYPREVOUT`), atomic submarine swaps with BOLT #7 liquidity ads, Dijkstra routing (`base_fee` + `fee_rate_ppm`), and JSON persistence (`.data/network_state.json`), backed by 29 `pytest` test modules.",
+          "description": "Bitcoin Layer-2 engine (Python 3.14+, `uv`, `python-bitcoinlib`, Pydantic, Typer, `httpx`, `ecdsa`, `cryptography`, Docker). Simulates and validates SegWit v0 off-chain micropayment channels (Signet/Testnet/Regtest) using `CMutableTransaction` and Bitcoin Core `VerifyScript`, implementing Poon-Dryja LN-Penalty revocation with justice sweeps, BOLT #13 Watchtower (16-byte hint), BOLT #4 Sphinx onion multi-hop routing, BOLT #3 330 sat anchor outputs with 16-block CSV and CPFP/RBF bumping, PTLCs with Schnorr adaptor signatures, Eltoo (BIP 118 `SIGHASH_ANYPREVOUT`), atomic submarine swaps with BOLT #7 liquidity ads, Dijkstra routing (`base_fee` + `fee_rate_ppm`), and JSON persistence (`.data/network_state.json`), backed by 29 `pytest` test modules.",
           "duration": "Aug 2026 - Sep 2026",
           "docs_link": "Protocol docs"
         },
         "crowdfunding-protocol": {
           "title": "crowdfunding-protocol (All-or-Nothing Dual-ERC-20 Escrow)",
-          "description": "Section S exam project (23 commits, Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, React 18.3.1 + Vite 5.4.11 dApp). Uses the Factory-Instance pattern (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) to isolate each campaign escrow across separate funding and reward ERC-20 tokens. Enforces 100% upfront reward collateralization (`Threshold * RewardRate / RATE_PRECISION`), strict All-or-Nothing settlement exclusivity, early withdrawal before threshold, Pull-over-Push withdrawals (`SWC-128` DoS immunity), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20`, and custom errors. Tested with `MockERC20`, `MockFeeToken`, and `MaliciousReentrantToken` (53 passing tests and 100% statement/function/line coverage documented in the repo README), alongside ADRs 001-004.",
+          "description": "Ethereum All-or-Nothing escrow (Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, React 18.3.1 + Vite 5.4.11 frontend). Uses the Factory-Instance pattern (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) to isolate each campaign across separate funding and reward ERC-20 tokens. Enforces 100% upfront reward collateralization (`Threshold * RewardRate / RATE_PRECISION`), strict All-or-Nothing settlement exclusivity, early withdrawal before threshold, Pull-over-Push withdrawals (`SWC-128` DoS immunity), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20`, and custom errors. Verified by 53 tests using `MockERC20`, `MockFeeToken`, and `MaliciousReentrantToken` (100% statement/function/line coverage documented in the README), plus ADRs 001-004.",
           "duration": "Aug 2026 - Oct 2026",
           "adr_link": "Architecture ADRs"
         }
@@ -385,14 +386,14 @@
       "implementation": [
         "`payment-communities` organizes code under `src/payment_communities/` (`bitcoin/`, `cli/`, `domain/`, `network/`, `protocols/`, `storage/`), ships `Dockerfile` + `docker-compose.yml`, type-check configs (`pyrightconfig.json`, `pyrefly.toml`), `docs/` (`architecture/`, `decisions/`, `reports/`, `theory/`), and 29 `pytest` suites (including `test_shachain.py`, `test_taproot.py`, `test_sqlite_storage.py`, `test_p2p_daemon.py`, `test_consensus_validation.py`, and `test_e2e_full_lifecycle.py`).",
         "`crowdfunding-protocol` compiles Solidity 0.8.24 with Hardhat 2.22.17, OpenZeppelin 5.1.0, deployment/seeding scripts (`scripts/deploy.ts`, `scripts/seed.ts`), interfaces (`ICrowdfundingFactory.sol`, `ICrowdfundingCampaign.sol`), adversarial mocks (`MockFeeToken.sol`, `MaliciousReentrantToken.sol`), and four ADRs (`ADR-001` through `ADR-004`).",
-        "Master repo timeline spans 2026-08-25 (`master`) through 2026-09-04 (`payment-communities`) and 2026-10-02 (`crowdfunding-protocol`), all authored by Seintian."
+        "Timeline across master and submodules: 2026-08-25 (`master`), through 2026-09-04 (`payment-communities`) and 2026-10-02 (`crowdfunding-protocol`)."
       ]
     },
     "proj-qday": {
-      "title": "AevumCoP: Guarded Stablecoin Payments & Payroll (QDay Aevum)",
-      "description": "Independent Rust (Edition 2024, zero-`unsafe`) and Foundry Solidity (0.8.28) workspace built for QDay Aevum Builder Challenge #1 (Chain ID 44005, `tUSD8`). Implements Confirmation of Payee commitments, lookalike address-poisoning detection, guarded escrow, atomic batch payroll, and linear-cliff vesting streams.",
-      "longDescription": "Standalone extracurricular hackathon project (Apache-2.0, 32 upstream commits authored by Seintian on 2026-12-06, distinct from INF0422 coursework) built for QDay Aevum Builder Challenge #1 (build window Nov 16 to Dec 11, 2026). Targets QDay Aevum Testnet (Chain ID 44005 / `0xABE5`) using canonical `tUSD8` (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimals). The workspace combines four Rust crates (`aevum-core`, `aevum-evm`, `aevum-web`, `aevum-cli`), the `AevumCoPVault.sol` Foundry smart contract, and a zero-framework XSS-proof HTML/CSS/JS control panel served by Axum with strict CSP headers.",
-      "role": "Rust & Smart Contract Engineer (Hackathon)",
+      "title": "AevumCoP: Guarded Stablecoin Payments & Payroll",
+      "description": "Independent Rust (Edition 2024, zero-`unsafe`) and Foundry Solidity (0.8.28) workspace targeting QDay Aevum Testnet (Chain ID 44005, `tUSD8`). Implements Confirmation of Payee commitments, lookalike address-poisoning detection, guarded escrow, atomic batch payroll, and linear-cliff vesting streams.",
+      "longDescription": "Standalone hackathon build (Apache-2.0, kept separate from blockchain coursework) created for QDay Aevum Builder Challenge #1 (build window Nov 16 to Dec 11, 2026). Targets QDay Aevum Testnet (Chain ID 44005 / `0xABE5`) using canonical `tUSD8` (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimals). Combines four Rust crates (`aevum-core`, `aevum-evm`, `aevum-web`, `aevum-cli`), the `AevumCoPVault.sol` Foundry contract, and a zero-framework HTML/CSS/JS control panel served by Axum with strict CSP headers.",
+      "role": "Rust & Smart Contract Engineer",
       "duration": "Dec 2026",
       "features": [
         "Confirmation of Payee (CoP) and address-poisoning guard: on-chain `Keccak256(normalized_name:salt)` commitments, constant-time `ct_eq_32` checks, and packed `u64` edge-key (`addr[0..4] || addr[16..20]`) lookalike scanning.",
@@ -420,10 +421,10 @@
       }
     },
     "proj-7": {
-      "title": "Algorithms & Data Structures Library (C / TDD)",
-      "description": "UniTO Algorithms and Data Structures (A.Y. 2024/2025) C library suite implementing generic sorting, memoized edit distance, chained hash tables, and sparse graphs with BFS, validated test-first with Unity.",
-      "longDescription": "Coursework laboratory project for Algorithms and Data Structures (9 CFU, A.Y. 2024/2025) at the University of Turin (116 total commits: course template begins 2024-09-17 by Harniver, Seintian/Christian Santarelli authored 61 commits from 2024-10-09 to 2025-01-18, samuele2004 authored 32 commits, plus course template authors; later imported to GitHub on 2025-09-06). Emphasizes clean modular C design, generic data structures, asymptotic complexity guarantees, and test-driven validation with the Unity C framework.",
-      "role": "C Developer (Group Project)",
+      "title": "Algorithms & Data Structures Library",
+      "description": "Modular C library implementing generic sorting, memoized edit distance, chained hash tables, and sparse graphs with BFS, validated test-first with Unity.",
+      "longDescription": "Group laboratory suite focused on modular C design, generic data structures, asymptotic bounds, and test-driven validation with the Unity C framework. Originally developed on GitLab during the winter semester and imported to GitHub in September 2025.",
+      "role": "C Developer",
       "duration": "Oct 2024 - Jan 2025",
       "features": [
         "`ex1/`: generic sorting algorithms (`algo.c`) and CSV record parsing/sorting driver (`csv.c`, `main.c`).",
@@ -440,13 +441,13 @@
       "implementation": [
         "Per-exercise directory isolation (`ex1/`, `ex2/`, `ex3/`, `ex3-4/`) each with its own `Makefile`, `src/`, `lib/`, and `tests/` separating library objects from driver and Unity test binaries.",
         "Dynamic heap management (`malloc`/`free`) audited for leaks and invalid accesses with Valgrind.",
-        "Note on timeline: previously listed with the GitHub import date (Sep 2025 - Oct 2025); actual student git history runs from 2024-10-09 to 2025-01-18 (instructor template history begins 2024-09-17)."
+        "Timeline note: GitHub import happened in Sep 2025; actual team history runs from 2024-10-09 to 2025-01-18 (course template begins 2024-09-17)."
       ]
     },
     "proj-1": {
       "title": "GreenHabits (Web Technologies)",
       "description": "Full-stack sustainability platform built with Java 25, Spring Boot 4.0.0, React 19, TypeScript, Vite 7, PostgreSQL 16, and Redis 7, wired via Docker Compose with Prometheus, Grafana, Loki, and Promtail.",
-      "longDescription": "Solo exam project for Web Technologies (A.Y. 2025/2026) at the University of Turin (220 commits authored by Seintian from 2025-10-04 to 2026-01-21). Combines a layered Spring Boot 4.0.0 REST API (Java 25, Gradle 9, PostgreSQL 16, Redis 7) with a React 19.1.1 / TypeScript SPA and an integrated observability stack (Prometheus, Grafana, Loki, Promtail) orchestrated in a single Docker Compose topology.",
+      "longDescription": "Full-stack habit-tracking platform combining a layered Spring Boot 4.0.0 REST API (Java 25, Gradle 9, PostgreSQL 16, Redis 7) with a React 19.1.1 / TypeScript SPA and an integrated observability stack (Prometheus, Grafana, Loki, Promtail) inside one Docker Compose setup.",
       "role": "Full-Stack Developer",
       "duration": "Oct 2025 - Jan 2026",
       "docs": "README",
@@ -472,8 +473,8 @@
     },
     "proj-2": {
       "title": "School Outreach Portal (HCI)",
-      "description": "Accessible bilingual React 19 + TypeScript portal aggregating Department of Computer Science (UniTO) school outreach programs (Social4School, AIRLab), labs, and orientation events.",
-      "longDescription": "Developed for the Human-Computer Interaction course (A.Y. 2025/2026) at the University of Turin (26 commits from 2025-12-04 to 2025-12-17: 25 by Seintian, 1 by Salvatore Rudisi). Unifies fragmented department public-engagement pages into a single responsive, accessible, bilingual (EN/IT) prototype aimed at students, teachers, and school principals, published live via GitHub Pages.",
+      "description": "Accessible bilingual React 19 + TypeScript portal collecting Computer Science department school outreach programs (Social4School, AIRLab), labs, and orientation events.",
+      "longDescription": "Responsive, accessible EN/IT web portal unifying scattered department public-engagement pages (Social4School, AIRLab, orientation events) for students, teachers, and school principals, published live via GitHub Pages.",
       "role": "Frontend Developer & UX Engineer",
       "duration": "Dec 2025",
       "features": [
@@ -494,10 +495,10 @@
       ]
     },
     "proj-8": {
-      "title": "Anime Dataset Analysis & Data Storytelling (HCI)",
+      "title": "Anime Dataset Analysis (HCI)",
       "description": "Reproducible Python (>=3.14, `uv`) ETL and data storytelling pipeline processing 130M+ records across 12 CSV tables into Parquet for exploratory, statistical, and geospatial analysis.",
-      "longDescription": "Team coursework assignment for the Human-Computer Interaction module (A.Y. 2025/2026) at the University of Turin (78 commits from 2025-12-18 to 2026-02-03: 29 by Seintian, 24 by Gintokiz, 24 by Salvatore Rudisi, 1 by Rudy3169). Transforms raw CSV exports exceeding 130 million records spanning anime catalogs, characters, voice actors/staff, and user ratings into columnar Parquet datasets to produce statistical narratives, trend analyses, and geospatial visualizations.",
-      "role": "Data Analyst (Group Project)",
+      "longDescription": "Team data storytelling pipeline transforming raw CSV exports exceeding 130 million records (anime catalogs, characters, voice actors/staff, and user ratings) into columnar Parquet datasets to produce statistical narratives, trend analyses, and geospatial visualizations.",
+      "role": "Data Analyst",
       "duration": "Dec 2025 - Feb 2026",
       "features": [
         "ETL (Extract, Transform, Load) pipeline (`01_cleaning.ipynb`) converting 12 read-only raw CSV tables (`details`, `stats`, `recommendations`, `characters`, `character_nicknames`, `character_anime_works`, `person_details`, `person_voice_works`, `person_anime_works`, `profiles`, `ratings`, `favs`) into typed `.parquet` datasets under `data/processed/`.",
