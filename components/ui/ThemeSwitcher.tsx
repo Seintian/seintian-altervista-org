@@ -5,9 +5,27 @@ import { Sun, Moon, Monitor } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useIsMounted } from "@/hooks/useIsMounted";
 
+type ThemeMode = "system" | "light" | "dark";
+
+// Always flip visibly away from system on the first click while keeping all
+// three modes reachable regardless of whether the OS prefers light or dark.
+function getNextTheme(
+  current: string | undefined,
+  systemTheme: "light" | "dark" | undefined
+): ThemeMode {
+  const osIsDark = systemTheme === "dark";
+  if (current === "system") {
+    return osIsDark ? "light" : "dark";
+  }
+  if (current === "light") {
+    return osIsDark ? "dark" : "system";
+  }
+  return osIsDark ? "system" : "light";
+}
+
 export default function ThemeSwitcher() {
   const mounted = useIsMounted();
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme, systemTheme } = useTheme();
   const { t } = useTranslation();
 
   if (!mounted) {
@@ -21,15 +39,10 @@ export default function ThemeSwitcher() {
     );
   }
 
+  const nextTheme = getNextTheme(theme, systemTheme);
+
   const cycleTheme = () => {
-    if (theme === "system") {
-      // Toggle away from the currently resolved OS theme on first click.
-      setTheme(resolvedTheme === "dark" ? "light" : "dark");
-    } else if (theme === "dark") {
-      setTheme("light");
-    } else {
-      setTheme("system");
-    }
+    setTheme(nextTheme);
   };
 
   const renderIcon = () => {
@@ -38,20 +51,24 @@ export default function ThemeSwitcher() {
     return <Monitor className="h-4 w-4" aria-hidden="true" />;
   };
 
-  const getAriaLabel = () => {
-    if (theme === "light") return t("theme.light", "Light mode");
-    if (theme === "dark") return t("theme.dark", "Dark mode");
-    const resolved = resolvedTheme === "dark" ? t("theme.dark", "Dark") : t("theme.light", "Light");
+  const modeLabel = (mode: string | undefined) => {
+    if (mode === "light") return t("theme.light", "Light mode");
+    if (mode === "dark") return t("theme.dark", "Dark mode");
+    const resolved =
+      systemTheme === "dark" ? t("theme.dark", "Dark mode") : t("theme.light", "Light mode");
     return `${t("theme.system", "System theme")} (${resolved})`;
   };
+
+  const ariaLabel = `${modeLabel(theme)}. ${t("theme.switch_to", "Switch to")}: ${modeLabel(nextTheme)}`;
 
   return (
     <button
       type="button"
       onClick={cycleTheme}
+      data-theme-mode={theme ?? "system"}
       className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
-      aria-label={getAriaLabel()}
-      title={getAriaLabel()}
+      aria-label={ariaLabel}
+      title={ariaLabel}
     >
       {renderIcon()}
     </button>
