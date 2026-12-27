@@ -73,7 +73,7 @@
       "description": "Daemon di telemetria Linux in Rust per il cluster HPC4AI. Separa il polling bloccante dell'hardware dall'esportazione asincrona su rete, con hot path a zero allocazioni, logging via `io_uring` e controllo del drift temporale.",
       "longDescription": "Sviluppato come tesi triennale all'Università di Torino per il cluster HPC4AI, YATAL (Yet Another Telemetry Agent for Linux) raccoglie metriche con basso overhead sui nodi di calcolo. Unisce letture da Linux PSI e socket RTNetlink, API Out-of-Band BMC Redfish e PDU Modbus TCP. La tesi confronta inoltre allocatori concorrenti (jemalloc e mimalloc), mostrando perché il decay-purging in background serve a evitare memory pinning nei daemon persistenti.",
       "role": "Ingegnere del software di sistema e tesista",
-      "duration": "Apr 2026 - Set 2026",
+      "duration": "Apr 2026 - Nov 2026",
       "features": [
         "Bridge ibrido sync-async che isola le letture bloccanti dell'hardware dai worker asincroni di rete Tokio.",
         "Controlli temporali che compensano lo skew dei clock BMC Out-of-Band e scartano campioni obsoleti prima della scrittura su InfluxDB.",
@@ -92,7 +92,8 @@
         "Pipeline di telemetria in safe Rust senza dereferenziazioni di puntatori grezzi.",
         "Memorizzazione inline sullo stack fino a 8 campi per metrica tramite SmallVec, evitando allocazioni sull'heap.",
         "Configurazione runtime di `tikv-jemalloc-ctl` (`background_thread: true`) per restituire al sistema operativo la memoria transitoria liberata.",
-        "Tracciamento esplicito dell'offset `pwrite` su thread `tokio-uring` dedicati per lo spooling locale su disco."
+        "Tracciamento esplicito dell'offset `pwrite` su thread `tokio-uring` dedicati per lo spooling locale su disco.",
+        "Aggiornato fino alla v2.1.4 (Nov 2026) con suite di benchmark Criterion, migrazioni a `jiff`/`serde_json`, cache dei metadati NVML e letture limitate su socket di controllo ed errori HTTP."
       ],
       "links": {
         "thesis": "Documentazione tesi",
@@ -105,6 +106,7 @@
       "theory": "Fondamenti e scelte di progetto",
       "implementation": "Dettagli implementativi",
       "type": "Categoria",
+      "collaboration": "Gruppo",
       "role": "Ruolo",
       "duration": "Periodo",
       "technologies": "Tecnologie",
@@ -121,6 +123,16 @@
       "university": "Università",
       "personal": "Personale",
       "freelance": "Freelance"
+    },
+    "collaboration": {
+      "solo": "Individuale",
+      "group": "In gruppo"
+    },
+    "filters": {
+      "all": "Tutti",
+      "origin_label": "Filtra per origine",
+      "collab_label": "Filtra per tipo di team",
+      "any_team": "Qualsiasi"
     },
     "proj-gym": {
       "title": "Sistema di gestione palestra",
@@ -349,33 +361,32 @@
     },
     "proj-librbipc": {
       "title": "librbipc: Ring buffer IPC lock-free a memoria condivisa",
-      "description": "Libreria IPC MPMC lock-free a memoria condivisa in ISO C23 per Linux, senza dipendenze esterne. Attesa ibrida a 4 livelli, 0.13% CPU in idle via `futex2`, recupero da crash con `pidfd_open` e batching oltre 50M msgs/s.",
-      "longDescription": "librbipc è una libreria IPC senza dipendenze scritta in ISO C23 per Linux. Implementa un ring buffer multi-producer, multi-consumer (MPMC) a memoria condivisa con percorsi veloci fino a 200 ns half-RTT, 0.13% di CPU in idle tramite sospensione Dekker su `sys_futex`, recupero deterministico da crash (`pidfd_open`), batching vettoriale B-Queue (50.68M msgs/s), scritture streaming non-temporali AVX2 (19.87 GB/s), notifiche `eventfd`/`epoll` e pub-sub multicast 1-a-N.",
+      "description": "Libreria IPC MPMC lock-free a memoria condivisa per Linux in ISO C stratificato (da C99 a C23/C2y), senza dipendenze (v3.2.0). CPU in idle dello 0.1-0.2% via `sys_futex_waitv`, recupero crash con `pidfd_open`, batching `RBIPC_FLAG_SOA` fino a 214.64 Mops/s e SCQ `Cache_Remap`.",
+      "longDescription": "librbipc (v3.2.0) è una libreria IPC senza dipendenze scritta in ISO C stratificato (da C99 a C23/C2y) per Linux. Implementa un ring buffer multi-producer, multi-consumer (MPMC) a memoria condivisa con 0.1-0.2% di CPU in idle tramite sospensione Dekker su `sys_futex_waitv`, recupero deterministico da crash (`pidfd_open`), batching vettoriale B-Queue (74.07 Mops/s Batch-32 su `i5-6300U` AC; 214.64 Mops/s 2P-2C e 201.15 Mops/s 4P-4C con ABI v3 `RBIPC_FLAG_SOA` su `i9-14900` a 24 core), permutazione indici SCQ `Cache_Remap`, scritture streaming non-temporali, notifiche `eventfd`/`epoll` edge-coalesced stile NAPI e pub-sub multicast 1-a-N.",
       "role": "Systems Software Engineer",
-      "duration": "Ott 2026",
+      "duration": "Ott 2026 - Dic 2026",
       "features": [
-        "Attesa ibrida a 4 livelli: micro-spin limitato (48 cicli pause/yield), attesa hardware Intel WAITPKG (`UMWAIT`/`UMONITOR`) o ARM64 WFET, barriere asimmetriche Dekker e Linux 5.16+ `futex2` (`sys_futex_waitv`).",
-        "Recupero da crash senza race condition: verifica i peer tramite `pidfd_open` e `poll`, marca gli slot abbandonati (`RBIPC_SLOT_POISONED`), ripara ticket orfani e applica lease temporali ai consumer.",
-        "Batching vettoriale B-Queue che ammortizza ticket atomici e barriere su slot contigui fino a 50.68M msgs/s con scanner AVX2 e ARM64 NEON.",
-        "Scritture streaming non-temporali fino a 19.87 GB/s (+105% rispetto a `memcpy` standard) per payload >= 256 B con `_mm256_stream_si256`, riducendo inquinamento della cache e traffico RFO.",
-        "Memoria virtuale mappata due volte (`MAP_FIXED` mirror 2x) per letture e scritture contigue a fine buffer senza aritmetica modulo.",
-        "Supporta notifiche `eventfd` per `epoll`/`io_uring`, multicast 1-a-N con cursori indipendenti e passaggio descrittori `memfd_create` via `SCM_RIGHTS`."
+        "Attesa ibrida a 4 livelli: micro-spin limitato, attesa hardware Intel WAITPKG (`UMWAIT`/`UMONITOR`) o ARM64 WFET, barriere asimmetriche Dekker e Linux 5.16+ `futex2` (`sys_futex_waitv`) con 0.1-0.2% CPU in idle.",
+        "Recupero da crash senza race condition: verifica i peer tramite `pidfd_open` e `poll`, marca gli slot abbandonati (`RBIPC_SLOT_POISONED`), rilascia il ticket su uscite `POISONED` e applica lease temporali ai consumer.",
+        "Batching vettoriale B-Queue e ABI v3 `RBIPC_FLAG_SOA`: 74.07 Mops/s Batch-32 su Skylake Mobile 2 core (`i5-6300U` AC), 214.64 Mops/s (2P-2C) e 201.15 Mops/s (4P-4C) su Raptor Lake 24 core (`i9-14900`).",
+        "Permutazione degli indici SCQ `Cache_Remap` (`RBIPC_FLAG_CACHE_REMAP`), misurata fino a +49.5% (1P-1C) e +23.9% (2P-2C) su MPMC SOA a singolo slot.",
+        "Scritture streaming non-temporali e memoria virtuale mappata due volte (`MAP_FIXED` mirror 2x) per letture e scritture contigue a fine buffer senza aritmetica modulo.",
+        "Notifiche `eventfd`/`epoll` edge-coalesced stile NAPI, multicast 1-a-N con cursori indipendenti e passaggio descrittori `memfd_create` via `SCM_RIGHTS`."
       ],
       "theory": [
         "Ring buffer sequence-turn di Vyukov con ticket monotoni a 64 bit e sequenze per slot per evitare colli di bottiglia CAS globali e problemi ABA.",
         "La sincronizzazione asimmetrica Dekker sposta il costo dell'ordinamento fuori dal fast path del producer via `sys_membarrier`, evitando `MFENCE` in assenza di contesa.",
         "Rilevamento a runtime delle estensioni CPU e syscall kernel (`futex2`, WAITPKG, AVX-512/AVX2, WFxT) con fallback POSIX portabile.",
-        "Slot allineati a 64 byte imposti da `static_assert` C23 per eliminare il false sharing tra linee di cache."
+        "Slot allineati a 64 byte e rimappatura indici SCQ per ridurre il false sharing tra linee di cache."
       ],
       "implementation": [
-        "ISO C23 (`-std=c23`) testato su GCC 13/14 e Clang 17/18 con ASan, TSan e versionamento simboli GNU (`LIBRBIPC_1.0`).",
-        "Attesa multi-word a 64 bit con `sys_futex_waitv`, risvegli a 299 ns p50 osservando insieme contatori di sequenza e flag di chiusura.",
+        "ISO C stratificato (da C99 a C23/C2y) con ASan, TSan, fix clang-tidy e versionamento esplicito dei simboli GNU.",
         "Memoria condivisa via `memfd_create` o POSIX shm, sigillata con `fcntl` (`F_ADD_SEALS`) e protetta da checksum hardware Castagnoli CRC32C.",
-        "Confrontata con benchmark su desktop multi-core e laptop in throttling termico contro DPDK `rte_ring`, LMAX Disruptor, POSIX `mqueue` e `AF_UNIX`."
+        "Gli harness di benchmark includono fingerprint dell'ambiente nativo e confronti con DPDK `rte_ring`, LMAX Disruptor, POSIX `mqueue` e `AF_UNIX`."
       ],
       "links": {
         "readme": "Architettura",
-        "benchmarks": "Suite benchmark"
+        "benchmarks": "Benchmark"
       }
     },
     "resonance_active": "Filtro tecnologia:",
@@ -390,8 +401,8 @@
     "projects": {
       "title": "Progetti selezionati",
       "description": "Librerie di sistema, daemon di telemetria, progetti universitari e applicazioni web.",
-      "featured_heading": "Sistemi e progetti principali",
-      "archive_heading": "Corsi universitari e web"
+      "featured_heading": "Progetti in evidenza",
+      "archive_heading": "Altri progetti"
     },
     "education": {
       "title": "Formazione e certificazioni",
@@ -452,6 +463,8 @@
     "github_repo": "Repository GitHub",
     "live_demo": "Sito live",
     "source_code": "Sorgente",
+    "private_repo": "Repo privata",
+    "private_repo_detail": "Repository privata (sorgente disponibile su richiesta)",
     "read_notes": "Apri scheda progetto",
     "read_yatal_notes": "Apri scheda YATAL",
     "search_placeholder": "Tag, titolo o linguaggio",
