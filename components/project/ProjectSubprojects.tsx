@@ -3,6 +3,7 @@
 import { useTranslation } from "react-i18next";
 import { formatCodeSpans } from "@/lib/formatText";
 import { ProjectType } from "@/types/portfolio";
+import ProjectGallery from "@/components/project/ProjectGallery";
 
 interface ProjectSubprojectsProps {
   project: ProjectType;
@@ -93,6 +94,7 @@ export default function ProjectSubprojects({ project }: ProjectSubprojectsProps)
                   </a>
                 ))}
               </div>
+              <ProjectGallery screenshots={sub.screenshots} compact />
             </article>
           );
         })}

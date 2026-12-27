@@ -19,6 +19,15 @@ export interface CustomLink {
     icon?: "document" | "video" | "link" | "external";
 }
 
+export interface ProjectScreenshot {
+    src: string;
+    width: number;
+    height: number;
+    altKey: string;
+    captionKey: string;
+    kind?: "web" | "cli" | "plot";
+}
+
 export interface SubProjectRef {
     id: string;
     titleKey: string;
@@ -29,6 +38,7 @@ export interface SubProjectRef {
     collaboration?: CollaborationType;
     technologies: string[];
     customLinks?: CustomLink[];
+    screenshots?: ProjectScreenshot[];
 }
 
 export interface ProjectType {
@@ -48,6 +58,7 @@ export interface ProjectType {
     roleKey?: string;
     durationKey?: string;
     customLinks?: CustomLink[];
+    screenshots?: ProjectScreenshot[];
     subprojects?: SubProjectRef[];
 }
 

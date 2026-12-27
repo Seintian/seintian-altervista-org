@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ProjectType } from "@/types/portfolio";
 import ProjectHeader from "@/components/project/ProjectHeader";
 import ProjectOverview from "@/components/project/ProjectOverview";
+import ProjectGallery from "@/components/project/ProjectGallery";
 import ProjectSubprojects from "@/components/project/ProjectSubprojects";
 import ProjectFeatures from "@/components/project/ProjectFeatures";
 import ProjectTheory from "@/components/project/ProjectTheory";
@@ -34,6 +35,7 @@ export default function ProjectClientPage({
       <div className="grid grid-cols-1 gap-10 border-t border-[var(--rule)] pt-10 lg:grid-cols-12 lg:gap-12">
         <div className="divide-y divide-[var(--rule)] lg:col-span-8">
           <ProjectOverview project={project} />
+          <ProjectGallery screenshots={project.screenshots} />
           <ProjectSubprojects project={project} />
           <ProjectFeatures project={project} />
           <ProjectTheory project={project} />
