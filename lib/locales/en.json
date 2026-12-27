@@ -368,9 +368,13 @@
         "design": "Design report"
       },
       "screenshots": {
-        "tests": {
-          "alt": "Unity unit test summary for POSIX simulation (51 passed)",
-          "caption": "Unity test summary covering config parsing, prime sizing, and hash tables (51 passed)."
+        "log": {
+          "alt": "Director process log for a TIMEOUT simulation run",
+          "caption": "Director log excerpt across initialization, Day 10 completion, child reaping, and IPC cleanup."
+        },
+        "stats": {
+          "alt": "libfort ASCII table rendered from workers_stats.csv after a TIMEOUT run",
+          "caption": "Worker statistics rendered with `libfort` from `workers_stats.csv` (`TIMEOUT`, 10 days)."
         }
       }
     },
@@ -544,7 +548,7 @@
       ],
       "theory": [
         "Controller-service-repository layering separating HTTP contracts, business rules, and JPA/Hibernate persistence.",
-        "Elimination of N+1 ORM query storms via `LEFT JOIN FETCH`, DTO projections (MapStruct 1.6.3), Hibernate fetch-size hints, and covering index `idx_activity_user_summary`.",
+        "Reduction of N+1 ORM queries via `LEFT JOIN FETCH`, DTO projections (MapStruct 1.6.3), Hibernate fetch-size hints, and covering index `idx_activity_user_summary`.",
         "Declarative container networking ensuring database checksums (`--data-checksums`), Redis cache initialization (`redis-init`), and startup healthcheck ordering."
       ],
       "implementation": [

@@ -368,9 +368,13 @@
         "design": "Report di progetto"
       },
       "screenshots": {
-        "tests": {
-          "alt": "Riepilogo test Unity della simulazione POSIX (51 superati)",
-          "caption": "Riepilogo test Unity su parsing INI, numeri primi e hash table (51 superati)."
+        "log": {
+          "alt": "Log del processo director per una simulazione terminata per TIMEOUT",
+          "caption": "Estratto di `director.log` tra inizializzazione, fine Giorno 10, raccolta processi figli e pulizia IPC."
+        },
+        "stats": {
+          "alt": "Tabella ASCII libfort generata da workers_stats.csv dopo un run TIMEOUT",
+          "caption": "Statistiche operatori rese con `libfort` da `workers_stats.csv` (`TIMEOUT`, 10 giorni)."
         }
       }
     },

@@ -244,11 +244,19 @@ export const projects: ProjectType[] = [
         durationKey: "projects.proj-6.duration",
         screenshots: [
             {
-                src: "/images/projects/unito-operating-systems-24-25/cli-tests.webp",
+                src: "/images/projects/unito-operating-systems-24-25/sim-log.webp",
                 width: 1200,
-                height: 670,
-                altKey: "projects.proj-6.screenshots.tests.alt",
-                captionKey: "projects.proj-6.screenshots.tests.caption",
+                height: 648,
+                altKey: "projects.proj-6.screenshots.log.alt",
+                captionKey: "projects.proj-6.screenshots.log.caption",
+                kind: "cli"
+            },
+            {
+                src: "/images/projects/unito-operating-systems-24-25/workers-stats.webp",
+                width: 1200,
+                height: 433,
+                altKey: "projects.proj-6.screenshots.stats.alt",
+                captionKey: "projects.proj-6.screenshots.stats.caption",
                 kind: "cli"
             }
         ],
