@@ -53,6 +53,65 @@ export const projects: ProjectType[] = [
                 labelKey: "projects.proj-librbipc.links.benchmarks",
                 url: "https://github.com/Seintian/librbipc/blob/main/BENCHMARKS.md",
                 icon: "external"
+            },
+            {
+                labelKey: "projects.proj-librbipc.links.profiling",
+                url: "https://github.com/Seintian/librbipc/blob/main/PROFILING_ANALYSIS.md",
+                icon: "document"
+            }
+        ]
+    },
+    {
+        id: "proj-anchuan",
+        slug: "anchuan-sccii-linux",
+        titleKey: "projects.proj-anchuan.title",
+        descriptionKey: "projects.proj-anchuan.description",
+        url: "",
+        repo: "https://github.com/Seintian/anchuan-sccii-linux",
+        technologies: ["Python", "Linux Systems", "SCSI / SG_IO", "Reverse Engineering", "Cryptography", "USB"],
+        category: "featured",
+        origin: "personal",
+        collaboration: "solo",
+        themeColor: "slate",
+        roleKey: "projects.proj-anchuan.role",
+        durationKey: "projects.proj-anchuan.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-anchuan.links.protocol",
+                url: "https://github.com/Seintian/anchuan-sccii-linux/blob/main/docs/PROTOCOL_SPEC.md",
+                icon: "document"
+            },
+            {
+                labelKey: "projects.proj-anchuan.links.architecture",
+                url: "https://github.com/Seintian/anchuan-sccii-linux/blob/main/docs/ARCHITECTURE.md",
+                icon: "document"
+            },
+            {
+                labelKey: "projects.proj-anchuan.links.matrix",
+                url: "https://github.com/Seintian/anchuan-sccii-linux/blob/main/docs/FEATURE_MATRIX.md",
+                icon: "external"
+            }
+        ]
+    },
+    {
+        id: "proj-privvault",
+        slug: "privvault",
+        titleKey: "projects.proj-privvault.title",
+        descriptionKey: "projects.proj-privvault.description",
+        url: "",
+        repo: "https://github.com/Seintian/privvault",
+        technologies: ["Python", "Cryptography", "AES-256-GCM", "Argon2id", "CLI"],
+        category: "featured",
+        origin: "personal",
+        collaboration: "solo",
+        themeColor: "blue",
+        roleKey: "projects.proj-privvault.role",
+        durationKey: "projects.proj-privvault.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-privvault.links.security",
+                url: "https://github.com/Seintian/privvault/blob/main/SECURITY.md",
+                icon: "document"
             }
         ]
     },
@@ -69,7 +128,14 @@ export const projects: ProjectType[] = [
         collaboration: "solo",
         themeColor: "red",
         roleKey: "projects.proj-4.role",
-        durationKey: "projects.proj-4.duration"
+        durationKey: "projects.proj-4.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-4.links.testing",
+                url: "https://github.com/Seintian/libnumakit/blob/master/docs/TESTING.md",
+                icon: "document"
+            }
+        ]
     },
     {
         id: "proj-5",
@@ -111,7 +177,14 @@ export const projects: ProjectType[] = [
         collaboration: "group",
         themeColor: "indigo",
         roleKey: "projects.proj-6.role",
-        durationKey: "projects.proj-6.duration"
+        durationKey: "projects.proj-6.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-6.links.design",
+                url: "https://github.com/Seintian/unito-operative-systems-24-25/blob/main/app/docs/design_report.md",
+                icon: "document"
+            }
+        ]
     },
     {
         id: "proj-3",
@@ -127,6 +200,56 @@ export const projects: ProjectType[] = [
         themeColor: "slate",
         roleKey: "projects.proj-3.role",
         durationKey: "projects.proj-3.duration"
+    },
+    {
+        id: "proj-blockchain",
+        slug: "unito-blockchain-25-26",
+        titleKey: "projects.proj-blockchain.title",
+        descriptionKey: "projects.proj-blockchain.description",
+        url: "",
+        repo: "https://github.com/Seintian/unito-blockchain-25-26",
+        technologies: ["Python", "Solidity", "Bitcoin Script", "Ethereum", "Hardhat", "React"],
+        category: "core-cs",
+        origin: "university",
+        collaboration: "solo",
+        themeColor: "amber",
+        roleKey: "projects.proj-blockchain.role",
+        durationKey: "projects.proj-blockchain.duration",
+        subprojects: [
+            {
+                id: "payment-communities",
+                titleKey: "projects.proj-blockchain.subprojects.payment-communities.title",
+                descriptionKey: "projects.proj-blockchain.subprojects.payment-communities.description",
+                repo: "https://github.com/Seintian/unito-blockchain-25-26-payment-communities",
+                durationKey: "projects.proj-blockchain.subprojects.payment-communities.duration",
+                collaboration: "solo",
+                technologies: ["Python", "Bitcoin Script", "SegWit v0", "Pydantic", "Typer", "Docker"],
+                customLinks: [
+                    {
+                        labelKey: "projects.proj-blockchain.subprojects.payment-communities.docs_link",
+                        url: "https://github.com/Seintian/unito-blockchain-25-26-payment-communities/tree/master/docs",
+                        icon: "document"
+                    }
+                ]
+            },
+            {
+                id: "crowdfunding-protocol",
+                titleKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.title",
+                descriptionKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.description",
+                repo: "https://github.com/Seintian/unito-blockchain-25-26-crowdfunding-protocol",
+                url: "https://crowdfunding-frontend-theta.vercel.app",
+                durationKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.duration",
+                collaboration: "solo",
+                technologies: ["Solidity", "OpenZeppelin", "Hardhat", "TypeScript", "Ethers.js", "React"],
+                customLinks: [
+                    {
+                        labelKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.adr_link",
+                        url: "https://github.com/Seintian/unito-blockchain-25-26-crowdfunding-protocol/tree/master/docs/decisions",
+                        icon: "document"
+                    }
+                ]
+            }
+        ]
     },
     {
         id: "proj-7",
@@ -162,6 +285,11 @@ export const projects: ProjectType[] = [
                 labelKey: "projects.proj-1.docs",
                 url: "https://github.com/Seintian/unito-web-technologies-25-26/blob/master/README.md",
                 icon: "document"
+            },
+            {
+                labelKey: "projects.proj-1.links.report",
+                url: "https://github.com/Seintian/unito-web-technologies-25-26/blob/master/docs/report_en.md",
+                icon: "document"
             }
         ]
     },
@@ -193,7 +321,14 @@ export const projects: ProjectType[] = [
         collaboration: "group",
         themeColor: "amber",
         roleKey: "projects.proj-8.role",
-        durationKey: "projects.proj-8.duration"
+        durationKey: "projects.proj-8.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-8.links.report",
+                url: "https://github.com/Seintian/unito-hci-data-analysis-25-26/blob/master/report/project_report.md",
+                icon: "document"
+            }
+        ]
     },
     {
         id: "proj-gym",
