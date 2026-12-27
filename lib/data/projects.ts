@@ -252,6 +252,33 @@ export const projects: ProjectType[] = [
         ]
     },
     {
+        id: "proj-qday",
+        slug: "qday-aevum",
+        titleKey: "projects.proj-qday.title",
+        descriptionKey: "projects.proj-qday.description",
+        url: "",
+        repo: "https://github.com/Seintian/qday-aevum",
+        technologies: ["Rust", "Solidity", "Foundry", "Axum", "Linux Systems", "Web3"],
+        category: "core-cs",
+        origin: "personal",
+        collaboration: "solo",
+        themeColor: "emerald",
+        roleKey: "projects.proj-qday.role",
+        durationKey: "projects.proj-qday.duration",
+        customLinks: [
+            {
+                labelKey: "projects.proj-qday.links.architecture",
+                url: "https://github.com/Seintian/qday-aevum/blob/main/docs/ARCHITECTURE.md",
+                icon: "document"
+            },
+            {
+                labelKey: "projects.proj-qday.links.context",
+                url: "https://github.com/Seintian/qday-aevum/blob/main/docs/HACKATHON_CONTEXT.md",
+                icon: "document"
+            }
+        ]
+    },
+    {
         id: "proj-7",
         slug: "unito-algorithms-and-data-structures-24-25",
         titleKey: "projects.proj-7.title",
