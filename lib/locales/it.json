@@ -141,6 +141,10 @@
         "telemetry": {
           "alt": "Campioni dell'exporter stdout di YATAL per memoria, CPU, statistiche di sistema, PSI e stato del daemon",
           "caption": "Campioni dell'exporter stdout per memoria, CPU, statistiche di sistema, PSI e stato del daemon."
+        },
+        "logs": {
+          "alt": "Log debug di YATAL con discovery plugin, socket di controllo e arresto ordinato",
+          "caption": "Log di ciclo di vita con `log_level: \"debug\"` (discovery plugin, socket di controllo e arresto)."
         }
       }
     },

@@ -24,6 +24,14 @@ export const projects: ProjectType[] = [
                 altKey: "projects.proj-yatal.screenshots.telemetry.alt",
                 captionKey: "projects.proj-yatal.screenshots.telemetry.caption",
                 kind: "cli"
+            },
+            {
+                src: "/images/projects/yatal/cli-logs.webp",
+                width: 1200,
+                height: 972,
+                altKey: "projects.proj-yatal.screenshots.logs.alt",
+                captionKey: "projects.proj-yatal.screenshots.logs.caption",
+                kind: "cli"
             }
         ]
     },

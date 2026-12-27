@@ -141,6 +141,10 @@
         "telemetry": {
           "alt": "YATAL stdout exporter samples for memory, CPU, system stats, PSI, and daemon health",
           "caption": "Stdout exporter samples across memory, CPU, system stats, PSI, and daemon health."
+        },
+        "logs": {
+          "alt": "YATAL debug logs showing factory discovery, control socket setup, and staged shutdown",
+          "caption": "Lifecycle logs with `log_level: \"debug\"` (factory discovery, control socket, and shutdown)."
         }
       }
     },
