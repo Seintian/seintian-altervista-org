@@ -68,43 +68,15 @@
   ],
   "projects": {
     "empty_state": "Nessun progetto corrisponde al filtro attivo.",
-    "proj-yatal": {
-      "title": "YATAL: Daemon di telemetria Linux per HPC & AI",
-      "description": "Daemon di telemetria Linux in Rust per il cluster HPC4AI. Separa il polling bloccante dell'hardware dall'esportazione asincrona su rete, con hot path a zero allocazioni, logging via `io_uring` e controllo del drift temporale.",
-      "longDescription": "Sviluppato come tesi triennale all'Università di Torino per il cluster HPC4AI, YATAL (Yet Another Telemetry Agent for Linux) raccoglie metriche con basso overhead sui nodi di calcolo. Unisce letture da Linux PSI e socket RTNetlink, API Out-of-Band BMC Redfish e PDU Modbus TCP. La tesi confronta inoltre allocatori concorrenti (jemalloc e mimalloc), mostrando perché il decay-purging in background serve a evitare memory pinning nei daemon persistenti.",
-      "role": "Ingegnere del software di sistema e tesista",
-      "duration": "Apr 2026 - Nov 2026",
-      "features": [
-        "Bridge ibrido sync-async che isola le letture bloccanti dell'hardware dai worker asincroni di rete Tokio.",
-        "Controlli temporali che compensano lo skew dei clock BMC Out-of-Band e scartano campioni obsoleti prima della scrittura su InfluxDB.",
-        "Hot path a zero allocazioni con campi inline SmallVec nello stack, alberi di tag condivisi e buffer pool thread-local lock-free.",
-        "Logging asincrono su file tramite `io_uring` con rotazione dimensionale e fallback su Tokio async I/O.",
-        "Registro plugin compile-time basato sul crate inventory con hook contro il dead-stripping del linker.",
-        "Compressione Gzip adattiva che regola i livelli da 1 a 9 in base alla backpressure delle code di esportazione."
-      ],
-      "theory": [
-        "Le letture bloccanti su `/proc` e `/sys` girano su pool di thread dedicati così da non bloccare il reactor asincrono.",
-        "Applica i principi di jemalloc (tcache, arene 4xNcpu, decay purging) per ridurre contesa tra thread e memory pinning.",
-        "Allinea clock hardware non sincronizzati e gestisce reset dell'epoca Unix su nodi eterogenei.",
-        "Preserva le sezioni di registrazione statica dei plugin durante la link-time optimization (LTO) di LLVM."
-      ],
-      "implementation": [
-        "Pipeline di telemetria in safe Rust senza dereferenziazioni di puntatori grezzi.",
-        "Memorizzazione inline sullo stack fino a 8 campi per metrica tramite SmallVec, evitando allocazioni sull'heap.",
-        "Configurazione runtime di `tikv-jemalloc-ctl` (`background_thread: true`) per restituire al sistema operativo la memoria transitoria liberata.",
-        "Tracciamento esplicito dell'offset `pwrite` su thread `tokio-uring` dedicati per lo spooling locale su disco.",
-        "Aggiornato fino alla v2.1.4 (Nov 2026) con suite di benchmark Criterion, migrazioni a `jiff`/`serde_json`, cache dei metadati NVML e letture limitate su socket di controllo ed errori HTTP."
-      ],
-      "links": {
-        "thesis": "Documentazione tesi",
-        "benchmarks": "Report benchmark"
-      }
-    },
+    "resonance_active": "Filtro tecnologia:",
+    "resonance_count": "progetti corrispondenti",
+    "resonance_reset": "Rimuovi filtro",
     "details": {
       "overview": "Panoramica",
+      "subprojects": "Sotto-progetti d'esame inclusi",
       "features": "Funzionalità principali",
-      "theory": "Fondamenti e scelte di progetto",
-      "implementation": "Dettagli implementativi",
+      "theory": "Fondamenti accademici e scelte di progetto",
+      "implementation": "Dettagli implementativi e verifica",
       "type": "Categoria",
       "collaboration": "Gruppo",
       "role": "Ruolo",
@@ -134,151 +106,191 @@
       "collab_label": "Filtra per tipo di team",
       "any_team": "Qualsiasi"
     },
-    "proj-gym": {
-      "title": "Sistema di gestione palestra",
-      "description": "Applicazione web per un centro fitness locale, divisa tra sito pubblico e pannello staff per abbonamenti, schede di allenamento e orari. Realizzata con PHP, jQuery, Bulma CSS e MySQL.",
-      "longDescription": "Ha sostituito i registri cartacei di una palestra locale con un'applicazione PHP e MySQL dedicata a presenze, abbonamenti, schede, inventario attrezzature e orari dei corsi. Usa sessioni lato server senza framework pesanti.",
-      "role": "Sviluppatore full-stack (Freelance)",
-      "duration": "2022 - 2023",
+    "proj-yatal": {
+      "title": "YATAL: Daemon di telemetria Linux per HPC & AI",
+      "description": "Daemon di telemetria Linux in Rust (v2.1.4) sviluppato per il cluster HPC4AI di UniTO. Separa il polling bloccante dell'hardware dall'esportazione asincrona su rete, con hot path a zero allocazioni, spooling via `io_uring`, integrazione Redfish/Modbus e prove formali in Bend 2.",
+      "longDescription": "Sviluppato come tesi triennale in Informatica all'Università di Torino per il cluster HPC4AI, YATAL (Yet Another Telemetry Agent for Linux) raccoglie telemetria di nodo, acceleratori e infrastruttura con basso overhead sugli host di calcolo. Su 554 commit (553 di Seintian, più 1 commit iniziale di setup di birke il 2026-04-29), il workspace comprende `daemon`, `crates/core`, `crates/collectors`, `crates/exporters`, `crates/pipeline` e `benches`, per Linux x86_64 e arm64 (kernel 5.1+ consigliato). Unisce interfacce kernel e hardware (`/proc`, `/sys/class/hwmon`, PSI, RTNetlink `Stats64`, NVML) con API Out-of-Band BMC Redfish REST, PDU Modbus TCP ed endpoint Pandora FMS. In `docs/benchmarks/COMPARISON_REPORT.md`, la configurazione con 9 collector (0.20 Hz) e 5 exporter ha registrato 53.84 MB di RSS medio (54.88 MB max) e 0.0921% di CPU media in modalità base, e 63.16 MB di RSS medio (70.55 MB max) con 0.2041% di CPU media abilitando `redfish`, `pandorafms` e `modbus`. La tesi confronta inoltre gli allocatori concorrenti (jemalloc e mimalloc), chiarendo perché il decay purging in background evita l'accumulo persistente della RSS.",
+      "role": "Ingegnere del software di sistema e tesista",
+      "duration": "Apr 2026 - Nov 2026",
       "features": [
-        "Homepage pubblica separata dalla dashboard autenticata per lo staff.",
-        "Gestione di abbonamenti attivi e registro presenze.",
-        "Strumenti amministrativi per attrezzature e calendari dei corsi.",
-        "Layout responsivo per soci e personale su mobile e desktop."
+        "Sei livelli di telemetria: sensori scheda madre (`/sys/class/hwmon`), GPU NVIDIA (NVML), CPU/memoria/PSI (`/proc`), RTNetlink `Stats64`, API Out-of-Band BMC Redfish e metriche facility Modbus TCP / Pandora FMS.",
+        "Bridge ibrido sync-async che isola i thread bloccanti di lettura kernel/sysfs dagli exporter asincroni Tokio tramite canali limitati `tokio::sync::mpsc`.",
+        "Controlli sul drift temporale per compensare lo skew dei clock BMC Out-of-Band e scartare campioni obsoleti prima della scrittura su InfluxDB, mantenendo timestamp sincronizzati per ciclo di raccolta.",
+        "Hot path a zero allocazioni con campi `SmallVec` inline nello stack (fino a 8 campi), alberi di `Tags` condivisi con `PartialEq` logico, pool `recycle_pool` a due livelli e fan-out `Arc<Vec<MetricPoint>>`.",
+        "Logging e spooling asincrono su file tramite `io_uring` con rotazione dimensionale e fallback automatico su Tokio async file I/O se `io_uring` non è disponibile.",
+        "Registro plugin compile-time via crate `inventory` con preservazione dei simboli sotto LLVM LTO, stack decoratore per singola pipeline e compressione Gzip adattiva (livelli 1-9).",
+        "Rilevamento automatico dei limiti Cgroups v1/v2 in container e integrazione nativa con `systemd-journald` e `sd-notify`."
       ],
       "theory": [
-        "Modello script-per-page in PHP per ridurre requisiti di hosting ed evitare overhead di framework.",
-        "API di sessione e cookie per mantenere l'autenticazione tra le pagine.",
-        "Schema MySQL normalizzato per soci, istruttori e orari."
+        "Separare l'I/O bloccante dal reactor asincrono impedisce a sysfs/procfs di ritardare gli invii su rete; dalla serie v2.1.x+, `daemon/src/main.rs` è passato da 14 worker Tokio a `#[tokio::main(flavor = \"current_thread\")]` più `spawn_blocking`.",
+        "L'analisi sugli allocatori basata su jemalloc (`tcache`, arene 4xNcpu, decay purging) mostra come il rilascio in background limiti la memoria transitoria trattenuta nei daemon persistenti.",
+        "Filtraggio del drift e gestione dei reset dell'epoca riconciliano i timestamp eterogenei tra host e BMC, mantenendo scritture FIFO e coerenti nel tempo.",
+        "Le specifiche formali in `proofs/` (`LAWS.bend`, `PROOF.bend`, `Yatal.bend`) codificano invarianti di pipeline e resilienza verificate automaticamente in Bend 2.",
+        "Le misure di hardening bloccano SSRF su logout Redfish e target dinamici, limitano le letture su socket di controllo e body di errore HTTP ed eliminano panic su intervalli nulli o confini UTF-8 in `scrub_secrets`."
       ],
       "implementation": [
-        "Password salvate tramite l'API nativa `password_hash` con salt.",
-        "Flussi di login distinti tra soci e personale.",
-        "Query SQL scritte direttamente per i report sulle presenze.",
-        "Pubblicato su hosting condiviso Apache/Linux (AlterVista)."
-      ]
+        "Workspace in safe Rust fissato a `rust-version = \"1.99\"`, compilato in release con `lto = true` e `codegen-units = 1`.",
+        "Configurazione runtime di `tikv-jemalloc-ctl` (`background_thread: true`) e tracciamento esplicito dell'offset `pwrite` su thread `tokio-uring` dedicati.",
+        "Fast path lock-free `AtomicBool` per il recovery (22.39 ns mediani riportati nel changelog v2.1.4), spooling WAL spostato su `spawn_blocking`, `HeaderMap` pre-costruiti per `HttpTransport` e cache dei metadati NVML.",
+        "Correzioni di sicurezza fino alla v2.1.4 (2026-11-27): refresh 401 serializzato su Redfish, risoluzione DNS Modbus differita al reconnect, limiti finiti sullo schema intero `bmc_power`, salto del cooldown sui 4xx permanenti, validazione config prima del teardown e supporto IPv6.",
+        "Suite di benchmark Criterion estesa a 61 casi (nominali, edge, adversarial e fan-out) con `Throughput::Elements`/`Throughput::Bytes`, migrazione a `jiff`/`serde_json`, regole `cargo-deny` (`deny.toml`) e sandbox containerizzate con InfluxDB loopback e systemd opt-in."
+      ],
+      "links": {
+        "thesis": "Documentazione tesi",
+        "benchmarks": "Report benchmark"
+      }
     },
-    "proj-1": {
-      "title": "GreenHabits (Tecnologie Web)",
-      "description": "Applicazione web full-stack con Java Spring Boot, React/Vite (TypeScript) e PostgreSQL. Containerizzata con Docker Compose insieme a Prometheus, Grafana e Loki.",
-      "longDescription": "GreenHabits permette di tracciare abitudini sostenibili con una REST API in Java 25 e Spring Boot 4.0.0 e un frontend React 19, TypeScript e Vite con React Query v5. Docker Compose coordina applicazione, PostgreSQL 16, Redis 7.0+, Prometheus, Grafana, Loki e Promtail.",
-      "role": "Sviluppatore full-stack",
-      "duration": "Set 2025 - Gen 2026",
-      "docs": "Documentazione",
+    "proj-librbipc": {
+      "title": "librbipc: Ring buffer IPC lock-free a memoria condivisa",
+      "description": "Libreria IPC MPMC lock-free a memoria condivisa per Linux in ISO C stratificato (da C99 a C23/C2y), senza dipendenze (v3.2.0). CPU in idle 0.1-0.2% via `sys_futex_waitv`, recupero crash con `pidfd_open`, batching `RBIPC_FLAG_SOA` fino a 214.64 Mops/s e SCQ `Cache_Remap`.",
+      "longDescription": "`librbipc` (v3.2.0, Apache 2.0, 534 commit di Seintian dal 2026-10-05 al 2026-12-20) è una libreria IPC Linux senza dipendenze scritta in ISO C stratificato (da C99 a C23/C2y). Le API pubbliche sono divise tra `include/rbipc.h`, `include/rbipc_ipc.h` e `include/rbipc_pubsub.h`. Implementa un ring buffer Multi-Producer / Multi-Consumer (MPMC) a memoria condivisa progettato per fast path senza syscall, CPU passiva allo 0.1-0.2%, recupero da crash privo di race tra processi POSIX distinti (`memfd_create(2)` / `shm_open(3)`), batching vettoriale B-Queue, store streaming non-temporali, segnalazione `eventfd`/`epoll` edge-coalesced stile NAPI e pub-sub multicast 1-a-N.",
+      "role": "Systems Software Engineer",
+      "duration": "Ott 2026 - Dic 2026",
       "features": [
-        "Registrazione attività e statistiche con progressione esponenziale a livelli.",
-        "Autenticazione JWT con blacklist dei token e filtri Spring Security dedicati.",
-        "Dashboard centralizzate per metriche e log con Prometheus, Loki, Promtail e Grafana.",
-        "Singola rete Docker Compose per backend, frontend, database, cache e osservabilità."
+        "Sincronizzazione ibrida a 4 livelli: Tier 0 micro-pausa calibrata (`[32, 256]` cicli, ~1.000 ns), Tier 1 Intel WAITPKG (`UMONITOR`/`UMWAIT`: 2 us C0.1 o 5 us C0.2) e ARM64 FEAT_WFxT (`WFET`), Tier 2 barriere asimmetriche Dekker (`sys_membarrier(2)`) con Linux 5.16+ `futex2` (`sys_futex_waitv`) e Tier 3 sospensione passiva `SYS_futex` (0.1-0.2% CPU idle).",
+        "Gerarchia di trust configurabile: default Zero-Trust con tracking PID, slot poisoning e recupero `pidfd_open(2)` (10.07 Mops/s, +47.4% su DPDK `rte_ring` secondo il README); `RBIPC_FLAG_TRUSTED` (9.58-9.66 Mops/s); `RBIPC_FLAG_PACKED` (singolo atomico a 64 bit); modalità combinata (66-68 ns min / 92-93 ns p50 half-RTT).",
+        "Batching vettoriale B-Queue e ABI v3 `RBIPC_FLAG_SOA` (ring da 2.048 slot, 128 B/slot, `RBIPC_WAIT_ADAPTIVE`): 74.07 Mops/s (13.50 ns/op) Batch-32 1P-1C su i5-6300U AC 2 core, e 214.64 Mops/s (4.66 ns/op) 2P-2C / 201.15 Mops/s (4.97 ns/op) 4P-4C sugli 8 P-core non-SMT allocati di un i9-14900.",
+        "Permutazione degli indici SCQ `Cache_Remap` (`RBIPC_FLAG_CACHE_REMAP`) che distribuisce ticket consecutivi su linee di cache `soa_seqs` disgiunte mantenendo lineare `data_map`: +49.5% 1P-1C (20.49 Mops/s) su i5-6300U e +23.9% 2P-2C (13.15 Mops/s) / +15.6% 4P-4C (14.28 Mops/s) su i9-14900 in SOA a singolo slot.",
+        "Scritture streaming non-temporali (`_mm512_stream_si512`, `_mm256_stream_si256`, SSE2, ARM64 `stnp`) oltre i 3/4 della cache L3 (soglia minima 256 KiB) e mirroring virtuale `MAP_FIXED` 2x per accessi contigui a fine ring.",
+        "Audit della liveness dei peer tramite `pidfd_open(2)` senza race di riuso PID, slot poisoning (`RBIPC_SLOT_POISONED`), lease consumer (`rbipc_set_lease_timeout`), array di helping Nikolaev wCQ (`RBIPC_FLAG_WAIT_FREE`) e sigilli `fcntl(F_ADD_SEALS)` / Linux 6.10+ `sys_mseal`.",
+        "Estensioni multi-topologia: notifiche reattore `eventfd(2)`/`epoll` edge-coalesced stile NAPI, scambio descrittori `memfd_create` su `SCM_RIGHTS` e pub-sub multicast 1-a-N."
       ],
       "theory": [
-        "Separazione controller-service-repository nel backend Spring Boot.",
-        "Raccolta metriche e log aggregati integrata durante lo sviluppo.",
-        "Modello JPA/Hibernate per utenti, post, attività, eventi e sfide.",
-        "Rimozione delle query N+1 tramite `LEFT JOIN FETCH` e proiezioni DTO."
+        "L'allocazione sequence-turn di Vyukov a 64 bit separa la prenotazione del ticket dalla scrittura dello slot, evitando colli di bottiglia CAS globali, livelock e problemi ABA.",
+        "La sincronizzazione asimmetrica Dekker sposta il costo dell'ordinamento degli store buffer fuori dal fast path del producer sulla rara registrazione dei waiter via `sys_membarrier(2)`, evitando stalli `MFENCE`.",
+        "L'ABI v3 (`RBIPC_VERSION = 3`) dimensiona l'header di controllo a `12 * RBIPC_CACHE_LINE` (768 B su linee da 64 B, 1.536 B su 128 B) con linee di guardia contro lo spatial prefetcher tra `write_ticket`, `read_ticket`, contatori futex e telemetria.",
+        "Scanner SIMD delle sequenze (AVX-512 8 slot/ciclo, AVX2 4 slot/ciclo, SSE4.1, ARM64 NEON) ammortizzano i controlli di disponibilità sui batch B-Queue, mentre gli store non-temporali evitano traffico RFO sui payload estesi.",
+        "Il probing a runtime via `CPUID` e `getauxval` abilita dinamicamente WAITPKG, WFxT, PKU, `mseal` e `futex2` mantenendo fallback POSIX portabili."
       ],
       "implementation": [
-        "Spring Boot Actuator e Micrometer espongono metriche custom e health check per Prometheus.",
-        "Caching e validazione form lato client con React Query v5 e React Hook Form.",
-        "Hint Hibernate sul fetch size e indice di copertura `idx_activity_user_summary` per ridurre l'overhead ORM.",
-        "Test end-to-end Cypress sui flussi utente principali."
-      ]
+        "ISO C stratificato compilato con GCC (16.2.1 `-std=c2y` su laptop CachyOS, 11.5.0 `-std=c2x` su cluster) e Clang (21.1.5), protetto con `-fstack-protector-strong`, `-fstack-clash-protection`, `-fcf-protection=full`, `-D_FORTIFY_SOURCE=2/3`, versionamento simboli GNU, ASan/TSan e `clang-tidy`.",
+        "Verifica Castagnoli CRC32C dell'header e sigilli `fcntl(F_ADD_SEALS, F_SEAL_SHRINK | F_SEAL_GROW)` per prevenire troncamenti `SIGBUS` tra processi non fidati.",
+        "Nella v3.2.0 (2026-12-20), risolto un blocco su 8P/8C in oversubscription aggiungendo il self-release lato acquire per `RBIPC_ERR_POISONED` in `rbipc_read_acquire_timeout()`, interrompendo la cascata scatenata dopo `RBIPC_TICKET_HOLE_GRACE_NS` (50 ms).",
+        "Ogni harness JSON di benchmark incorpora nativamente il fingerprint `\"environment\"` (governor, frequenze prima/dopo/max, durata warmup, load average, stato AC/batteria) via `bench_write_env_json()`, coperto da `tests/framework/test_bench_env.c` e 22 test Python (`make test-python`).",
+        "I report (`BENCHMARKS.md`, `PROFILING_ANALYSIS.md`) raccolgono contatori `perf`, flamegraph e confronti diretti con DPDK `rte_ring`, LMAX Disruptor, POSIX `mqueue` e `AF_UNIX`, con matrici Docker/musl/Fedora/QEMU."
+      ],
+      "links": {
+        "readme": "Architettura",
+        "benchmarks": "Benchmark",
+        "profiling": "Analisi profiling"
+      }
     },
-    "proj-2": {
-      "title": "Portale outreach per le scuole (HCI)",
-      "description": "Portale web accessibile per il Dipartimento di Informatica di UniTO che raccoglie in un unico punto laboratori, orientamento e iniziative per le scuole.",
-      "longDescription": "Realizzato per il corso di Human-Computer Interaction dell'Università di Torino. Raccoglie iniziative di public engagement come Social4School e AIRLab in un portale bilingue rivolto a studenti, docenti e dirigenti scolastici.",
-      "role": "Frontend developer e UX engineer",
-      "duration": "Dic 2025",
+    "proj-anchuan": {
+      "title": "anchuan-sccii-linux: Driver USB biometrico da reverse engineering",
+      "description": "Driver userspace multipiattaforma in Python e toolkit di reverse engineering (v0.2.0, GPL-3.0-or-later) per la chiavetta biometrica Anchuan / AisinoChip SCCII (`VID 0xABCD`, `PID 0x1000`). Recupera tutti gli opcode SCSI vendor (`0xF7`, `0xF8`, `0xFB`, `0xFC`) e l'autenticazione 3DES FIPS 46-3 con copertura test al 100%.",
+      "longDescription": "Le unità USB crittografate con impronta Anchuan SCCII distribuiscono esclusivamente eseguibili Windows x86 (`UserTool.exe`, `CmdDll.dll`, `DiskImage.dll`, `DEVICEIO.dll`). In 87 commit (Seintian, dal 2026-11-29 al 2026-12-09, release v0.2.0), questo repository ricostruisce il protocollo tramite disassemblaggio statico (`pefile`, `capstone`, `rea-agents@6.10.1`) e fornisce un control plane userspace Python 3.11-3.14 senza dipendenze obbligatorie a runtime e la CLI `anchuan-ctl` per Linux, Windows e macOS. L'hardware osservato (`AisinoChip UDisk Ver0.3.9.5_8064_ofilm`) espone USB Mass Storage (`0x08/0x06/0x50` BOT) su tre LUN: flash pubblica (LUN 0), PrivDisk protetta (LUN 1, 0 B da bloccata) e CD-ROM virtuale di controllo (LUN 2).",
+      "role": "Sviluppatore sistemi e reverse engineering",
+      "duration": "Nov 2026 - Dic 2026",
       "features": [
-        "Navigazione da tastiera, breadcrumb e gestione chiara degli errori.",
-        "Localizzazione completa in italiano e inglese.",
-        "Tema gestito tramite variabili CSS native di Bootstrap 5.",
-        "Viste dedicate a panoramica, scuole ed eventi."
+        "Recupero statico e implementazione delle quattro famiglie di opcode SCSI vendor: `0xF7` (`SendCosCmd`, CDB 16 B, tunnel APDU a 2 fasi), `0xF8` (`ExecuteCmd` / `ExecuteCmd_ext`, tutti i 19 sub-opcode biometrici da `UserTool.exe` più `0xB0` `PassThroughCMD`), `0xFB` (autenticazione, challenge chiavi, modalità `0x5A`/`0xA5`, unlock/lock PrivDisk) e `0xFC` (firmware, LUN, seriale `FC 04`, tabella dischi).",
+        "Comandi biometrici verificati su hardware Linux reale (`/dev/sg3`, kernel 7.3): `DetectFinger` (`0x02`) e `VrfAuth` (`0xAA`), allineati al manuale vendor (max 10 impronte, 6 pressioni/impronta, immagine sensore grezza 160x160 8 bit = 25.600 B).",
+        "Implementazione pura Python di FIPS 46-3 DES / 3DES-EDE-ECB e builder `CheckInSD` con `CalcTransKey` (SHA-256) verificata sui vettori noti NIST FIPS 46-3.",
+        "Layer di trasporto multipiattaforma: Linux `SG_IO` (`0x2285`) su `/dev/sg*` senza root tramite `udev` `TAG+=\"uaccess\"` (0.2-0.4 ms/comando, ~110 ms per `probe auto`), Windows `SPTD` 32/64 bit (`IOCTL_SCSI_PASS_THROUGH`), `PyUsbBotTransport` opzionale (`usb://<vid>:<pid>[:<lun>]`) e `MockScsiTransport`.",
+        "CLI modulare `anchuan-ctl` (gruppi `device`, `finger`, `security`, `capture`), entrypoint `python -m anchuan_sccii` e decoder zero-copy `mmap` per catture USBPcap / BOT CBW-CSW (`anchuan-ctl parse-capture`).",
+        "Discovery multi-PID sotto `VID 0xABCD` (o `--vid`/`--pid` personalizzati), con scansione Windows SPTD parallela tramite `ThreadPoolExecutor`."
       ],
       "theory": [
-        "Percorsi di navigazione orientati al compito secondo i principi di HCI.",
-        "Accorgimenti di accessibilità per utenti da tastiera e screen reader.",
-        "Architettura dell'informazione per raggruppare iniziative dipartimentali eterogenee.",
-        "Layout responsivo adattato a mobile, tablet e desktop."
+        "Il protocollo USB Bulk-Only Transport (BOT) incapsula CDB SCSI proprietari, permettendo il controllo completo in userspace tramite pass-through kernel senza moduli out-of-tree.",
+        "Una pipeline lineare Type-State (`DisconnectedDevice` -> `ConnectedDevice` -> `AuthenticatedDevice` -> `UnlockedPrivDisk`) vincola l'ordine di autenticazione e gestisce l'auto-lock per inattività della PrivDisk.",
+        "Un Strategy Pattern a tre assi disaccoppia `ScsiTransport`, `AuthStrategy` (`CheckInSdAuthStrategy`, `DirectPasswordAuthStrategy`, `BiometricAuthStrategy`) e `DiscoveryStrategy`, affiancato da `DeviceProfileRegistry` (`AISINO_SCCII_V1` e `AISINO_FAMILY_GENERIC`).",
+        "Il modulo `anchuan_sccii.security` applica confronti a tempo costante (`hmac.compare_digest`), azzeramento in memoria tramite `SecureBuffer` per gli intermedi `trans_key` e pulizie `ctypes` in blocchi `finally:`."
       ],
       "implementation": [
-        "SPA in React 19 e TypeScript compilata con Vite 6.0.",
-        "Bootstrap 5.3 esteso tramite variabili CSS native senza override pesanti.",
-        "Deploy automatico su GitHub Pages tramite GitHub Actions."
-      ]
+        "Motore DES/3DES in Python puro data-oriented con SP-box fuse precomputate 8x64, espansione E branchless O(1), tabelle `IP`/`FP` indicizzate a byte, sotto-chiavi con cache LRU e word swap 32 bit via `struct`, senza dipendenze runtime (`pyusb` opzionale).",
+        "Validazione centralizzata degli argomenti SCSI `execute()` in `transport.base`, gerarchia di eccezioni di dominio e gestione errori unificata a due fasi in `cos.py`.",
+        "Documentazione tecnica in `docs/`: `PROTOCOL_SPEC.md` (tabelle byte CDB, offset stack, RVA), `ARCHITECTURE.md`, `BINARY_ANALYSIS.md`, `CAPTURE_GUIDE.md`, `CLI_REFERENCE.md`, `FEATURE_MATRIX.md`, `HARDWARE_DISCOVERY.md` e `LINUX_QUICKSTART.md`.",
+        "Verifica automatica su Python 3.11-3.14 (Linux, Windows, macOS) in GitHub Actions: `pytest --cov=anchuan_sccii --cov-fail-under=100` (statement e branch), test property-based `hypothesis`, `mypy --strict`, `ruff` (incluse regole `S`) e `uv build`.",
+        "Controlli supply-chain: Actions fissate per SHA, Dependabot (`uv` + `github-actions`), Dependency Review, CodeQL, Secret Scanning, versionamento dinamico Hatchling, PEP 735 `[dependency-groups]` e release con wheel, sdist e `SHA256SUMS.txt`."
+      ],
+      "links": {
+        "protocol": "Specifica protocollo",
+        "architecture": "Architettura",
+        "matrix": "Matrice funzionalità"
+      }
     },
-    "proj-3": {
-      "title": "WinHUD",
-      "description": "Overlay desktop per Windows in C# (.NET/WPF) che mostra in tempo reale CPU, GPU, RAM, disco e rete senza sottrarre il focus alle finestre attive.",
-      "longDescription": "WinHUD è un overlay leggero per Windows dedicato al monitoraggio di CPU, GPU, RAM, disco e rete. Supporta una modalità click-through (Ghost Mode), rileva i giochi Steam per regolare la visibilità e campiona i pixel sottostanti per mantenere leggibile il testo.",
-      "role": "Sviluppatore C# / .NET",
-      "duration": "Gen 2026 - Feb 2026",
+    "proj-privvault": {
+      "title": "privvault: Motore di cifratura ricorsiva in-place per cartelle",
+      "description": "CLI e motore di cifratura multipiattaforma in Python (v0.2.0, GPL-3.0-or-later) per la cifratura ricorsiva in-place di cartelle con envelope encryption (Argon2id + chiave di recupero a 256 bit), chunk AES-256-GCM da 64 KiB, manifest JSON autenticato e sostituzione atomica crash-safe.",
+      "longDescription": "`privvault` (0.2.0 in `pyproject.toml`, 66 commit su `main` di Seintian dal 2026-11-29 al 2026-12-09; branch Dependabot aggiornati il 2026-12-21) cifra e decifra alberi di directory in-place su Windows, Linux e macOS con Python 3.11+, `cryptography>=47.0.0` e `argon2-cffi>=23.1.0`. Progettato contro attaccanti offline (portatili smarriti, chiavette USB perse, backup cloud compromessi), adotta envelope encryption con manifest JSON canonico leggibile (`.privvault.meta`, analogo per principio agli header LUKS2 o KeePassXC), offuscamento opzionale dei nomi file (`<32-hex>.pvf`) e normalizzazione POSIX dei percorsi tra piattaforme.",
+      "role": "Sviluppatore sicurezza e CLI",
+      "duration": "Nov 2026 - Dic 2026",
       "features": [
-        "Campionamento al secondo per CPU, GPU, RAM, attività disco e banda di rete.",
-        "Overlay click-through con rilevazione dei giochi Steam per gestire la visibilità in automatico.",
-        "Analisi dei pixel sottostanti 60 volte al secondo per alternare testo verde brillante e grigio scuro.",
-        "Supporto multi-monitor e preferenze salvate automaticamente dalla system tray."
+        "Envelope encryption che protegge una Master DEK casuale a 256 bit (in `SecretBytes` azzerabile) tramite due slot AES-256-GCM: Slot 1 Argon2id (64 MiB, 3 iterazioni, 4 lane, salt casuale 16 B) e Slot 2 chiave di recupero a 256 bit (14 gruppi Base32 con checksum SHA-256 a 20 bit) derivata con HKDF-SHA256.",
+        "Formato streaming `.pvf` AEAD per file: sotto-chiave univoca a 256 bit `HKDF-SHA256(DEK, salt=16B, info=b\"privvault-file-v2\")`, header metadati cifrato (`name`, `rel_path` POSIX) e chunk AES-256-GCM da 64 KiB con nonce (`base_nonce XOR chunk_index`) e AAD legata a `SHA-256(file_header)`, `chunk_index`, `final_flag` e `plaintext_len`.",
+        "Manifest autenticato `.privvault.meta` (schema v2) con `vault_id`, `state`, `naming_mode`, `chunk_size`, `tree_digest` (SHA-256 sulle coppie ordinate `(rel_path, header_hash)`) e `HMAC-SHA256(DEK, \"privvault:v2:manifest\" || canonical_json(body))`, con backup `.privvault.meta.bak` e lock esclusivo `.privvault.lock`.",
+        "Comandi CLI: `encrypt` (`--keep-names`, `--shred`, `--recovery-out`, `--force`), `decrypt` (`--use-recovery`, `--remove-meta`), `verify`, `passwd` (rotazione immediata slot o `--rekey` a due fasi), `rotate-recovery`, `recover` (`decrypt`, `reset-password`, `--restore-backup`) e `status --json` senza password.",
+        "Sostituzione atomica crash-safe con file temporanei `.pv.tmp.<rand>` (`0o600`), `fsync`, `os.replace` e `fsync` della directory padre; la decifratura verifica tutti i tag AEAD e l'assenza di byte extra prima di sostituire qualsiasi file.",
+        "Input segreti non interattivo tramite `--password-stdin`, `--new-password-stdin`, `--recovery-key-stdin` o variabili d'ambiente, con exit code documentati (0, 1, 2, 3, 4, 130)."
       ],
       "theory": [
-        "Hook di Windows e flag del window manager per finestre overlay che non catturano il focus.",
-        "Stima leggera della luminosità dello sfondo per preservare il contrasto su fotogrammi variabili.",
-        "Separazione tra thread di campionamento hardware e thread UI di WPF."
+        "Separare la Master DEK dalle KEK di password e recupero consente di ruotare password o recovery key senza ricifrare i file, mentre `--rekey` rinnova anche la DEK tramite ricifratura in due fasi.",
+        "L'inclusione di `vault_id`, parametri KDF, hash dell'header, indici di chunk e flag finale nell'AAD di AES-GCM blocca scambi di slot tra vault, riordinamento dei chunk, troncamenti e spostamenti interni.",
+        "La macchina a stati Type-State (`src/privvault/state.py`: `UninitializedDir`, `LockedVault`, `AuthenticatedLockedVault`, `VerifiedLockedVault`, `UnlockedVault`, `AuthenticatedUnlockedVault`) solleva `InvalidStateTransitionError` su transizioni illecite.",
+        "Limiti espliciti documentati in `SECURITY.md`: non protegge contro un host compromesso a runtime, lascia visibili struttura directory/conteggi/dimensioni approssimative, segnala i limiti fisici di snapshot CoW e wear leveling SSD (consigliando LUKS/FileVault/BitLocker) e l'impossibilità di azzerare oggetti `bytes` immutabili in CPython."
       ],
       "implementation": [
-        "Applicazione desktop WPF in C# 10 e .NET 10.",
-        "Letture CPU e GPU AMD/Intel/NVIDIA tramite LibreHardwareMonitorLib.",
-        "Cattura delle aree di pixel su schermo con `System.Drawing.Common`.",
-        "Build, packaging e release automatizzati con Makefile eseguiti da Git Bash."
-      ]
+        "Architettura a strategie in `src/privvault/strategies/`: `KdfStrategy` (`Argon2idStrategy`, `HkdfRecoveryStrategy`), `CipherStrategy` (`Aes256GcmChunkCipher`), `NamingStrategy` (`ObfuscatedNamingStrategy`, `SuffixNamingStrategy`) ed `ExecutionStrategy` (`ParallelThreadExecutor`, concorrente grazie al rilascio del GIL di OpenSSL durante AES-GCM, più `SequentialExecutor`).",
+        "Controlli sul filesystem (`path_safety.py`): blocca path di sistema e cartelle cloud-sync salvo `--force`, rifiuta symlink esterni (`O_NOFOLLOW` su POSIX), rimuove bit setuid/setgid/sticky al ripristino, neutralizza escape sequence nei nomi file e tenta `FS_NOCOW_FL` su Btrfs oltre a `--shred` a singolo passaggio di zeri NIST SP 800-88.",
+        "Portabilità tra Windows, Linux e macOS garantita da JSON canonico UTF-8 con newline LF e separatori `/` negli header `.pvf`.",
+        "CI con `mypy --strict`, `ruff check` (incluse regole `S`), `ruff format --check`, `pytest --cov=privvault --cov-fail-under=95` e `benchmarks/run_benchmarks.py`.",
+        "Sicurezza supply-chain: Actions fissate per SHA a 40 caratteri, verifica checksum del binario `uv` (`require-checksums: true`), hash SHA-256 in `uv.lock`, CodeQL, `SHA256SUMS.txt` e `actions/attest-build-provenance` sulle release taggate."
+      ],
+      "links": {
+        "security": "Policy di sicurezza"
+      }
     },
     "proj-4": {
-      "title": "libnumakit",
-      "description": "Libreria C (CMake) per gestione della memoria e scheduling su sistemi NUMA multi-socket, con arene su hugepage, lock MCS e policy di pinning dei thread.",
-      "longDescription": "libnumakit collega il rilevamento della topologia hardware (via hwloc) con allocazione e sincronizzazione in C. Offre allocatori vincolati ai nodi, spinlock MCS basati su coda e policy dichiarative di affinità per ridurre false sharing e traffico verso memoria remota.",
+      "title": "libnumakit: Toolkit C per sistemi NUMA",
+      "description": "Libreria C (`CMake`, GPL, v0.1.0) che collega il rilevamento topologico di `hwloc` ad arene bump-pointer su hugepage locali al nodo, spinlock MCS a coda, contatori partizionati e policy dichiarative di affinità dei thread su sistemi NUMA multi-socket.",
+      "longDescription": "`libnumakit` (61 commit di Seintian dal 2026-02-07 al 2026-03-06, tag v0.1.0) affronta latenza remota, false sharing e contesa dei lock su server multi-socket (AMD EPYC, Intel Xeon e ARM64 Graviton/Ampere). Invece di limitarsi a interrogare la topologia come `hwloc`, fornisce allocatori vincolati ai nodi, spinlock a coda, strutture dati concorrenti e policy di pinning sotto header pubblici (`numakit.h`, `memory.h`, `sched.h`, `sync.h`, `topology.h`, `structs/ring_buffer.h`, `structs/hash_table.h`, `structs/skip_list.h`). Nota: la tabella prestazionale nel README è marcata MOCK DATA, pertanto nessun valore sintetico viene riportato qui.",
       "role": "Systems Software Engineer",
-      "duration": "Feb 2026",
+      "duration": "Feb 2026 - Mar 2026",
       "features": [
-        "Arene bump-pointer local-first su hugepage con binding esplicito al nodo NUMA.",
-        "Spinlock MCS a coda che girano su linee di cache locali per limitare il traffico UPI/xGMI.",
-        "Policy dichiarative di pinning dei thread (compact, scatter) senza manipolazione manuale di bitmask.",
-        "Moduli separati per memoria (hugepage, slab), scheduling (affinità, migrazione) e sincronizzazione (lock MCS, ticket, RWS)."
+        "Gestione memoria local-first (`<numakit/memory.h>`): arene bump-pointer su hugepage 2MB/1GB legate esplicitamente a un nodo NUMA (`NKIT_PAGE_HUGE`) e pool slab/oggetti per nodo.",
+        "Sincronizzazione attenta all'interconnect (`<numakit/sync.h>`): spinlock MCS a coda che girano su linee di cache locali per contenere il traffico UPI/xGMI, insieme a ticket lock, rw-spinlock (`rws_lock.c`) e contatori partizionati.",
+        "Scheduling per policy (`<numakit/sched.h>`): pinning dichiarativo (`NKIT_POLICY_COMPACT`, `NKIT_POLICY_SCATTER`, `NKIT_POLICY_BIND_NODE`), messaggistica (`sched/messaging.c`) e bilanciamento/migrazione sperimentale (`sched/balancer.c`).",
+        "Strutture dati NUMA-aware (`include/numakit/structs/`): deque work-stealing lock-free con preferenza locale, ring buffer (`ring_buffer.c`), hash table shardata e skip list locale al nodo.",
+        "API di ciclo di vita (`nkit_init`, `nkit_teardown`) compatibile anche con sistemi privi di tabelle di distanza ACPI SLIT."
       ],
       "theory": [
-        "Riduce la penalità di latenza dovuta agli accessi in memoria remota tra socket CPU.",
-        "Gli spinlock a coda evitano invalidazioni di cache a cascata sotto contesa.",
-        "Le hugepage di Linux riducono i TLB miss su working set estesi."
+        "Gli interconnect NUMA penalizzano gli accessi tra socket; il binding esplicito mantiene le strutture hot nella DRAM locale.",
+        "Gli spinlock MCS a coda sostituiscono il polling atomico globale con attesa su cache line locali, riducendo le tempeste di invalidazione.",
+        "Le arene bump-pointer su hugepage eliminano i lock di allocazione e riducono i TLB miss su working set estesi.",
+        "Sharding per nodo e work-stealing locale contengono il traffico di coerenza nei carichi fork-join."
       ],
       "implementation": [
-        "Scritta in C e compilata con CMake (GCC 9+ e Clang 10+).",
-        "Usa `hwloc` per leggere e astrarre la topologia hardware.",
-        "Arene bump-pointer lockless con allocazione in tempo O(1)."
-      ]
+        "Build CMake (`CMakeLists.txt`, `cmake/`) collegata a `Threads`, `hwloc` (2.0+) e `libnuma` via `pkg-config`, con `-Wall -Wextra`, `-O0 -g` e `compile_commands.json` in Debug, e `-O3 -march=native` con rilevamento LTO/IPO in Release.",
+        "Test unitari, di integrazione, `hwloc`, QEMU e User-Mode Linux (UML) in `tests/` (`mcs_lock.c`, `rws_lock.c`, `ring_buffer.c`, `messaging.c`, `balancer.c`), più `docs/TESTING.md` e `docs/Doxyfile.in`.",
+        "Documentazione architetturale in `docs/design/` (`memory_layout.md`, `locking_protocol.md`, `topology_mapping.md`) ed esempi C (`01_hello_numa.c`, `02_arena_alloc.c`, `03_topology_query.c`).",
+        "Attività ancora aperte dichiarate in `TODO.md`: audit prestazionale LTO/IPO cross-modulo e verifica del padding contro false sharing."
+      ],
+      "links": {
+        "testing": "Guida ai test"
+      }
     },
     "proj-5": {
-      "title": "Linguaggi Formali e Compilatori",
-      "description": "Compilatore scritto da zero in Java: lexer manuale, parser LL(1) a discesa ricorsiva, controlli semantici tramite SDT ed emissione di bytecode JVM.",
-      "longDescription": "Compilatore multi-pass per un linguaggio procedurale custom scritto in Java per il corso universitario. Il linguaggio combina controllo di flusso stile C (`while`, condizionali) con notazione prefissa (polacca) e operatori n-ari aritmetici e booleani. Esegue analisi lessicale, parsing predittivo LL(1), controlli semantici via syntax-directed translation e genera file `.class` eseguibili sulla JVM.",
+      "title": "Linguaggi Formali e Compilatori (Java verso JVM)",
+      "description": "Compilatore multi-pass scritto da zero in Java per il corso UniTO: validatori DFA, lexer manuale, parser LL(1) a discesa ricorsiva con error recovery, syntax-directed translation e generazione di bytecode JVM tramite Jasmin.",
+      "longDescription": "Progetto di gruppo per il corso di Linguaggi Formali e Compilatori (A.A. 2025/2026) all'Università di Torino (16 commit: 14 di Seintian dal 2025-12-24 al 2026-01-23, e 2 fix di ItsGio2003 il 2026-02-14). Organizza i listing di base forniti dal corso e le estensioni implementate dal team in package Java modulari sotto `exercises/common/` (`lex`, `backend`) ed `exercises/ex1` fino a `ex4`, affiancati da `GRAMMAR.md` e otto note di studio in `study/`. Il linguaggio sorgente combina controllo di flusso stile C con notazione prefissa (polacca), compilando verso `.class` eseguibili sulla JVM via Jasmin.",
       "role": "Sviluppatore del compilatore",
-      "duration": "Feb 2026 - Mag 2026",
-      "docs": "Documentazione",
-      "study": "Materiale di studio",
+      "duration": "Dic 2025 - Feb 2026",
       "features": [
-        "Analizzatore lessicale scritto a mano basato su espressioni regolari e automi a stati finiti.",
-        "Parser top-down a discesa ricorsiva conforme ai vincoli LL(1).",
-        "Syntax-directed translation (SDT) per type checking e risoluzione dello scope.",
-        "Generazione diretta di bytecode JVM `.class` verificabile."
+        "Attribuzione esplicita tra codice fornito dal corso (`ThreeZeros`, `Lexer` base, `Parser` aritmetico, `Simple_translator`, utilità backend) ed estensioni del team (`Identifiers` Ex 1.1, `Comments` Ex 1.2, estensioni lexer Ex 2.1-2.3, parser Lang P Ex 3.1-3.2, traduttori Lang P e logica Ex 4.1-4.2).",
+        "Grammatica CFG formale in `GRAMMAR.md`: `print [...]`, `ID := <expr>`, `ID := user`, `while (...) do <stat>`, `conditional [case (...) do <stat> [break]] default <stat>` e blocchi `{ <statlist> }`.",
+        "Espressioni prefisse (polacche) prive di ambiguità di precedenza: binari `+ - * /`, operatori n-ari `+[ <exprlist> ]` e `*[ <exprlist> ]`, relazionali (`==`, `!=`, `<`, `>`, `<=`, `>=`) e booleani `&&`/`||` (Ex 4.2).",
+        "Parser top-down LL(1) a discesa ricorsiva con error recovery (`exercises/ex3/part2/Parser.java`) e syntax-directed translation (SDT) verso assembly Jasmin `.j` compilato in `.class`."
       ],
       "theory": [
-        "Gerarchia di Chomsky con focus sui linguaggi di Tipo-2 (context-free) e Tipo-3 (regolari).",
-        "Modelli DFA e NFA per il riconoscimento dei token.",
-        "Calcolo degli insiemi FIRST e FOLLOW per il parsing predittivo deterministico.",
-        "Abbinamento delle produzioni grammaticali con azioni semantiche e attributi."
+        "Separazione secondo la gerarchia di Chomsky tra token regolari di Tipo-3 (automi DFA manuali) e strutture context-free di Tipo-2.",
+        "Gli insiemi FIRST e FOLLOW garantiscono parsing predittivo LL(1) deterministico senza backtracking.",
+        "La notazione prefissa produce alberi sintattici non ambigui senza dover rifattorizzare precedenze e associatività.",
+        "Propagazione degli attributi e syntax-directed translation collegano produzioni grammaticali, symbol table, salti condizionali ed emissione istruzioni sullo stack operandi JVM."
       ],
       "implementation": [
-        "Scanner con lookahead e consumo esplicito dei caratteri.",
-        "Un metodo Java per ogni non-terminale nel parser a discesa ricorsiva.",
-        "Backend Jasmin per emettere istruzioni sullo stack operandi della JVM e mappare le variabili locali."
+        "Package riusabili in `exercises/common/lex` (`Lexer`, `Token`, `Tag`, `Word`, `NumberTok`) ed `exercises/common/backend` (`CodeGenerator`, `SymbolTable`, `Instruction`, `OpCode`).",
+        "Makefile per esercizio e flusso diretto `javac -sourcepath .` più `java -jar lib/jasmin.jar Output.j`.",
+        "Otto dispense progressive (`study/01-automata-theory-and-formal-languages.md` fino a `08-pedagogy-and-context.md`) indicizzate da `STUDY_BRIEF.md`.",
+        "Nota cronologica: i commit di Seintian vanno dal 2025-12-24 al 2026-01-23, mentre il collaboratore ItsGio2003 ha inviato due correzioni su `CodeGenerator`/`exprlistp` il 2026-02-14."
       ],
       "links": {
         "grammar": "Grammatica",
@@ -287,111 +299,218 @@
     },
     "proj-6": {
       "title": "Simulazione Sistemi Operativi POSIX",
-      "description": "Simulazione multi-processo in C basata su System V IPC (code di messaggi, memoria condivisa, semafori) per coordinare processi Director, Worker, User e Ticket Issuer.",
-      "longDescription": "Sviluppata per il corso di Sistemi Operativi (A.A. 2024-2025). Modella un ufficio postale con processi Director, Worker, User e Ticket Issuer coordinati tramite System V IPC. Include un'interfaccia terminale separata per validare la configurazione e leggere i log, oltre ad handler dei segnali che scrivono il dump dei registri CPU in caso di crash su x86-64 e aarch64.",
+      "description": "Simulazione multi-processo in C per il corso SO di UniTO che coordina processi `director`, `worker`, `user`, `ticket_issuer`, `users_manager` e logger tramite System V IPC e named pipe, con build hardened e dump dei registri CPU su crash.",
+      "longDescription": "Progetto di gruppo (due persone) per il corso di Sistemi Operativi (A.A. 2024/2025) all'Università di Torino (166 commit dal 2025-02-09 al 2025-07-24: 146 di Seintian, 20 di samuele2004; repository creato il 2024-11-28). Modella un ufficio postale con sei servizi (pacchi, lettere/raccomandate, operazioni Bancoposta, bollettini, prodotti finanziari, vendita orologi/bracciali), registrando utenti serviti, servizi erogati/non erogati e tempi di attesa su processi OS distinti sincronizzati tramite System V IPC.",
       "role": "Sviluppatore C",
-      "duration": "Nov 2024 - Lug 2025",
+      "duration": "Feb 2025 - Lug 2025",
       "features": [
-        "Modella sei servizi postali con log in tempo reale e statistiche finali.",
-        "TUI separata costruita con `libfort` per modificare i parametri di avvio e ispezionare la diagnostica.",
-        "Intercetta `SIGSEGV` e `SIGABRT` generando report con il dump dei registri CPU.",
-        "Processi logger dedicati alimentati in modo asincrono su named pipe (FIFO)."
+        "Architettura a due componenti: launcher TUI `main` (basato su `libfort`) per validare la configurazione INI e consultare i log, e simulazione multi-processo (`director`, `worker`, `user`, `ticket_issuer`, `users_manager`, più logger dedicati).",
+        "Sei servizi postali simulati con contatori dedicati configurati tramite `config/timeout.ini` e `config/explode.ini`.",
+        "Coordinamento System V IPC che combina array di semafori, memoria condivisa e code di messaggi, affiancato da named pipe (FIFO) per i processi logger asincroni.",
+        "Gestione dei segnali fatali (`SIGSEGV`, `SIGABRT`) con report di crash comprensivi del dump dei registri CPU su x86-64 e aarch64 (omesso con avviso su architetture non riconosciute)."
       ],
       "theory": [
-        "Architettura multi-processo con ruoli separati in processi OS indipendenti.",
-        "Array di semafori System V per evitare race condition nell'abbinamento tra code e sportelli.",
-        "Memoria condivisa e code di messaggi per lo scambio bidirezionale tipizzato.",
-        "Gestione dei segnali POSIX per terminare l'albero dei processi senza lasciare zombie."
+        "L'isolamento tramite `fork`/`exec` riflette i confini di errore reali del kernel e impone sincronizzazione IPC esplicita.",
+        "I semafori System V proteggono l'abbinamento code-sportelli e le statistiche condivise da race condition e deadlock.",
+        "I logger su FIFO disaccoppiano le scritture su disco dalle sezioni critiche dei worker ed evitano output intrecciati.",
+        "La gestione dei segnali POSIX coordina la chiusura pulita dell'albero dei processi evitando zombie e risorse IPC orfane."
       ],
       "implementation": [
-        "File sorgente e header C modulari compilati in target separati tramite Makefile.",
-        "Parsing e validazione della configurazione tramite `inih`.",
-        "Wrapper attorno a `shmget`, `msgget`, `semget` e relative routine di pulizia.",
-        "Libreria `log.c` estesa con protezioni multi-processo e output colorato per severità."
+        "Compilato con `gcc` e `app/Makefile` abilitando sempre `-fstack-protector-strong`, `-fstack-clash-protection`, `-D_FORTIFY_SOURCE=2`, `-fPIE -pie`, `-Wl,-z,relro,-z,now`, `-flto=auto` e `-rdynamic`.",
+        "Modalità `DEV=true` con `-Wall -Wextra -Werror -Wvla -Wshadow -Wconversion -Wformat=2 -Wcast-align -Wswitch-enum -Wnull-dereference` e sanitizer ASan/UBSan (`address,alignment,shift,null,object-size,undefined,float-divide-by-zero,signed-integer-overflow`).",
+        "Integra `inih`, `unity`, `libfort`, utilità `hashtable`/`prime` e una patch di `log.c` (`app/docs/log_c.patch`) per logging multi-processo.",
+        "Problemi noti documentati nel `README.md`: `main.log` viene sovrascritto all'avvio del launcher prima della consultazione, e il resize del terminale (`SIGWINCH`) non ridisegna ancora lo schermo alternativo da un buffer completo."
+      ],
+      "links": {
+        "design": "Report di progetto"
+      }
+    },
+    "proj-3": {
+      "title": "WinHUD: Overlay prestazionale leggero per Windows",
+      "description": "Overlay desktop per Windows (v0.4.0, GPL) in C# e `.NET 10` (WPF + tray Windows Forms) che mostra CPU, GPU, RAM, disco e rete in tempo reale con modalità click-through, rilevamento Steam e contrasto dinamico dello sfondo.",
+      "longDescription": "`WinHUD` (49 commit di Seintian dal 2026-01-28 al 2026-02-28; cinque release da v0.1.0 a v0.4.0 il 2026-02-26) è un overlay leggero per `net10.0-windows` basato su WPF e tray icon Windows Forms. Rileva ogni secondo CPU, GPU (NVIDIA, AMD, Intel), RAM, velocità e carico disco e banda di rete senza sottrarre il focus alle finestre attive.",
+      "role": "Sviluppatore C# / .NET",
+      "duration": "Gen 2026 - Feb 2026",
+      "features": [
+        "Campionamento al secondo tramite `LibreHardwareMonitorLib` (0.9.6) per CPU, GPU NVIDIA/AMD/Intel, RAM libera, velocità/carico per disco e banda di rete.",
+        "Modalità ghost click-through che lascia passare gli input del mouse verso giochi e applicazioni sottostanti.",
+        "Visibilità adattiva con rilevazione dello Steam Overlay (`gameoverlayui64.exe`) e scorciatoia globale `Alt + Shift + H`.",
+        "Contrasto dinamico: campiona i pixel sottostanti 60 volte al secondo alternando testo verde brillante (sfondi scuri) e grigio scuro (sfondi chiari).",
+        "Spostamento multi-monitor dalla tray icon, avvio automatico con Windows e configurazione salvata in `%AppData%\\WinHUD\\config.json`."
+      ],
+      "theory": [
+        "Stili finestra click-through non attivanti mantengono visibile l'overlay sopra giochi a schermo intero o borderless senza rubare focus.",
+        "Il campionamento frequente della luminosità preserva la leggibilità senza sfondi opachi invasivi.",
+        "Separazione tra polling hardware (`PerformanceMonitor`), servizio tray (`TrayService`) e layer WPF."
+      ],
+      "implementation": [
+        "Struttura tipo MVVM sotto `WinHUD/` (`Core/`, `Models/`, `Services/`, `ViewModels/`, `Views/`, `assets/`), target `net10.0-windows` con `<Nullable>enable</Nullable>` e `<EnableWindowsTargeting>true</EnableWindowsTargeting>`.",
+        "Logging strutturato su file tramite `Serilog` (4.2.0) e `Serilog.Sinks.File` (6.0.0), con soppressione esplicita dei finalizzatori GC in `PerformanceMonitor` e `TrayService`.",
+        "Makefile che legge `<Version>` da `WinHUD/WinHUD.csproj` e genera pacchetti self-contained single-file `win-x64` (`PublishSingleFile=true`, `PublishReadyToRun=true`, `IncludeNativeLibrariesForSelfExtract=true`) in `.exe`, `.zip` e `.tar.gz`."
+      ]
+    },
+    "proj-blockchain": {
+      "title": "Blockchain, Distributed & Decentralised Systems (INF0422)",
+      "description": "Workspace principale INF0422 (UniTO, A.A. 2025/2026) che raccoglie due progetti d'esame individuali tramite submodule Git: un motore Bitcoin Lightning/micropayment channels in Python (`payment-communities`) e un protocollo di crowdfunding dual-ERC-20 All-or-Nothing in Solidity/React (`crowdfunding-protocol`).",
+      "longDescription": "Repository padre (`Seintian/unito-blockchain-25-26`, 6 commit il 2026-08-25) che collega i due progetti individuali d'esame di INF0422 (Blockchain, Distributed and Decentralised Systems, laurea triennale in Informatica, Università di Torino, A.A. 2025/2026, Prof. Andrea Bracciali e Prof. Claudio Schifanella). Tra repository padre e i due submodule Git (`payment-communities`: 55 commit, dal 2026-08-25 al 2026-09-04; `crowdfunding-protocol`: 23 commit, dal 2026-08-25 al 2026-10-02), tutti gli 84 commit sono stati firmati esclusivamente da Seintian. Il corso copre la Sezione B (Bitcoin Script e canali off-chain) e la Sezione S (smart contract Ethereum ed escrow decentralizzati).",
+      "role": "Autore individuale d'esame (Bitcoin ed Ethereum)",
+      "duration": "Ago 2026 - Ott 2026",
+      "subprojects": {
+        "payment-communities": {
+          "title": "payment-communities (Canali di micropagamento Bitcoin e motore Lightning)",
+          "description": "Progetto Sezione B (55 commit, Python 3.14+, `uv`, `python-bitcoinlib`, `Pydantic`, `Typer`, `httpx`, `ecdsa`, `cryptography`, Docker). Simula e verifica canali off-chain SegWit v0 (Signet/Testnet/Regtest) tramite `CMutableTransaction` e `VerifyScript`, implementando revoca Poon-Dryja LN-Penalty con justice sweep, Watchtower BOLT #13 (hint 16 byte), onion routing Sphinx BOLT #4, anchor output BOLT #3 da 330 sat con CSV a 16 blocchi e CPFP/RBF, PTLC con firme adaptor Schnorr, Eltoo (BIP 118 `SIGHASH_ANYPREVOUT`), submarine swap atomici con annunci di liquidità BOLT #7, routing Dijkstra (`base_fee` + `fee_rate_ppm`) e persistenza JSON (`.data/network_state.json`), verificati da 29 moduli `pytest`.",
+          "duration": "Ago 2026 - Set 2026",
+          "docs_link": "Documentazione protocollo"
+        },
+        "crowdfunding-protocol": {
+          "title": "crowdfunding-protocol (Escrow All-or-Nothing dual-ERC-20)",
+          "description": "Progetto Sezione S (23 commit, Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, dApp React 18.3.1 + Vite 5.4.11). Applica il pattern Factory-Instance (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) per isolare ogni campagna tra due token ERC-20 distinti (funding e reward). Impone collaterale reward anticipato al 100% (`Threshold * RewardRate / RATE_PRECISION`), esclusività All-or-Nothing, ritiro anticipato prima della soglia, pattern Pull-over-Push (immunità DoS `SWC-128`), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20` e custom error. Testato con `MockERC20`, `MockFeeToken` e `MaliciousReentrantToken` (53 test passati e copertura statement/function/line al 100% documentata nel README), oltre agli ADR 001-004.",
+          "duration": "Ago 2026 - Ott 2026",
+          "adr_link": "ADR architetturali"
+        }
+      },
+      "features": [
+        "Repository padre con submodule Git (`payment-communities/` e `crowdfunding-protocol/` tracciati in `.gitmodules`), clonabile via `git clone --recurse-submodules`.",
+        "Bitcoin Layer-2 (`payment-communities`): witness stack SegWit v0 reali, verifica `VerifyScript`, sweep punitivi Poon-Dryja, Watchtower BOLT #13, routing onion Sphinx BOLT #4, anchor BOLT #3, PTLC, Eltoo, submarine swap e pathfinding Dijkstra.",
+        "Ethereum EVM (`crowdfunding-protocol`): escrow isolati per campagna, collaterale reward anticipato al 100%, chiusura esclusiva dual-ERC-20, prelievi Pull-over-Push e rimborso anticipato prima della soglia.",
+        "Frontend Web3 React 18 + Vite pubblicato (`crowdfunding-frontend-theta.vercel.app`) con connessione MetaMask via Ethers.js v6 per test locali Hardhat o Sepolia."
+      ],
+      "theory": [
+        "La scalabilità di Bitcoin tramite canali bilaterali off-chain ancora su Layer 1 solo apertura e chiusura, affidando la correttezza a transazioni asimmetriche, HTLC/PTLC e penalità di revoca.",
+        "Il routing multi-hop separa privacy tra mittente e destinatario (ECDH + HMAC stratificati Sphinx) dalla scelta del percorso a costo minimo (Dijkstra con timelock CLTV scaglionati `T1 > T2 > ... > Tn`).",
+        "Su EVM i contratti All-or-Nothing richiedono mutua esclusione degli stati (`active`, `succeeded`, `failed`) e collaterale anticipato per eliminare l'azzardo morale del proponente.",
+        "La distribuzione Pull-over-Push elimina cicli non limitati vulnerabili al blocco per gas limit (`SWC-128`), mentre CEI + `ReentrancyGuard` bloccano attacchi di reentrancy da token ERC-20 malevoli."
+      ],
+      "implementation": [
+        "`payment-communities` è strutturato sotto `src/payment_communities/` (`bitcoin/`, `cli/`, `domain/`, `network/`, `protocols/`, `storage/`), include `Dockerfile` + `docker-compose.yml`, config `pyrightconfig.json` e `pyrefly.toml`, `docs/` (`architecture/`, `decisions/`, `reports/`, `theory/`) e 29 suite `pytest` (tra cui `test_shachain.py`, `test_taproot.py`, `test_sqlite_storage.py`, `test_p2p_daemon.py`, `test_consensus_validation.py` e `test_e2e_full_lifecycle.py`).",
+        "`crowdfunding-protocol` compila Solidity 0.8.24 con Hardhat 2.22.17, OpenZeppelin 5.1.0, script `scripts/deploy.ts` e `scripts/seed.ts`, interfacce (`ICrowdfundingFactory.sol`, `ICrowdfundingCampaign.sol`), mock avversariali (`MockFeeToken.sol`, `MaliciousReentrantToken.sol`) e quattro ADR (`ADR-001` fino a `ADR-004`).",
+        "La cronologia complessiva copre il periodo 2026-08-25 (`master`) fino al 2026-09-04 (`payment-communities`) e al 2026-10-02 (`crowdfunding-protocol`), con Seintian unico autore."
       ]
     },
     "proj-7": {
-      "title": "Libreria Algoritmi e Strutture Dati",
-      "description": "Libreria in C con implementazione manuale di hash table, grafi sparsi, edit distance e algoritmi di ordinamento, testata con il framework Unity C.",
-      "longDescription": "Suite sviluppata per il corso di Algoritmi e Strutture Dati con attenzione a tempo e memoria in C. Realizzata test-first con Unity, comprende algoritmi di ordinamento, edit distance memoizzata per correzione da dizionario, tabelle hash generiche con concatenamento e grafi sparsi con visita in ampiezza.",
-      "role": "Sviluppatore C",
-      "duration": "Set 2025 - Ott 2025",
+      "title": "Libreria Algoritmi e Strutture Dati (C / TDD)",
+      "description": "Suite in C per il corso di Algoritmi e Strutture Dati (UniTO, A.A. 2024/2025) con ordinamenti generici, edit distance memoizzata, hash table con concatenamento e grafi sparsi con BFS, verificati test-first con Unity.",
+      "longDescription": "Progetto di laboratorio per il corso di Algoritmi e Strutture Dati (9 CFU, A.A. 2024/2025) all'Università di Torino (116 commit totali: template del corso avviato il 2024-09-17 da Harniver, 61 commit di Seintian/Christian Santarelli dal 2024-10-09 al 2025-01-18, 32 di samuele2004, più autori del template; importato su GitHub il 2025-09-06). Privilegia modularità in C, strutture dati generiche, limiti asintotici e test unitari guidati da Unity.",
+      "role": "Sviluppatore C (Progetto di gruppo)",
+      "duration": "Ott 2024 - Gen 2025",
       "features": [
-        "Tabelle hash con concatenamento e grafi sparsi generici (`void*`), diretti/non diretti ed etichettati/non etichettati.",
-        "Test unitari scritti test-first con il framework Unity C.",
-        "Calcolo dell'edit distance applicato alla correzione di parole rispetto a un dizionario.",
-        "Visita in ampiezza (BFS) applicata a un dataset stradale di distanze tra città italiane."
+        "`ex1/`: algoritmi di ordinamento generici (`algo.c`) e driver di parsing/ordinamento CSV (`csv.c`, `main.c`).",
+        "`ex2/`: edit distance in programmazione dinamica con memoizzazione (`edit_distance.c`, `text_io.c`) applicata alla correzione da dizionario.",
+        "`ex3/`: hash table generica `void*` con concatenamento, configurata da callback esterne di hash e confronto.",
+        "`ex3-4/`: libreria per grafi sparsi generici (`graph.c`, `queue.c`, `io_lib.c`) diretti/non diretti ed etichettati/non etichettati, con visita in ampiezza (BFS) su distanze stradali.",
+        "Suite di test unitari scritte test-first con il framework Unity C per ogni esercizio."
       ],
       "theory": [
-        "Analisi asintotica (Big-O) di tempo e memoria per ogni routine.",
-        "Polimorfismo in C tramite puntatori opachi e puntatori a funzione per hash e confronto.",
-        "Programmazione dinamica con memoizzazione per l'edit distance.",
-        "Rappresentazione tramite liste di adiacenza per grafi sparsi."
+        "Analisi formale Big-O in tempo e spazio collegata alle scelte implementative (compromessi degli ordinamenti, DP memoizzata, lookup hash attesi O(1), BFS O(V + E)).",
+        "Polimorfismo parametrico in C tramite puntatori opachi `void*` e puntatori a funzione.",
+        "Rappresentazione mediante liste di adiacenza per evitare l'occupazione quadratica O(V^2) su grafi sparsi."
       ],
       "implementation": [
-        "Makefile che separano gli oggetti della libreria dai binari di test e driver.",
-        "API generiche configurate da callback di hash e confronto fornite dal chiamante.",
-        "Allocazioni sull'heap (`malloc`/`free`) verificate contro leak con Valgrind.",
-        "Suite di test Unity a copertura di precondizioni e postcondizioni."
+        "Directory separate (`ex1/`, `ex2/`, `ex3/`, `ex3-4/`), ciascuna con propri `Makefile`, `src/`, `lib/` e `tests/`.",
+        "Allocazioni dinamiche (`malloc`/`free`) controllate con Valgrind contro memory leak e accessi invalidi.",
+        "Nota cronologica: in precedenza era indicata la data di import su GitHub (Set 2025 - Ott 2025); i commit effettivi degli studenti coprono 2024-10-09 - 2025-01-18 (template docenti dal 2024-09-17)."
+      ]
+    },
+    "proj-1": {
+      "title": "GreenHabits (Tecnologie Web)",
+      "description": "Piattaforma full-stack per abitudini sostenibili realizzata con Java 25, Spring Boot 4.0.0, React 19, TypeScript, Vite 7, PostgreSQL 16 e Redis 7, orchestrata via Docker Compose con Prometheus, Grafana, Loki e Promtail.",
+      "longDescription": "Progetto d'esame individuale per il corso di Tecnologie Web (A.A. 2025/2026) all'Università di Torino (220 commit di Seintian dal 2025-10-04 al 2026-01-21). Integra una REST API stratificata in Spring Boot 4.0.0 (Java 25, Gradle 9, PostgreSQL 16, Redis 7) con una SPA React 19.1.1 / TypeScript e uno stack di osservabilità (Prometheus, Grafana, Loki, Promtail) in un'unica topologia Docker Compose.",
+      "role": "Sviluppatore full-stack",
+      "duration": "Ott 2025 - Gen 2026",
+      "docs": "README",
+      "features": [
+        "Registrazione attività, post della community, eventi, sfide e statistiche personali con progressione esponenziale a livelli.",
+        "Autenticazione JWT stateless (`jjwt 0.13.0`) con blacklist dei token e filtri Spring Security dedicati.",
+        "Osservabilità integrata in locale: metriche Spring Boot Actuator + Micrometer raccolte da Prometheus (9091), dashboard Grafana (3001) e log centralizzati con Loki (3100) e Promtail.",
+        "Documentazione OpenAPI/Swagger tramite `springdoc-openapi-starter-webmvc-ui` (2.8.14) e frontend Vite servito da Nginx."
+      ],
+      "theory": [
+        "Layering controller-service-repository per separare contratti HTTP, logica applicativa e persistenza JPA/Hibernate.",
+        "Rimozione delle query N+1 tramite `LEFT JOIN FETCH`, proiezioni DTO (MapStruct 1.6.3), hint sul fetch size Hibernate e indice di copertura `idx_activity_user_summary`.",
+        "Rete container dichiarativa con checksum PostgreSQL (`--data-checksums`), inizializzazione cache Redis (`redis-init`) e healthcheck di avvio ordinati."
+      ],
+      "implementation": [
+        "Backend (`backend/build.gradle`): toolchain Java 25, Spring Boot 4.0.0, Spring Data JPA/Redis, driver PostgreSQL, MapStruct 1.6.3, Lombok 1.18.42, JUnit 6.0.0 con H2 per i test.",
+        "Frontend (`frontend/package.json`): React 19.1.1, TypeScript 5.9.3, Vite 7.3.1, `@tanstack/react-query` v5, `@tanstack/react-table` v8, `react-hook-form` v7, `react-router-dom` v7, `recharts` v3, Axios, Vitest 3.2.4 e test E2E Cypress 15.7.0.",
+        "La cartella `docs/` contiene report bilingui (`report_en.md`, `report_it.md`), riassunti esecutivi, manuali operativi (`docs/manuals/`) e report tecnici frontend/backend."
+      ],
+      "links": {
+        "report": "Report tecnico"
+      }
+    },
+    "proj-2": {
+      "title": "Portale outreach per le scuole (HCI)",
+      "description": "Portale bilingue accessibile in React 19 + TypeScript che riunisce iniziative per le scuole (Social4School, AIRLab), laboratori e orientamento del Dipartimento di Informatica di UniTO.",
+      "longDescription": "Realizzato per il corso di Human-Computer Interaction (A.A. 2025/2026) all'Università di Torino (26 commit dal 2025-12-04 al 2025-12-17: 25 di Seintian, 1 di Salvatore Rudisi). Raccoglie iniziative di public engagement frammentate in un unico prototipo responsivo, accessibile e bilingue (EN/IT) rivolto a studenti, docenti e dirigenti scolastici, pubblicato su GitHub Pages.",
+      "role": "Frontend developer e UX engineer",
+      "duration": "Dic 2025",
+      "features": [
+        "Pagine dedicate (`src/pages/`): `Home`, `Schools` (con scheda For Principals), `Projects` (Social4School, AIRLab), `Orientation`, `Events`, `Contact` e `NotFound`.",
+        "Localizzazione italiana e inglese con `i18next` (25.7.1), `react-i18next` (16.3.5), `i18next-browser-languagedetector` e `i18next-http-backend`.",
+        "Temi chiaro, scuro e di sistema salvati in `localStorage` tramite color mode nativi di Bootstrap 5.3.8 e variabili CSS.",
+        "Accessibilità curata: landmark semantici (`<main>`, `<nav>`, `<article>`), gestione focus da tastiera, etichette ARIA sui controlli a icona e tema scuro ad alto contrasto."
+      ],
+      "theory": [
+        "Architettura dell'informazione orientata al compito per ridurre la frizione verso pubblici non accademici (docenti, studenti, dirigenti).",
+        "Estensione di Bootstrap 5.3 via variabili CSS native invece di override rigidi, mantenendo coerenza su tutti i breakpoint.",
+        "Code splitting per rotta (`React.lazy`) e transizioni sobrie in Framer Motion (`PageTransition.tsx`) per mantenere rapido il caricamento iniziale."
+      ],
+      "implementation": [
+        "React 19.2.0, TypeScript 5.9.3, `rolldown-vite@7.2.5`, Bootstrap 5.3.8, React-Bootstrap 2.10.10, React Router 7.10.1, Framer Motion 12.23.25 e React Icons 5.5.0.",
+        "Stato condiviso tramite React Context API; controlli ESLint flat config (`typescript-eslint` 8.46.4, plugin React Hooks/Refresh).",
+        "Build e deploy automatizzati su GitHub Pages tramite GitHub Actions (`https://seintian.github.io/unito-human-computer-interaction-25-26`, verificato HTTP 200)."
       ]
     },
     "proj-8": {
-      "title": "Analisi dataset anime (HCI)",
-      "description": "Pipeline dati in Python (Pandas, PyArrow, Jupyter) per estrarre, pulire e analizzare oltre 130 milioni di record tra titoli anime, personaggi, doppiatori e valutazioni utente.",
-      "longDescription": "Pipeline ETL (Extract, Transform, Load) e di analisi sviluppata in Python e JupyterLab per un progetto di data storytelling del corso di HCI. Converte CSV grezzi da oltre 130 milioni di record in Parquet, ripulisce anomalie e produce grafici statici e mappe geografiche sui trend temporali.",
-      "role": "Data analyst",
+      "title": "Analisi dataset anime e data storytelling (HCI)",
+      "description": "Pipeline riproducibile ETL e di data storytelling in Python (>=3.14, `uv`) che converte oltre 130 milioni di record su 12 tabelle CSV in Parquet per analisi esplorative, statistiche e geospaziali.",
+      "longDescription": "Progetto di gruppo per il modulo di Human-Computer Interaction (A.A. 2025/2026) all'Università di Torino (78 commit dal 2025-12-18 al 2026-02-03: 29 di Seintian, 24 di Gintokiz, 24 di Salvatore Rudisi, 1 di Rudy3169). Converte export CSV grezzi da oltre 130 milioni di record tra cataloghi anime, personaggi, doppiatori/staff e valutazioni utente in dataset colonnari Parquet per costruire trend, analisi statistiche e mappe geospaziali.",
+      "role": "Data analyst (Progetto di gruppo)",
       "duration": "Dic 2025 - Feb 2026",
       "features": [
-        "Pipeline ETL (Extract, Transform, Load) per convertire CSV grezzi in file colonnari Parquet.",
-        "Analisi esplorativa dedicata a trend temporali e anomalie nel catalogo.",
-        "Grafici statici multidimensionali con Matplotlib e Seaborn.",
-        "Mappe interattive realizzate con Geopandas e Folium."
+        "Pipeline ETL (Extract, Transform, Load) in `01_cleaning.ipynb` per convertire 12 tabelle CSV di sola lettura (`details`, `stats`, `recommendations`, `characters`, `character_nicknames`, `character_anime_works`, `person_details`, `person_voice_works`, `person_anime_works`, `profiles`, `ratings`, `favs`) in file `.parquet` tipizzati sotto `data/processed/`.",
+        "Analisi dei valori mancanti (~32% di score assenti in `details.csv`) e separazione rigorosa tra dati grezzi e processati esclusi da Git.",
+        "Notebook esplorativi e narrativi (`02_exploration.ipynb`, `03_story.ipynb`) affiancati dal report finale (`report/project_report.md`).",
+        "Grafici statici (Matplotlib, Seaborn), interattivi (Plotly), modelli statistici (`scikit-learn`, `scipy`, `statsmodels`, `ppscore`) e mappe (GeoPandas, Folium)."
       ],
       "theory": [
-        "Strutturare risultati quantitativi in un percorso leggibile invece di raccogliere grafici scollegati.",
-        "Compromessi tra formato riga (CSV) e colonnare (Parquet) per carichi analitici.",
-        "Proiezione di conteggi regionali discreti su coordinate geografiche."
+        "Il data storytelling organizza prove quantitative attorno a ipotesi e domande leggibili anziché elencare grafici scollegati.",
+        "Il formato colonnare Parquet con backend PyArrow riduce l'uso di RAM e velocizza proiezioni e filtri su oltre 130M righe rispetto al CSV.",
+        "La riproducibilità del team poggia su lockfile delle dipendenze (`uv.lock`) e moduli helper condivisi in modalità editable (`solution/src/`)."
       ],
       "implementation": [
-        "Pandas con backend PyArrow per ridurre la memoria occupata e accelerare le aggregazioni su oltre 130M righe.",
-        "Dipendenze gestite e bloccate con `uv`.",
-        "Notebook separati per fase (`01_cleaning`, `02_exploration`, `03_story`) per la riproducibilità.",
-        "Moduli condivisi installati da `src/` in modalità editable."
-      ]
-    },
-    "proj-librbipc": {
-      "title": "librbipc: Ring buffer IPC lock-free a memoria condivisa",
-      "description": "Libreria IPC MPMC lock-free a memoria condivisa per Linux in ISO C stratificato (da C99 a C23/C2y), senza dipendenze (v3.2.0). CPU in idle dello 0.1-0.2% via `sys_futex_waitv`, recupero crash con `pidfd_open`, batching `RBIPC_FLAG_SOA` fino a 214.64 Mops/s e SCQ `Cache_Remap`.",
-      "longDescription": "librbipc (v3.2.0) è una libreria IPC senza dipendenze scritta in ISO C stratificato (da C99 a C23/C2y) per Linux. Implementa un ring buffer multi-producer, multi-consumer (MPMC) a memoria condivisa con 0.1-0.2% di CPU in idle tramite sospensione Dekker su `sys_futex_waitv`, recupero deterministico da crash (`pidfd_open`), batching vettoriale B-Queue (74.07 Mops/s Batch-32 su `i5-6300U` AC; 214.64 Mops/s 2P-2C e 201.15 Mops/s 4P-4C con ABI v3 `RBIPC_FLAG_SOA` su `i9-14900` a 24 core), permutazione indici SCQ `Cache_Remap`, scritture streaming non-temporali, notifiche `eventfd`/`epoll` edge-coalesced stile NAPI e pub-sub multicast 1-a-N.",
-      "role": "Systems Software Engineer",
-      "duration": "Ott 2026 - Dic 2026",
-      "features": [
-        "Attesa ibrida a 4 livelli: micro-spin limitato, attesa hardware Intel WAITPKG (`UMWAIT`/`UMONITOR`) o ARM64 WFET, barriere asimmetriche Dekker e Linux 5.16+ `futex2` (`sys_futex_waitv`) con 0.1-0.2% CPU in idle.",
-        "Recupero da crash senza race condition: verifica i peer tramite `pidfd_open` e `poll`, marca gli slot abbandonati (`RBIPC_SLOT_POISONED`), rilascia il ticket su uscite `POISONED` e applica lease temporali ai consumer.",
-        "Batching vettoriale B-Queue e ABI v3 `RBIPC_FLAG_SOA`: 74.07 Mops/s Batch-32 su Skylake Mobile 2 core (`i5-6300U` AC), 214.64 Mops/s (2P-2C) e 201.15 Mops/s (4P-4C) su Raptor Lake 24 core (`i9-14900`).",
-        "Permutazione degli indici SCQ `Cache_Remap` (`RBIPC_FLAG_CACHE_REMAP`), misurata fino a +49.5% (1P-1C) e +23.9% (2P-2C) su MPMC SOA a singolo slot.",
-        "Scritture streaming non-temporali e memoria virtuale mappata due volte (`MAP_FIXED` mirror 2x) per letture e scritture contigue a fine buffer senza aritmetica modulo.",
-        "Notifiche `eventfd`/`epoll` edge-coalesced stile NAPI, multicast 1-a-N con cursori indipendenti e passaggio descrittori `memfd_create` via `SCM_RIGHTS`."
-      ],
-      "theory": [
-        "Ring buffer sequence-turn di Vyukov con ticket monotoni a 64 bit e sequenze per slot per evitare colli di bottiglia CAS globali e problemi ABA.",
-        "La sincronizzazione asimmetrica Dekker sposta il costo dell'ordinamento fuori dal fast path del producer via `sys_membarrier`, evitando `MFENCE` in assenza di contesa.",
-        "Rilevamento a runtime delle estensioni CPU e syscall kernel (`futex2`, WAITPKG, AVX-512/AVX2, WFxT) con fallback POSIX portabile.",
-        "Slot allineati a 64 byte e rimappatura indici SCQ per ridurre il false sharing tra linee di cache."
-      ],
-      "implementation": [
-        "ISO C stratificato (da C99 a C23/C2y) con ASan, TSan, fix clang-tidy e versionamento esplicito dei simboli GNU.",
-        "Memoria condivisa via `memfd_create` o POSIX shm, sigillata con `fcntl` (`F_ADD_SEALS`) e protetta da checksum hardware Castagnoli CRC32C.",
-        "Gli harness di benchmark includono fingerprint dell'ambiente nativo e confronti con DPDK `rte_ring`, LMAX Disruptor, POSIX `mqueue` e `AF_UNIX`."
+        "Progetto Python >=3.14 gestito con `uv` e Hatchling (`packages = [\"solution\"]`), installato in editable (`uv pip install -e .`).",
+        "Dipendenze verificate in `pyproject.toml`: `pandas>=2.3.3`, `pyarrow>=22.0.0`, `matplotlib>=3.10.8`, `seaborn>=0.13.2`, `plotly>=6.5.2`, `geopandas>=1.1.1`, `folium>=0.20.0`, `scikit-learn>=1.8.0`, `scipy>=1.17.0`, `statsmodels>=0.14.6`, `ppscore>=1.1.0` e `jupyterlab>=4.5.1`.",
+        "Test automatici in `solution/tests/` a verifica delle helper di trasformazione prima dell'uso nei notebook."
       ],
       "links": {
-        "readme": "Architettura",
-        "benchmarks": "Benchmark"
+        "report": "Report del progetto"
       }
     },
-    "resonance_active": "Filtro tecnologia:",
-    "resonance_count": "progetti corrispondenti",
-    "resonance_reset": "Rimuovi filtro"
+    "proj-gym": {
+      "title": "Sistema di gestione palestra",
+      "description": "Applicazione web per un centro fitness locale (Powerline 2.0), divisa tra sito pubblico e pannello staff per abbonamenti, schede, attrezzature e orari. Realizzata con PHP, MySQL, jQuery e Bulma CSS.",
+      "longDescription": "Progetto freelance che ha sostituito i registri cartacei di una palestra locale con un'applicazione PHP e MySQL dedicata a presenze, abbonamenti, schede di allenamento, inventario attrezzature e orari dei corsi. Usa sessioni lato server PHP senza framework pesanti, ospitata su hosting condiviso Apache/Linux (AlterVista). Il codice sorgente è in una repository privata.",
+      "role": "Sviluppatore full-stack (Freelance)",
+      "duration": "2022 - 2023",
+      "features": [
+        "Homepage pubblica separata dalla dashboard autenticata per lo staff.",
+        "Gestione di abbonamenti attivi, rinnovi e registro presenze.",
+        "Viste amministrative per schede di allenamento, attrezzature e calendari dei corsi.",
+        "Layout responsivo in Bulma CSS per soci e personale su mobile e desktop."
+      ],
+      "theory": [
+        "Modello script-per-page in PHP per ridurre requisiti di hosting ed evitare overhead di deploy su hosting condiviso Apache/Linux.",
+        "Stato di autenticazione gestito via sessioni lato server senza salvare credenziali in script lato client.",
+        "Schema relazionale MySQL normalizzato per collegare soci, istruttori, schede e orari."
+      ],
+      "implementation": [
+        "Password salvate tramite l'API nativa `password_hash` con salt.",
+        "Flussi di login separati tra soci e personale.",
+        "Query SQL dirette per il registro presenze e la reportistica amministrativa.",
+        "Nota cronologica: questo progetto non dispone di un repository Git pubblico da cui verificare i timestamp; da confermare manualmente rispetto alla voce esperienza `Powerline 2.0` (Ago 2023 - Mag 2024)."
+      ]
+    }
   },
   "sections": {
     "experience": {
