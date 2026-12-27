@@ -11,7 +11,7 @@ export default function LanguageSwitcher() {
     return (
       <span
         aria-hidden="true"
-        className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-sm border border-[var(--rule)] bg-[var(--surface)] px-2.5 font-mono text-xs font-medium text-[var(--ink-muted)]"
+        className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-sm border border-[var(--chrome-rule)] bg-[var(--chrome-surface)] px-2.5 font-mono text-xs font-medium text-[var(--chrome-muted)]"
       >
         EN
       </span>
@@ -40,7 +40,7 @@ export default function LanguageSwitcher() {
     <button
       type="button"
       onClick={toggleLanguage}
-      className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 font-mono text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
+      className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-sm border border-[var(--chrome-border)] bg-[var(--chrome-surface)] px-2.5 font-mono text-xs font-semibold text-[var(--chrome-ink)] transition-colors hover:bg-[var(--chrome-surface-hover)]"
       aria-label={labelText}
       title={labelText}
     >

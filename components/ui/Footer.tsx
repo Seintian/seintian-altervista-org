@@ -10,13 +10,13 @@ export default function Footer() {
   const localizedContacts = useLocalizedContacts(contacts);
 
   return (
-    <footer className="border-t border-[var(--rule)] bg-[var(--bg)]">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="border-t border-[var(--chrome-rule)] bg-[var(--chrome-bg)] text-[var(--chrome-ink)]">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="space-y-1">
-          <p className="font-mono text-xs text-[var(--ink)]">
+          <p className="font-mono text-xs font-semibold text-[var(--chrome-ink)]">
             Christian Santarelli
           </p>
-          <p className="text-xs text-[var(--ink-muted)]">
+          <p className="text-xs text-[var(--chrome-muted)]">
             {t("common.footer_note", "Turin, Italy")}
           </p>
         </div>
@@ -29,7 +29,7 @@ export default function Footer() {
                   href={contact.url}
                   target={contact.id === "email" ? undefined : "_blank"}
                   rel={contact.id === "email" ? undefined : "noopener noreferrer"}
-                  className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline sm:min-h-0"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[var(--chrome-muted)] underline-offset-4 transition-colors hover:text-[var(--chrome-ink)] hover:underline sm:min-h-0"
                 >
                   {t(contact.labelKey)}
                 </a>
@@ -38,7 +38,7 @@ export default function Footer() {
             <li>
               <Link
                 href="/privacy"
-                className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline sm:min-h-0"
+                className="inline-flex min-h-[44px] items-center text-sm text-[var(--chrome-muted)] underline-offset-4 transition-colors hover:text-[var(--chrome-ink)] hover:underline sm:min-h-0"
               >
                 {t("common.privacy", "Privacy")}
               </Link>

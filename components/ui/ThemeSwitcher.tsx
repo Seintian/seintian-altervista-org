@@ -32,7 +32,7 @@ export default function ThemeSwitcher() {
     return (
       <span
         aria-hidden="true"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink-muted)]"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--chrome-rule)] bg-[var(--chrome-surface)] text-[var(--chrome-muted)]"
       >
         <Monitor className="h-4 w-4" aria-hidden="true" />
       </span>
@@ -66,7 +66,7 @@ export default function ThemeSwitcher() {
       type="button"
       onClick={cycleTheme}
       data-theme-mode={theme ?? "system"}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--chrome-border)] bg-[var(--chrome-surface)] text-[var(--chrome-ink)] transition-colors hover:bg-[var(--chrome-surface-hover)]"
       aria-label={ariaLabel}
       title={ariaLabel}
     >

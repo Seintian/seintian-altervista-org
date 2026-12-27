@@ -32,31 +32,31 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--rule)] bg-[var(--bg)]">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--chrome-rule)] bg-[var(--chrome-bg)] text-[var(--chrome-ink)]">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-[44px] min-w-0 items-center gap-2.5 text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          className="flex min-h-[44px] min-w-0 items-center gap-2.5 text-[var(--chrome-ink)] transition-colors hover:text-[var(--chrome-muted)]"
           onClick={() => setMenuOpen(false)}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 256 256"
-            className="h-7 w-7 shrink-0 rounded-sm border border-[var(--rule)]"
+            className="h-7 w-7 shrink-0 rounded-sm border border-[var(--chrome-border)]"
             aria-hidden="true"
           >
-            <rect width="256" height="256" fill="#f7f6f2" />
+            <rect width="256" height="256" fill="#f4f6fb" />
             <text
               x="28"
               y="194"
-              fontFamily="Georgia, serif"
+              fontFamily="system-ui, sans-serif"
               fontWeight="700"
               fontSize="164"
-              fill="#1b4d7a"
+              fill="#2454cf"
             >
               S
             </text>
-            <path d="M 142 208 L 188 48 L 222 48 L 176 208 Z" fill="#17191c" />
+            <path d="M 142 208 L 188 48 L 222 48 L 176 208 Z" fill="#161a2b" />
           </svg>
           <span className="font-serif text-base font-bold tracking-tight sm:text-lg">
             <span className="sm:hidden">Seintian</span>
@@ -74,7 +74,7 @@ export default function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--chrome-muted)] underline-offset-4 transition-colors hover:text-[var(--chrome-ink)] hover:underline"
                   >
                     {t(item.key, item.fallback)}
                   </Link>
@@ -93,7 +93,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? t("common.close_menu", "Close menu") : t("common.open_menu", "Open menu")}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)] md:hidden"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-sm border border-[var(--chrome-border)] bg-[var(--chrome-surface)] px-2.5 text-sm font-medium text-[var(--chrome-ink)] transition-colors hover:bg-[var(--chrome-surface-hover)] md:hidden"
             >
               {menuOpen ? (
                 <X className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -110,15 +110,15 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label={t("common.primary_nav_label", "Primary navigation")}
-          className="border-t border-[var(--rule)] bg-[var(--surface)] md:hidden"
+          className="border-t border-[var(--chrome-rule)] bg-[var(--chrome-surface)] md:hidden"
         >
           <ul className="mx-auto flex max-w-5xl flex-col px-5 py-2 sm:px-6">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href} className="border-b border-[var(--rule)] last:border-b-0">
+              <li key={item.href} className="border-b border-[var(--chrome-rule)] last:border-b-0">
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[44px] items-center text-sm font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                  className="flex min-h-[44px] items-center text-sm font-medium text-[var(--chrome-ink)] transition-colors hover:text-[var(--chrome-muted)]"
                 >
                   {t(item.key, item.fallback)}
                 </Link>

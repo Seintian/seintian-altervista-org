@@ -69,7 +69,7 @@ export default function ProjectCard({
 
   return (
     <article
-      className={`flex h-full flex-col rounded-sm border bg-[var(--surface)] p-5 transition-colors sm:p-6 ${
+      className={`flex h-full flex-col rounded-md border bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] transition-colors sm:p-6 ${
         isHighlighted
           ? "border-[var(--accent)]"
           : isDimmed
