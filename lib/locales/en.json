@@ -1,68 +1,58 @@
 {
+  "nav": {
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education"
+  },
   "hero": {
-    "greeting": "Hello, I'm",
     "name": "Christian Santarelli",
     "role": "Computer Scientist & Systems Software Engineer",
-    "description": "Computer scientist specializing in low-level systems programming, high-performance telemetry, and distributed architectures. Currently completing my B.Sc. in Computer Science at the University of Turin, with academic research on Linux kernel observability (HPC4AI) and teaching experience in algorithms and data structures."
-  },
-  "contacts": {
-    "email": "Email Me",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "cv": "Open CV"
-  },
-  "modules": {
-    "experience": {
-      "title": "Professional & Academic Experience",
-      "description": "Software engineering and researching"
-    },
-    "projects": {
-      "title": "Featured Projects",
-      "description": "Datacenter telemetry, compilers, operating systems & system libraries."
-    },
-    "education": {
-      "title": "Education & Research",
-      "description": "BSc in Computer Science at UniTO & HPC4AI thesis research."
-    },
-    "skills": {
-      "title": "Skills Matrix",
-      "description": "Low-level systems, core CS foundations, backend & tooling."
+    "description": "I work on low-level Linux systems, telemetry pipelines, and concurrent C/Rust libraries. I am finishing my B.Sc. in Computer Science at the University of Turin, researching kernel observability for HPC4AI and tutoring algorithms and data structures.",
+    "meta": {
+      "location_label": "Location",
+      "location_value": "Turin, Italy",
+      "education_label": "Degree",
+      "education_value": "B.Sc. Computer Science, UniTO (2023-2026)",
+      "focus_label": "Focus",
+      "focus_value": "Linux systems, telemetry, IPC, compilers"
     }
   },
+  "contacts": {
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "cv": "CV (PDF)"
+  },
   "experience": {
+    "empty_state": "No experience entries match the current filter.",
     "role-tutor-theory": {
       "role": "Academic Tutor & Algorithmic Assessment Designer",
-      "company": "University of Turin - Department of Computer Science",
+      "company": "University of Turin, Department of Computer Science",
       "period": "Apr 2026 - Sep 2026",
-      "description": "Collaborated with the theory professor of the Algorithms and Data Structures course to design and develop automated grading exercises on Moodle (CodeRunner plugin). Conceived and implemented a 4-5 stage guided composite exercise requiring students to build an advanced variant of the Rabin-Karp algorithm (fixed-length multi-pattern string matching) from scratch, engineering rigorous test suites and anti-brute-force validation mechanics enforcing rolling-hash complexity invariants."
+      "description": "Worked with the theory lecturer for Algorithms and Data Structures to build automated grading exercises in Moodle (CodeRunner). Designed a 4-5 stage exercise guiding students through a fixed-length multi-pattern Rabin-Karp implementation from scratch, with test suites that reject brute-force solutions and enforce rolling-hash complexity bounds."
     },
     "role-tutor-lab": {
       "role": "Laboratory Teaching Assistant / Academic Tutor",
-      "company": "University of Turin - Department of Computer Science",
+      "company": "University of Turin, Department of Computer Science",
       "period": "Oct 2025 - Dec 2025",
-      "description": "Provided hands-on laboratory tutoring and technical assistance for the Algorithms and Data Structures course (B.Sc. in Computer Science), supporting a cohort of ~100 students alongside the tenure-track professor. Supervised practical programming sessions, conducted real-time code reviews, assisted with memory-management troubleshooting and Valgrind debugging, and guided students through empirical and asymptotic computational complexity analysis."
+      "description": "Supported lab sessions for Algorithms and Data Structures (B.Sc. in Computer Science) alongside the course professor for a cohort of about 100 students. Helped with practical C coding, live code reviews, memory debugging with Valgrind, and asymptotic complexity analysis."
     },
     "role-powerline": {
       "role": "Full-Stack Software Developer",
       "company": "Powerline 2.0 (Freelance)",
       "period": "Aug 2023 - May 2024",
-      "description": "End-to-end design and full-stack development of a dynamic web platform for a fitness center. Conducted requirements analysis, system architecture design, relational database modeling, and GDPR-compliant sensitive data handling. Developed client and administrative staff portals using PHP, MySQL, JavaScript, and Bulma CSS."
-    },
-    "role-1": {
-      "role": "Full-Stack Software Developer",
-      "company": "Powerline 2.0 (Freelance)",
-      "period": "Aug 2023 - May 2024",
-      "description": "End-to-end design and full-stack development of a dynamic web platform for a fitness center. Conducted requirements analysis, system architecture design, relational database modeling, and GDPR-compliant sensitive data handling. Developed client and administrative staff portals using PHP, MySQL, JavaScript, and Bulma CSS."
+      "description": "Designed and built a web platform for a fitness center, handling requirements gathering, relational schema design, and GDPR-aware handling of member data. Built both the public site and staff admin portal with PHP, MySQL, JavaScript, and Bulma CSS."
     }
   },
   "education": {
     "edu-1": {
-      "degree": "BSc in Computer Science (180 ECTS)",
-      "school": "University of Turin - Department of Computer Science",
+      "degree": "B.Sc. in Computer Science (180 ECTS)",
+      "school": "University of Turin, Department of Computer Science",
       "location": "Turin, Italy",
       "period": "2023 - 2026",
-      "thesis": "Bachelor's Thesis: Comprehensive Datacenter Usage and Sensor Monitoring (YATAL)",
-      "description": "High-performance real-time Linux telemetry daemon engineered in Rust for the HPC4AI supercomputing infrastructure, mitigating probe effects and clock drifts across heterogeneous datacenter nodes."
+      "thesis": "Datacenter Usage and Sensor Monitoring (YATAL)",
+      "description": "A Linux telemetry daemon written in Rust for the HPC4AI cluster, built to reduce probe overhead and handle clock drift across heterogeneous nodes."
     },
     "edu-2": {
       "degree": "High School Diploma in Scientific Studies",
@@ -72,56 +62,60 @@
     }
   },
   "certifications": [
-    "NVIDIA DLI: Data Parallelism: How to Train Deep Learning Models on Multiple GPUs (PyTorch DDP, NCCL) - 2026",
-    "Cambridge Assessment English: First Certificate in English - B2 (Grade B, Score 177 - 2022)",
-    "Training courses on occupational health and safety for student workers (D.Lgs. 81/08, 12 hours)"
+    "NVIDIA DLI: Data Parallelism: How to Train Deep Learning Models on Multiple GPUs (PyTorch DDP, NCCL), 2026",
+    "Cambridge Assessment English: First Certificate in English, B2 (Grade B, score 177), 2022",
+    "Occupational health and safety training for student workers (D.Lgs. 81/08, 12 hours)"
   ],
   "projects": {
+    "empty_state": "No projects match the current filter.",
     "proj-yatal": {
       "title": "YATAL: Linux Telemetry Daemon for HPC & AI",
-      "description": "High-performance, Linux-native telemetry daemon engineered in Rust for the HPC4AI datacenter cluster. Bridges synchronous hardware scraping with asynchronous network pipelines, featuring zero-allocation hot paths, Linux kernel `io_uring`, and temporal drift sentinels.",
-      "longDescription": "Developed as a Bachelor's Thesis project at the University of Turin for the HPC4AI supercomputing infrastructure, YATAL (Yet Another Telemetry Agent for Linux) provides safe, real-time observability for large-scale High-Performance Computing (HPC) and Artificial Intelligence infrastructure. Designed to eliminate the probe effect on scientific computing nodes, the daemon unifies disparate datacenter telemetry sources—ranging from Linux kernel PSI and RTNetlink sockets to Out-of-Band BMC Redfish APIs and industrial Modbus TCP PDUs. The project incorporates deep systems research into concurrent memory allocators (jemalloc vs mimalloc), proving that aggressive decay purging is essential to prevent permanent memory pinning in long-running daemons.",
-      "role": "Systems Software Engineer & Researcher",
+      "description": "Linux telemetry daemon in Rust for the HPC4AI cluster. Separates blocking hardware polling from async network export, with zero-allocation hot paths, `io_uring` logging, and clock-drift filtering.",
+      "longDescription": "Built as my B.Sc. thesis at the University of Turin for the HPC4AI cluster, YATAL (Yet Another Telemetry Agent for Linux) collects node metrics with low overhead on compute hosts. It pulls from Linux PSI and RTNetlink sockets, out-of-band BMC Redfish APIs, and Modbus TCP PDUs. The thesis also compares concurrent allocators (jemalloc vs mimalloc), showing why background decay purging matters to avoid long-term memory pinning in persistent daemons.",
+      "role": "Systems Software Engineer & Thesis Student",
       "duration": "Apr 2026 - Sep 2026",
       "features": [
-        "Threaded Hybrid Sync-Async Bridge decoupling blocking hardware polling from non-blocking Tokio network exporters.",
-        "Temporal Drift Sentinels resolving Out-of-Band BMC clock skews and filtering stale broker telemetry to guarantee InfluxDB integrity.",
-        "Zero-Allocation Telemetry Hot Path powered by SmallVec stack fields, structural sharing tag trees, and lock-free thread-local buffer pools.",
-        "Linux-Native `io_uring` Asynchronous File Logging with automated file size rotation and graceful fallback to Tokio async I/O.",
-        "Decentralized Compile-Time Plugin Registry utilizing the inventory crate and static linker safety hooks to eliminate configuration coupling.",
-        "Adaptive Dynamic Compression Engine scaling downstream Gzip levels (1 to 9) in real time based on exporter queue backpressure."
+        "Hybrid sync-async bridge that isolates blocking hardware reads from Tokio network exporters.",
+        "Temporal drift checks that compensate for out-of-band BMC clock skew and drop stale broker samples before writing to InfluxDB.",
+        "Zero-allocation metric hot path using SmallVec inline fields, structurally shared tag trees, and lock-free thread-local buffer pools.",
+        "Asynchronous `io_uring` file logging with size-based rotation and fallback to Tokio async file I/O.",
+        "Compile-time plugin registry via the inventory crate with linker hooks to survive dead-stripping.",
+        "Adaptive Gzip compression that adjusts levels 1 to 9 based on exporter queue backpressure."
       ],
       "theory": [
-        "Sync-Async Systems Architecture: Isolating synchronous Linux virtual filesystem reads (/proc, /sys) onto dedicated kernel worker pools to prevent reactor starvation.",
-        "Concurrent Memory Allocator Mechanics: Applying Jason Evans' 2006 jemalloc principles (tcache, 4xNcpu arenas, decay purging) to eliminate cross-thread lock contention and memory pinning.",
-        "Temporal Correctness in Distributed Systems: Aligning unsynchronized device clocks and mitigating epoch resets across heterogeneous datacenter networks.",
-        "Linker Dead-Stripping & GC Sections: Ensuring dynamic plugin registration survivability across LLVM Link-Time Optimization (LTO) compile passes."
+        "Blocking reads from `/proc` and `/sys` run on dedicated OS worker pools so they cannot stall the async reactor.",
+        "Applies jemalloc design ideas (tcache, 4xNcpu arenas, decay purging) to reduce cross-thread contention and memory pinning.",
+        "Aligns unsynchronized hardware clocks and handles epoch resets across heterogeneous datacenter nodes.",
+        "Preserves static plugin registration sections across LLVM link-time optimization (LTO) passes."
       ],
       "implementation": [
-        "Safe Rust Core Architecture: 100% safe Rust telemetry pipeline with zero raw pointer dereferencing and zero undefined behavior.",
-        "SmallVec Field Inlining: Inlining up to 8 telemetry fields directly on the stack to achieve zero heap allocation churn on high-frequency metric ticks.",
-        "`tikv-jemalloc-ctl` Integration: Runtime tuning of background purging threads (background_thread: true) to return freed transient memory back to the OS.",
-        "Kernel `io_uring` Submission Queues: Explicit `pwrite` write-offset tracking within dedicated tokio-uring worker threads for high-throughput local disk spooling."
+        "Safe Rust telemetry pipeline without raw pointer dereferences.",
+        "Inlines up to 8 metric fields on the stack with SmallVec to avoid heap churn on high-frequency ticks.",
+        "Tunes `tikv-jemalloc-ctl` background purging threads (`background_thread: true`) to return freed transient memory to the OS.",
+        "Tracks explicit `pwrite` offsets on dedicated `tokio-uring` worker threads for local disk spooling."
       ],
       "links": {
-        "thesis": "Thesis Documentation",
-        "benchmarks": "Benchmark Report"
+        "thesis": "Thesis docs",
+        "benchmarks": "Benchmark report"
       }
     },
     "details": {
       "overview": "Overview",
-      "features": "Key Features",
-      "theory": "Theory & Computer Science Foundations",
-      "implementation": "Technical Implementation & Systems Architecture",
-      "type": "Project Category",
-      "role": "Engineering Role",
+      "features": "Key features",
+      "theory": "Background & design notes",
+      "implementation": "Implementation details",
+      "type": "Category",
+      "role": "Role",
       "duration": "Timeline",
-      "technologies": "Technologies & Tooling"
+      "technologies": "Technologies",
+      "previous": "Previous project",
+      "next": "Next project",
+      "adjacent_nav": "Adjacent projects"
     },
     "categories": {
-      "core-cs": "Core Computer Science",
-      "featured": "Featured Project",
-      "web": "Commercial & Web Development"
+      "core-cs": "Core computer science",
+      "featured": "Featured project",
+      "web": "Web & freelance"
     },
     "origins": {
       "university": "University",
@@ -129,290 +123,289 @@
       "freelance": "Freelance"
     },
     "proj-gym": {
-      "title": "Gym Management System (Freelance)",
-      "description": "Bespoke management platform for a local fitness center. It features a dual-interface architecture: a public-facing website and a secure staff dashboard to manage memberships, training plans, and schedules. Built entirely with Vanilla PHP, jQuery, and Bulma CSS without heavy frameworks, utilizing Session APIs for robust cross-page authentication and custom MySQL queries for high-performance data transactions.",
-      "longDescription": "Developed as a high-performance commercial solution, this platform transitioned a local gym from manual paper-based processes to a fully digital ecosystem. Built on a Vanilla PHP architecture, the system manages high-concurrency requests for member check-ins and class scheduling without the overhead of heavy frameworks.",
-      "role": "Full-stack Developer (Freelance)",
+      "title": "Gym Management System",
+      "description": "Web application for a local fitness center, split into a public site and a staff dashboard for memberships, training plans, and schedules. Built with PHP, jQuery, Bulma CSS, and MySQL.",
+      "longDescription": "Replaced paper tracking at a local gym with a PHP and MySQL application covering check-ins, memberships, training plans, equipment inventory, and class scheduling. Uses server-side sessions without a heavy application framework.",
+      "role": "Full-Stack Developer (Freelance)",
       "duration": "2022 - 2023",
       "features": [
-        "Dual-interface architecture with a public-facing Homepage and a secure Staff Dashboard.",
-        "Bespoke Membership Management system for real-time tracking of subscriptions and attendance.",
-        "Custom administrative tools for staff to manage equipment inventory and class schedules.",
-        "Responsive design ensuring accessibility for gym members on both mobile and desktop devices."
+        "Separate public homepage and authenticated staff dashboard.",
+        "Membership tracking for active subscriptions and attendance logs.",
+        "Admin views for equipment inventory and class schedules.",
+        "Responsive layout for member and staff use on mobile and desktop."
       ],
       "theory": [
-        "Vanilla PHP Architecture: Implementation of a script-per-page model to minimize server latency and eliminate framework dependency.",
-        "State Management: Utilization of PHP Session and Cookie APIs for robust cross-page state persistence and user authentication.",
-        "Relational Database Design: Optimized MySQL schema for handling complex relationships between members, trainers, and schedules."
+        "Script-per-page PHP structure to keep hosting requirements minimal and avoid framework overhead.",
+        "Session and cookie APIs for login state across pages.",
+        "Normalized MySQL schema linking members, trainers, and class schedules."
       ],
       "implementation": [
-        "Security-First Design: Implementation of strong password protection using Salted Hashing (password_hash) to ensure data integrity.",
-        "Session-Based Authentication: Custom-built login system with granular access control separating User and Staff privileges.",
-        "SQL Optimization: Hand-crafted queries designed for maximum efficiency in generating real-time attendance reports.",
-        "Legacy Deployment: Deployed on an Apache/Linux environment (Altervista) with custom configuration for optimal PHP performance."
+        "Passwords stored with PHP's salted `password_hash` API.",
+        "Role-separated login flows for members and staff.",
+        "SQL queries written directly for attendance reporting.",
+        "Deployed on Apache/Linux shared hosting (AlterVista)."
       ]
     },
     "proj-1": {
       "title": "GreenHabits (Web Technologies)",
-      "description": "Full-stack web platform with an enterprise architecture. Implemented with a Java Spring Boot backend, React/Vite (TS) frontend, and PostgreSQL database. The infrastructure is fully containerized with Docker and includes an advanced monitoring system with Grafana and Prometheus.",
-      "longDescription": "GreenHabits is a comprehensive full-stack application designed to track and promote sustainable living habits. The platform boasts an enterprise-grade architecture with a robust backend powered by Java 25 and Spring Boot 4.0.0, exposing a complete RESTful API. The frontend is a modern Single Page Application (SPA) built with React 19, TypeScript, and Vite, utilizing React Query v5 for efficient data fetching and state management. The entire infrastructure is containerized using Docker, orchestrating services including PostgreSQL 16 for persistent data, Redis 7.0+ for caching, and a full observability stack (Prometheus, Grafana, Loki, Promtail) for real-time monitoring and log aggregation.",
-      "role": "Full-stack Developer",
-      "duration": "Sept 2025 - Jan 2026",
+      "description": "Full-stack web application built with Java Spring Boot, React/Vite (TypeScript), and PostgreSQL. Runs in Docker Compose with Prometheus, Grafana, and Loki for monitoring and logs.",
+      "longDescription": "GreenHabits tracks sustainable daily habits with a Java 25 and Spring Boot 4.0.0 REST API and a React 19, TypeScript, and Vite frontend using React Query v5. Docker Compose runs the application alongside PostgreSQL 16, Redis 7.0+, Prometheus, Grafana, Loki, and Promtail.",
+      "role": "Full-Stack Developer",
+      "duration": "Sep 2025 - Jan 2026",
       "docs": "Documentation",
       "features": [
-        "Comprehensive user activity logging and statistics tracking with an exponential level system and gamification elements.",
-        "Robust JWT-based security with token blacklisting functionality and customized security filtering.",
-        "Real-time centralized logging and application metrics visualization via Prometheus, Loki, Promtail, and Grafana.",
-        "Fully containerized deployment strategy unifying the backend, frontend, database, cache, and monitoring stack in a single Docker Compose network."
+        "Activity logging and statistics with an exponential level progression model.",
+        "JWT authentication with token blacklisting and custom Spring Security filters.",
+        "Centralized metrics and log dashboards via Prometheus, Loki, Promtail, and Grafana.",
+        "Single Docker Compose network wiring API, frontend, database, cache, and monitoring."
       ],
       "theory": [
-        "Controller-Service-Repository Pattern: Strict separation of concerns in the Spring Boot backend architecture.",
-        "Observability Driven Development: First-class integration of metrics (Prometheus) and log aggregation (Loki/Promtail) in the development lifecycle.",
-        "Relational Database Design: Complex entity relationships handling users, posts, activities, events, and challenges via JPA/Hibernate.",
-        "N+1 Query Optimization: Advanced use of LEFT JOIN FETCH and DTO projection queries to resolve performance bottlenecks in ORM data fetching."
+        "Controller-service-repository layering inside the Spring Boot backend.",
+        "Metrics and structured log aggregation wired into development rather than bolted on later.",
+        "JPA/Hibernate entity model for users, posts, activities, events, and challenges.",
+        "N+1 query fixes using `LEFT JOIN FETCH` and DTO projections."
       ],
       "implementation": [
-        "Spring Boot Actuator & Micrometer: Exposure of custom metrics and health endpoints for Prometheus scraping.",
-        "React Query (v5) & React Hook Form: Implementation of sophisticated client-side data fetching, caching strategies, and form validation.",
-        "Hibernate Query Hints: Applying fetch size hints and covering indexes (idx_activity_user_summary) to batch fetch related entities and reduce memory overhead.",
-        "Cypress E2E Testing: Exhaustive end-to-end testing scenarios ensuring critical user flows and application reliability."
+        "Spring Boot Actuator and Micrometer expose custom metrics and health checks for Prometheus.",
+        "Client-side caching and form validation with React Query v5 and React Hook Form.",
+        "Hibernate fetch-size hints and covering index `idx_activity_user_summary` to cut ORM overhead.",
+        "Cypress end-to-end tests covering primary user flows."
       ]
     },
     "proj-2": {
       "title": "School Outreach Portal (HCI)",
-      "description": "Development of a high-fidelity, accessible web portal for the Department of Computer Science (UniTo), designed to aggregate outreach activities for schools.",
-      "longDescription": "This project is a high-fidelity, fully functional web application designed for the Department of Computer Science at the University of Turin. It serves as a dedicated portal for schools (students, teachers, and principals) to explore outreach activities, labs, and orientation programs. Developed as part of the Human-Computer Interaction class, the goal was to aggregate various Public Engagement activities (like Social4School and AIRLab) into a single, highly accessible, and user-centric platform.",
+      "description": "Accessible web portal for the Department of Computer Science at UniTO that collects school outreach programs, labs, and orientation events in one place.",
+      "longDescription": "Built for the Human-Computer Interaction course at the University of Turin. Aggregates department public engagement programs such as Social4School and AIRLab into a bilingual portal aimed at students, teachers, and school principals.",
       "role": "Frontend Developer & UX Engineer",
       "duration": "Dec 2025",
       "features": [
-        "Advanced accessibility compliance, breadcrumbs, and error handling for maximum usability.",
-        "Full internationalization (i18n) support implemented to accommodate diverse users.",
-        "Native theming leveraging Bootstrap 5 variables for a maintainable and consistent design system.",
-        "Dedicated tailored views including a Master Page, Schools Page, and Events Page."
+        "Keyboard navigation, breadcrumbs, and clear error states.",
+        "Full Italian and English localization.",
+        "Consistent theming built on Bootstrap 5 CSS variables.",
+        "Dedicated views for overview, schools, and events."
       ],
       "theory": [
-        "Human-Computer Interaction Principles: Focus on user-centric design and intuitive navigation paths.",
-        "Accessibility (a11y) Standards: Ensuring the platform is usable by individuals with varying abilities.",
-        "Information Architecture: Structuring complex academic department data into digestible formats.",
-        "Responsive Web Design: Adapting UI components seamlessly across all breakpoints."
+        "Task-focused navigation informed by HCI usability principles.",
+        "Accessibility defaults for keyboard and screen-reader users.",
+        "Information architecture grouping disparate department initiatives cleanly.",
+        "Responsive layout adapting across phone, tablet, and desktop widths."
       ],
       "implementation": [
-        "React 19 & TypeScript: Building a robust, type-safe single-page application.",
-        "Vite 6.0: Utilizing a modern, rapid build tool for optimized frontend tooling.",
-        "Bootstrap 5.3: Extending native variables for a custom-branded UI without excessive CSS overrides.",
-        "GitHub Actions CI/CD: Automated deployment pipeline directly to GitHub Pages."
+        "React 19 and TypeScript SPA bundled with Vite 6.0.",
+        "Bootstrap 5.3 customized through native CSS variables instead of heavy overrides.",
+        "Automated deployment to GitHub Pages via GitHub Actions."
       ]
     },
     "proj-3": {
       "title": "WinHUD",
-      "description": "Desktop application for Windows developed in C# (.NET/WPF). Implements a customizable overlay for real-time monitoring of hardware data and system performance.",
-      "longDescription": "WinHUD is a lightweight, non-intrusive system performance overlay for Windows. It provides real-time monitoring of critical system metrics (CPU, GPU, RAM, Disk, Network) without cluttering your screen or stealing focus from your games. Designed with a \"set it and forget it\" philosophy, WinHUD automatically detects when you are gaming, adjusts its text color based on the background brightness, and stays out of your way (complete with a \"Ghost Mode\" where clicks pass entirely through its UI).",
+      "description": "Windows desktop overlay in C# (.NET/WPF) showing live CPU, GPU, RAM, disk, and network stats without stealing window focus.",
+      "longDescription": "WinHUD is a small Windows performance overlay that monitors CPU, GPU, RAM, disk, and network activity in real time. It supports a click-through ghost mode, detects Steam games to adjust visibility, and samples pixels behind the overlay to keep text readable.",
       "role": "C# / .NET Developer",
       "duration": "Jan 2026 - Feb 2026",
       "features": [
-        "Real-Time Hardware Monitoring delivering updates every second for CPU, GPU, RAM, Disk activity, and Network speed.",
-        "Gamer-Centric Design where the overlay is totally click-through, supported by Steam detection to dynamically vary visibility.",
-        "Smart Visuals using dynamic contrast processing by analyzing pixels beneath it 60 times a second, switching between Bright Green and Dark Grey.",
-        "Multi-Monitor Support via System Tray management driven by auto-saved configuration preferences."
+        "One-second polling for CPU, GPU, RAM, disk activity, and network speed.",
+        "Click-through overlay with Steam game detection to toggle visibility automatically.",
+        "Samples pixels beneath the overlay 60 times a second to switch text color between bright green and dark grey.",
+        "Multi-monitor support and persistent settings managed from the system tray."
       ],
       "theory": [
-        "Windows System Programming: Deep hooks for performance metrics retrieval and Window Manager interactions.",
-        "Image Processing: Real-time background analysis utilizing sub-second pixel readings for intelligent contrast detection.",
-        "Non-blocking UI Loops: Threading models separating heavy computational tasks off the UI update thread."
+        "Windows performance hooks and window-manager flags for non-activating overlays.",
+        "Lightweight background brightness sampling for readable contrast over varying frames.",
+        "Separates hardware polling work from the WPF UI thread."
       ],
       "implementation": [
-        "C# 10 & .NET 10: Targeting the latest platform performance with porting via VS 2022 extensions.",
-        "LibreHardwareMonitorLib: Utilization for granular hardware queries extending across GPU vendors like AMD/Intel/NVIDIA.",
-        "WPF & System.Drawing.Common: Core UI technologies combined specifically for on-screen pixel data captures.",
-        "Makefiles for CI/CD: Automating building, packaging, and release publication directly from a Git Bash terminal."
+        "C# 10 and .NET 10 WPF desktop application.",
+        "Reads CPU and AMD/Intel/NVIDIA GPU telemetry via LibreHardwareMonitorLib.",
+        "Captures on-screen pixel regions with `System.Drawing.Common`.",
+        "Build, packaging, and release tasks scripted with Makefiles from Git Bash."
       ]
     },
     "proj-4": {
       "title": "libnumakit",
-      "description": "Advanced system library written in C (built with CMake) for memory management on NUMA architectures. Includes low-level task pooling, scheduling, and memory migration logic.",
-      "longDescription": "libnumakit is a high-performance, 'batteries-included' C toolkit designed to bridge the gap between hardware topology discovery (like hwloc) and application logic on modern multi-socket NUMA systems. It provides topology-aware allocators, low-latency synchronization primitives (MCS locks), and declarative thread affinity policies. By strictly controlling memory placement and eliminating interconnect traffic during lock contention, it solves critical performance bottlenecks like false sharing and remote allocation overheads.",
-      "role": "System Software Engineer",
+      "description": "C library (CMake) for memory management and scheduling on multi-socket NUMA systems, including hugepage arenas, MCS locks, and thread pinning policies.",
+      "longDescription": "libnumakit connects hardware topology discovery (via hwloc) to application-level allocation and synchronization in C. It provides node-bound allocators, queue-based MCS spinlocks, and declarative thread affinity policies to cut false sharing and remote-node traffic.",
+      "role": "Systems Software Engineer",
       "duration": "Feb 2026",
       "features": [
-        "Local-First Memory Management offering zero-overhead bump-pointer allocation and strict node binding through hugepage-backed arenas.",
-        "Interconnect-Friendly Synchronization using queue-based MCS spinlocks that spin on local cache lines, drastically reducing UPI/xGMI traffic.",
-        "Policy-Based Thread Scheduling allowing declarative pinning (e.g., compact or scatter policies) without manual bitmask manipulation.",
-        "Modular Architecture divided into Memory (hugepages, slabs), Sched (affinity, migration), and Sync (MCS, Ticket, RWS locks) components."
+        "Local-first bump-pointer arenas backed by hugepages with explicit NUMA node binding.",
+        "Queue-based MCS spinlocks that spin on local cache lines to reduce UPI/xGMI interconnect traffic.",
+        "Declarative thread pinning policies (such as compact and scatter) without manual bitmask code.",
+        "Split into separate modules for memory (hugepages, slabs), scheduling (affinity, migration), and sync (MCS, ticket, RWS locks)."
       ],
       "theory": [
-        "NUMA Architecture: Understanding and mitigating latency overheads when accessing remote memory across CPU sockets.",
-        "Concurrency & Lock Design: Designing scalable spinlocks (MCS) that prevent thundering herds on cache coherence protocols.",
-        "Memory Management: Direct integration with Linux hugepages to reduce TLB misses during large-scale allocations."
+        "Mitigates latency penalties from remote memory accesses across CPU sockets.",
+        "Queue-based spinlocks avoid thundering-herd cache invalidation under contention.",
+        "Linux hugepages reduce TLB misses for large working sets."
       ],
       "implementation": [
-        "C / CMake: High-performance core library compiled with strict optimizations (GCC 9+ / Clang 10+).",
-        "Hardware Locality (hwloc): Internal topological discovery and hardware abstractions.",
-        "Zero-Overhead Data Structures: Lockless bump-pointer arenas ensuring O(1) allocation time."
+        "Built in C with CMake, targeting GCC 9+ and Clang 10+.",
+        "Uses `hwloc` for topology discovery and hardware abstraction.",
+        "Lockless bump-pointer arenas provide O(1) allocation."
       ]
     },
     "proj-5": {
       "title": "Formal Languages & Compilers",
-      "description": "Development from scratch of a compiler in Java. Includes the implementation of a lexical analyzer (Lexer), a top-down syntax analyzer (LL(1) Parser), semantic analysis via SDT (Syntax-Directed Translation), and generation of executable bytecode for the Java Virtual Machine (JVM).",
-      "longDescription": "This project involved the complete, from-scratch implementation of a compiler for a custom procedural language using Java. The architecture follows a classic multi-pass compiler design, starting with a custom lexical analyzer that tokenizes the input source code. Parsing is handled by a recursive descent LL(1) parser, which constructs a clear Abstract Syntax Tree (AST). Semantic analysis guarantees type safety and scoping rules via Syntax-Directed Translation techniques before finally generating valid executable Java Bytecode using the ASM library. This academic project successfully demonstrates a deep, practical understanding of language design, formal grammars, and the internal workings of the JVM. The target language features a C-like control flow (while, conditional cases) integrated with Prefix (Polish) notation for arithmetic and boolean expressions, supporting n-ary operators and statement grouping.",
-      "role": "Compiler Engineer",
+      "description": "Java compiler built from scratch: hand-coded lexer, recursive-descent LL(1) parser, syntax-directed semantic checks, and JVM bytecode generation.",
+      "longDescription": "Multi-pass compiler for a custom procedural language written in Java for university coursework. The source language mixes C-like control flow (`while`, conditionals) with prefix (Polish) notation and n-ary arithmetic and boolean operators. It runs lexical analysis, LL(1) recursive-descent parsing, semantic checks via syntax-directed translation, and emits runnable `.class` files targeting the JVM.",
+      "role": "Compiler Developer",
       "duration": "Feb 2026 - May 2026",
       "docs": "Documentation",
-      "study": "Study Materials",
+      "study": "Study notes",
       "features": [
-        "Manual implementation of a Lexical Analyzer (Lexer) using regular expressions and finite automata theory.",
-        "Construction of a Top-Down Recursive Descent Parser conforming to LL(1) grammar constraints.",
-        "Robust Semantic Analysis implementing Syntax-Directed Translation (SDT) for type checking and scope resolution.",
-        "Direct generation of verifiable Java Bytecode (.class files) utilizing the JVM instruction set architecture."
+        "Hand-written lexer grounded in regular expressions and finite automata.",
+        "Top-down recursive-descent parser following LL(1) constraints.",
+        "Syntax-directed translation (SDT) for type checking and scope resolution.",
+        "Direct generation of verifiable JVM `.class` bytecode."
       ],
       "theory": [
-        "Chomsky Hierarchy: Focus on Type-2 (Context-Free) and Type-3 (Regular) languages.",
-        "Finite Automata: Deterministic (DFA) and Nondeterministic (NFA) modeling for token recognition.",
-        "LL(1) Grammars: Formal analysis of FIRST and FOLLOW sets to ensure deterministic predictive parsing.",
-        "Syntax-Directed Translation (SDT): Coupling grammar productions with semantic actions and attribute propagation."
+        "Chomsky hierarchy focusing on Type-2 (context-free) and Type-3 (regular) languages.",
+        "DFA and NFA models for token recognition.",
+        "FIRST and FOLLOW set computation for deterministic predictive parsing.",
+        "Coupling grammar productions with semantic actions and attribute propagation."
       ],
       "implementation": [
-        "Lexical Analysis: Hand-coded scanner with lookahead and character consumption patterns.",
-        "Recursive Descent: Modular parser where each non-terminal is mapped to a Java method.",
-        "Jasmin Backend: Translation of high-level constructs into Jasmin assembly mnemonics.",
-        "Stack Machine Semantics: Management of JVM operand stack and local variable mapping during code emission."
+        "Scanner with explicit lookahead and character consumption.",
+        "One Java method per non-terminal in the recursive-descent parser.",
+        "Jasmin assembly backend emitting JVM operand-stack instructions and local-variable mappings."
       ],
       "links": {
         "grammar": "Grammar",
-        "study": "Study"
+        "study": "Study notes"
       }
     },
     "proj-6": {
       "title": "POSIX Operating Systems Simulation",
-      "description": "Complex multi-process simulation developed in C for POSIX environments. The software architecture leverages advanced IPC primitives (Message Queues, Shared Memory, and Semaphores) for secure concurrency management and node synchronization (Director, Worker, etc.).",
-      "longDescription": "This project is a comprehensive multi-process simulation framework developed as part of an Operating Systems course (A.Y. 2024-2025). The simulation models a post office service system with various interacting components: Director, Workers, Users, and Ticket Issuers. Structured with a modular architecture, the program relies on an intricate set of advanced System V IPC primitives to orchestrate flow and two-way communications. A parallel Main application provides a terminal-based UI where users can manage validation of the simulation's configuration or inspect generated logs. In terms of fault tolerance, the project autonomously handles fatal scenarios by generating detailed crash reports—containing CPU registry dumps—for robust post-mortem debugging across architectures like x86-64 and aarch64.",
-      "role": "C Developer / System Engineer",
+      "description": "Multi-process C simulation using System V IPC (message queues, shared memory, semaphores) to coordinate Director, Worker, User, and Ticket Issuer processes.",
+      "longDescription": "Developed for the Operating Systems course (A.Y. 2024-2025). Models a post office workflow with interacting Director, Worker, User, and Ticket Issuer processes coordinated through System V IPC. Includes a separate terminal UI for configuration validation and log inspection, plus signal handlers that write CPU register dumps on fatal crashes across x86-64 and aarch64.",
+      "role": "C Developer",
       "duration": "Nov 2024 - Jul 2025",
       "features": [
-        "Realistic modeling of six distinct postal services, producing real-time analytical logs or aggregated statistics at run completion.",
-        "Separated Main application with an interactive TUI utilizing libfort to dynamically manage startup properties and monitor diagnostic output.",
-        "Advanced Error Handling structure that intrinsically intercepts panic signals (SIGSEGV/SIGABRT) to produce core dump files natively listing critical CPU registers.",
-        "Centralized distributed logging driven asynchronously by dedicated Logger processes and orchestrated through custom named pipes (FIFOs)."
+        "Models six postal services with live logs and end-of-run summary statistics.",
+        "Separate terminal UI built with `libfort` to edit startup settings and inspect diagnostics.",
+        "Catches `SIGSEGV` and `SIGABRT` to produce crash reports containing CPU register dumps.",
+        "Dedicated logger processes fed asynchronously over named pipes (FIFOs)."
       ],
       "theory": [
-        "Multi-Process Architecture: An orchestrated process tree where separate client/server logic simulates business components dealing with real-time event ingestion.",
-        "Cooperative Synchronization: Detailed design against race conditions when matching wait queues to agent windows, relying systematically on System V semaphore arrays.",
-        "IPC Primitives: Instantiation of shared memory segments and message queues mapped with precise payload definitions for guaranteed bi-directional communication.",
-        "POSIX OS native signals: Handling complex asynchronous signals to orchestrate controlled interrupts across the process hierarchy and deter zombie processes."
+        "Multi-process architecture separating simulation roles into independent OS processes.",
+        "System V semaphore arrays to prevent race conditions when matching queues to service windows.",
+        "Shared memory and message queues for typed two-way IPC.",
+        "Asynchronous POSIX signal handling to shut down process trees cleanly and avoid zombies."
       ],
       "implementation": [
-        "Modular C project split into discrete Header/Source files natively compiled with structured Makefiles branching to isolated build targets.",
-        "Integration of the inih library to automatically parse and enforce constraints exposed through external INI configurations.",
-        "System V IPC Abstractions: Extensive wrapping of raw shmget, msgget, semget (and cleanup routines) to effectively broker non-blocking messaging boundaries.",
-        "Adapted log.c library extended with multi-processing guardrails offering variable terminal-colored log severities."
+        "Modular C headers and sources built into separate process targets via Makefiles.",
+        "Configuration parsing and constraint checks via `inih`.",
+        "Wrappers around `shmget`, `msgget`, `semget`, and cleanup routines.",
+        "Extended `log.c` with multi-process guards and severity-colored terminal output."
       ]
     },
     "proj-7": {
       "title": "Algorithms & Data Structures Library",
-      "description": "C library containing manual implementation of fundamental data structures and algorithms, designed for maximum efficiency. Implements Graphs, Hash Tables, Edit Distance calculation, and sorting modules, validated through rigorous unit testing (Unity framework).",
-      "longDescription": "This project is a comprehensive suite of C libraries implementing fundamental data structures and algorithms from scratch. Developed for the Algorithms and Data Structures class, the primary focus was on maximizing time and space efficiency. The project follows a strictly Test-Driven Development (TDD) approach using the Unity framework for C, ensuring extreme robustness through intensive unit testing of each module. The implemented modules range from sorting algorithms and Edit Distance calculation for auto-correction, to generic implementations of Hash Tables with chaining, and sparse Graphs with algorithms such as Breadth-First Visit (BFS).",
-      "role": "C Developer / Algorithms",
-      "duration": "Sept 2025 - Oct 2025",
+      "description": "C library implementing hash tables, sparse graphs, edit distance, and sorting from scratch, tested with the Unity C framework.",
+      "longDescription": "Coursework library suite focused on time and space efficiency in C. Built test-first with the Unity framework, covering sorting algorithms, memoized edit distance for dictionary spell-checking, generic chained hash tables, and sparse graphs with breadth-first search.",
+      "role": "C Developer",
+      "duration": "Sep 2025 - Oct 2025",
       "features": [
-        "Generic implementation (void*) in C of Hash Tables and Sparse Graphs (labeled/unlabeled, directed/undirected).",
-        "Pure TDD development using the Unity framework to ensure 100% coverage of library functionalities.",
-        "Optimized and efficient Edit Distance calculation, applied to automatic text correction against a dictionary.",
-        "Breadth-First Search (BFS) algorithm applied to a real-world dataset of distances between Italian cities (road networks)."
+        "Generic `void*` chained hash tables and sparse graphs (directed/undirected, labeled/unlabeled).",
+        "Unit tests written test-first with the Unity C framework.",
+        "Edit-distance implementation applied to dictionary-based text correction.",
+        "Breadth-first search (BFS) run on a road-distance dataset of Italian cities."
       ],
       "theory": [
-        "Complexity Analysis: Rigorous asymptotic (Big-O) evaluation of execution times and memory footprint for every implemented routine.",
-        "Design Patterns in C: Abstract interfaces and utilization of function pointers for custom hashing and comparisons to ensure polymorphism.",
-        "Dynamic Programming: Implementation of the Edit Distance problem by memoizing intermediate results to optimize performance.",
-        "Graph Theory: Computational representation via adjacency lists natively optimized for sparsely connected node topologies."
+        "Asymptotic (Big-O) analysis of time and memory cost per routine.",
+        "Polymorphism in C using opaque pointers and function pointers for hashing and comparison.",
+        "Dynamic programming with memoization for edit distance.",
+        "Adjacency-list representations suited to sparse graphs."
       ],
       "implementation": [
-        "C Engineering: Structured compilation via Makefiles, ensuring clean separation between library objects and main/test executables.",
-        "Function Pointers: Building generic structures capable of storing, hashing, and manipulating arbitrary data types abstractly.",
-        "Dynamic Memory Allocation: Meticulous manipulation of heap memory (`malloc`/`free`) with strict verification against memory leaks via Valgrind.",
-        "Unit Testing (Unity C): Production of comprehensive test suites validating all pre- and post-conditions before actual algorithm coding."
+        "Makefiles separating library objects from driver and test binaries.",
+        "Generic APIs accepting caller-provided hash and comparator callbacks.",
+        "Heap allocations (`malloc`/`free`) checked for leaks with Valgrind.",
+        "Unity unit test suites covering preconditions and postconditions."
       ]
     },
     "proj-8": {
-      "title": "HCI Anime Data Storytelling",
-      "description": "Data processing and analysis pipeline developed in Python (Pandas, Jupyter Notebooks) based on a massive dataset (+130M data points) related to the anime industry. Includes modular scripts for ETL, anomaly treatment, feature engineering, and Exploratory Data Analysis to tell a story through data.",
-      "longDescription": "This project implements an end-to-end data processing and analysis pipeline to explore and visualize a massive dataset of over 130 million data points related to the anime industry (anime, characters, actors, user interactions). Developed entirely in Python within JupyterLab, the work utilizes the uv package manager to guarantee deterministic and highly efficient dependency resolution. The core of the analysis focuses not only on compiling statistics but on true 'Data Storytelling', highlighting patterns, trends, and outliers over time to offer compelling insights to domain experts and fans alike.",
+      "title": "Anime Dataset Analysis (HCI)",
+      "description": "Python ETL and analysis pipeline (Pandas, PyArrow, Jupyter) over more than 130M rows covering anime titles, characters, voice actors, and user ratings.",
+      "longDescription": "End-to-end data pipeline built in Python and JupyterLab for an HCI data storytelling course project. Converts raw CSV files covering over 130 million records into Parquet, cleans anomalies, and produces static and geospatial charts exploring trends over time.",
       "role": "Data Analyst",
       "duration": "Dec 2025 - Feb 2026",
       "features": [
-        "Comprehensive ETL (Extract, Transform, Load) Pipeline processing raw CSV data into highly optimized Parquet format.",
-        "Deep Exploratory Data Analysis (EDA) focused on identifying narrative arcs and industry-wide temporal trends.",
-        "Advanced Static Visualization via Matplotlib and Seaborn for multi-dimensional data representation.",
-        "Geospatial Analysis utilizing Geopandas and Folium to plot interactive maps related to content origination and audience spread."
+        "ETL pipeline converting raw CSV exports into columnar Parquet files.",
+        "Exploratory analysis identifying temporal shifts and outliers across the catalog.",
+        "Multi-dimensional static plots built with Matplotlib and Seaborn.",
+        "Interactive maps built with Geopandas and Folium."
       ],
       "theory": [
-        "Data Storytelling: Structuring data-driven narratives to intuitively communicate complex quantitative insights.",
-        "High-Performance Data Storage: Transitioning from row-based (CSV) to columnar storage (Parquet) for analytical workloads.",
-        "Geospatial Topology: Principles of mapping discrete spatial data onto continuous coordinate projections.",
-        "Exploratory vs Explanatory Analysis: Shifting from open-ended data discovery to focused narrative presentation."
+        "Structuring quantitative findings into a readable narrative rather than raw chart dumps.",
+        "Columnar storage trade-offs (Parquet vs CSV) for analytical scans.",
+        "Mapping discrete regional counts onto geographic projections."
       ],
       "implementation": [
-        "Pandas with PyArrow Backend: Leveraging Arrow memory format to drastically reduce footprint and speed up aggregations on 130M+ rows.",
-        "Uv Package Management: Use of Rust-based uv for millisecond-resolution of Python virtual environments and locked dependencies.",
-        "Jupyter Workspaces: Separation of concerns across modular notebooks (01_cleaning, 02_exploration, 03_story) for reproducible research.",
-        "Local Package Architecture: Installation of the analysis source code (src/) in editable mode for clean cross-notebook imports."
+        "Pandas backed by PyArrow to lower memory use and speed up aggregations across 130M+ rows.",
+        "Dependencies locked and managed with `uv`.",
+        "Split into modular notebooks (`01_cleaning`, `02_exploration`, `03_story`) for reproducibility.",
+        "Shared helpers installed from `src/` in editable mode."
       ]
     },
     "proj-librbipc": {
       "title": "librbipc: Lock-Free Shared-Memory Ring Buffer IPC",
-      "description": "High-throughput, sub-microsecond MPMC shared-memory ring buffer IPC library in ISO C23 for Linux. Features 4-tier hybrid synchronization, 0.13% idle CPU via `futex2`, race-free crash resilience with `pidfd_open`, and 50M+ msgs/s vector batching.",
-      "longDescription": "librbipc is a zero-dependency, production-grade Inter-Process Communication (IPC) library written in ISO C23 for Linux. It implements a lock-free Multi-Producer / Multi-Consumer (MPMC) shared-memory ring buffer engineered for sub-microsecond user-space fast paths (down to 200 ns half-RTT), 0.13% idle CPU consumption via Dekker-synchronized Linux sys_futex suspension, deterministic crash recovery (`pidfd_open`), B-Queue scatter-gather vector batching (50.68M msgs/s), non-temporal cache-bypassing streaming stores (19.87 GB/s), asynchronous `eventfd`/`epoll` reactor signaling, and 1-to-N lock-free multicast publish-subscribe.",
+      "description": "Zero-dependency ISO C23 shared-memory MPMC ring buffer IPC library for Linux. Uses 4-tier hybrid waiting, 0.13% idle CPU via `futex2`, crash recovery via `pidfd_open`, and 50M+ msgs/s batching.",
+      "longDescription": "librbipc is a zero-dependency IPC library written in ISO C23 for Linux. It provides a lock-free multi-producer, multi-consumer (MPMC) shared-memory ring buffer with fast paths down to 200 ns half-RTT, 0.13% idle CPU via Dekker-synchronized `sys_futex` waiting, deterministic crash recovery (`pidfd_open`), B-Queue scatter-gather vector batching (50.68M msgs/s), non-temporal AVX2 streaming stores (19.87 GB/s), `eventfd`/`epoll` signaling, and 1-to-N multicast pub-sub.",
       "role": "Systems Software Engineer",
       "duration": "Oct 2026",
       "features": [
-        "4-Tier Hybrid Synchronization Engine: Transitions seamlessly from bounded micro-spin (48 pause/yield cycles) and Intel WAITPKG (`UMWAIT`/`UMONITOR`) / ARM64 WFET hardware monitor-wait, to Asymmetric Dekker memory barriers and vectorized Linux 5.16+ `futex2` (`sys_futex_waitv`) multi-wait.",
-        "Deterministic Race-Free Crash Resilience: Audits slot-holding peers via Linux 5.3+ `pidfd_open` and `poll`, poisoning abandoned slots (`RBIPC_SLOT_POISONED`), healing orphaned ticket holes, and enforcing time-bounded consumer leases.",
-        "B-Queue Vector Batching & SIMD Scanning: Amortizes atomic ticket claims and memory fences across contiguous slots, achieving 50.68M msgs/s accelerated by 256-bit AVX2 and ARM64 NEON sequence turn scanners.",
-        "Non-Temporal Cache-Bypassing Streaming Stores: Achieves 19.87 GB/s (+105% throughput over standard `memcpy`) on payloads ≥ 256 B via AVX2 streaming instructions (`_mm256_stream_si256`), preventing CPU cache pollution and RFO bus traffic.",
-        "Double-Mapped Virtual Memory: Utilizes `MAP_FIXED` 2x contiguous address space mirroring to allow zero-copy circular buffer wrap-around without modulo pointer arithmetic.",
-        "Multi-Topology & Reactor Integration: Supports non-blocking `eventfd` readiness signaling for `epoll`/`io_uring` event loops, 1-to-N multicast pub-sub with independent cursors, and zero-namespace `memfd_create` descriptor passing over `SCM_RIGHTS`."
+        "4-tier hybrid wait path: bounded micro-spin (48 pause/yield cycles), Intel WAITPKG (`UMWAIT`/`UMONITOR`) or ARM64 WFET hardware wait, asymmetric Dekker memory barriers, and Linux 5.16+ `futex2` (`sys_futex_waitv`).",
+        "Crash recovery without races: checks slot-holding peers with `pidfd_open` and `poll`, poisons abandoned slots (`RBIPC_SLOT_POISONED`), repairs orphaned ticket gaps, and enforces consumer leases.",
+        "B-Queue vector batching amortizes atomic ticket claims and fences across contiguous slots, reaching 50.68M msgs/s with AVX2 and ARM64 NEON turn scanners.",
+        "Non-temporal streaming stores reach 19.87 GB/s (+105% over standard `memcpy`) on payloads >= 256 B using `_mm256_stream_si256` to avoid cache pollution and RFO traffic.",
+        "Double-mapped virtual memory (`MAP_FIXED` 2x mirror) supports contiguous wrap-around reads and writes without modulo indexing.",
+        "Supports `eventfd` readiness notifications for `epoll`/`io_uring`, 1-to-N multicast with independent cursors, and `memfd_create` descriptor passing over `SCM_RIGHTS`."
       ],
       "theory": [
-        "Lock-Free Vyukov Sequence Turn Engine: 64-bit monotonic atomic ticket reservations paired with per-slot sequence verification, eliminating global CAS spin bottlenecks and ABA hazards.",
-        "Asymmetric Dekker Synchronization: Shifts memory ordering overhead off high-frequency producer commit fast paths via `sys_membarrier`, eliminating hardware `MFENCE` instructions during uncontended execution.",
-        "Progressive Feature Unlocking: Dynamically probes host CPU ISA extensions and kernel syscall capabilities (`futex2`, WAITPKG, AVX-512/AVX2, WFxT) at runtime with graceful degradation to portable POSIX baselines.",
-        "Memory Hierarchy & Cache Coherence: 64-byte aligned slot geometry enforced via C23 `static_assert` invariants, eliminating false sharing across L1/L2/L3 cache lines."
+        "Vyukov sequence-turn ring buffer using 64-bit monotonic tickets and per-slot sequence counters to avoid global CAS bottlenecks and ABA bugs.",
+        "Asymmetric Dekker synchronization moves ordering cost off the producer fast path via `sys_membarrier`, avoiding `MFENCE` when uncontended.",
+        "Runtime CPU ISA and kernel capability probing (`futex2`, WAITPKG, AVX-512/AVX2, WFxT) with fallback to portable POSIX paths.",
+        "64-byte aligned slots enforced with C23 `static_assert` invariants to prevent false sharing across cache lines."
       ],
       "implementation": [
-        "ISO C23 Standard Engineering: Compiled under `-std=c23` with strict GCC 13/14 and Clang 17/18 compatibility, ASan, TSan, and explicit GNU linker symbol versioning (`LIBRBIPC_1.0`).",
-        "Linux Kernel Futex2 Vectorization: Direct 64-bit multi-word monitoring via `sys_futex_waitv`, achieving 299 ns p50 wakeups while monitoring sequence counters and shutdown flags simultaneously.",
-        "Kernel Descriptor Sealing & CRC32C Integrity: Shared memory backed by `memfd_create` or POSIX shm sealed via `fcntl`(`F_ADD_SEALS`), protected by hardware Castagnoli CRC32C checksums.",
-        "Empirical Benchmark Validation: Thoroughly benchmarked across multi-core desktop and thermal-throttled laptop profiles against DPDK rte_ring, LMAX Disruptor, POSIX mqueue, and AF_UNIX."
+        "ISO C23 (`-std=c23`) tested under GCC 13/14 and Clang 17/18 with ASan, TSan, and explicit GNU symbol versioning (`LIBRBIPC_1.0`).",
+        "Multi-word 64-bit waiting via `sys_futex_waitv` reaching 299 ns p50 wakeups while watching sequence counters and shutdown flags together.",
+        "Shared memory backed by `memfd_create` or POSIX shm, sealed with `fcntl` (`F_ADD_SEALS`) and checked with hardware Castagnoli CRC32C.",
+        "Benchmarked on multi-core desktop and thermal-throttled laptop systems against DPDK `rte_ring`, LMAX Disruptor, POSIX `mqueue`, and `AF_UNIX`."
       ],
       "links": {
-        "readme": "Architecture Documentation",
-        "benchmarks": "Benchmark Suite"
+        "readme": "Architecture docs",
+        "benchmarks": "Benchmark suite"
       }
     },
-    "resonance_active": "Active filter:",
+    "resonance_active": "Technology filter:",
     "resonance_count": "matching projects",
     "resonance_reset": "Clear filter"
   },
   "sections": {
     "experience": {
-      "title": "Professional & Academic Experience",
-      "description": "My journey across academic teaching, systems engineering research, and commercial software development."
+      "title": "Experience",
+      "description": "Academic teaching, systems research, and freelance web development."
     },
     "projects": {
-      "title": "Featured Projects",
-      "description": "A selection of my best work spanning enterprise web apps, low-level system libraries, and academic platforms."
+      "title": "Selected Projects",
+      "description": "Systems libraries, telemetry daemons, university coursework, and freelance web software.",
+      "featured_heading": "Systems & featured work",
+      "archive_heading": "Coursework & web projects"
     },
     "education": {
       "title": "Education & Certifications",
-      "description": "My academic background and relevant certifications in Computer Science and software engineering."
+      "description": "Academic background and completed certifications."
     },
     "skills": {
-      "title": "Skills Matrix",
-      "description": "A comprehensive overview of my technical stack and core competencies across multiple domains.",
+      "title": "Technical Skills",
+      "description": "Select any technology to highlight matching projects and experience entries.",
       "categories": {
         "languages": "Languages",
         "frontend": "Frontend",
         "backend": "Backend & Cloud",
-        "core": "Core Computer Science",
-        "tools": "DevOps & Tools"
+        "core": "Core CS",
+        "tools": "Tooling"
       },
       "tiers": {
         "advanced": "Advanced",
@@ -456,16 +449,31 @@
   "common": {
     "present": "Present",
     "certifications": "Certifications",
-    "github_repo": "GitHub Repo",
-    "live_demo": "Live Demo",
-    "search_placeholder": "Filter by tag or category...",
-    "header_subtitle": "Computer Scientist & Systems Engineer",
+    "github_repo": "GitHub repository",
+    "live_demo": "Live site",
+    "source_code": "Source",
+    "read_notes": "Read project notes",
+    "read_yatal_notes": "Read YATAL project notes",
+    "search_placeholder": "Tag, title, or language",
+    "search_projects_label": "Filter projects",
+    "search_experience_label": "Filter experience",
     "loading": "Loading",
-    "thesis": "Bachelor's Thesis / Research",
-    "back_to_portfolio": "Back to Portfolio",
+    "thesis": "Bachelor's thesis",
+    "back_to_portfolio": "All projects",
     "clear_search": "Clear search",
+    "reset_filters": "Reset filters",
+    "click_to_filter": "Click to highlight matching projects and experience",
     "switch_to_en": "Switch to English",
-    "switch_to_it": "Switch to Italian"
+    "switch_to_it": "Passa all'italiano",
+    "primary_nav_label": "Primary navigation",
+    "footer_nav_label": "External links",
+    "footer_note": "Turin, Italy. Static site exported with Next.js.",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "menu": "Menu",
+    "not_found_title": "Page not found",
+    "not_found_description": "The page you requested does not exist or may have moved.",
+    "back_home": "Back to home"
   },
   "theme": {
     "light": "Light mode",
