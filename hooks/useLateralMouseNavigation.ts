@@ -5,21 +5,17 @@ import { useRouter, usePathname } from "next/navigation";
 
 const SESSION_KEY = "portfolio_internal_nav_depth";
 
-/**
- * Custom hook to enable lateral mouse button navigation (Mouse Button 4 / Back arrow,
- * and Mouse Button 5 / Forward arrow).
- *
- * Browsers and mouse drivers on Windows and Linux often fail to trigger native back
- * navigation in modern web applications. Furthermore, when a project page is accessed
- * directly or in a new tab, standard browser history has no prior entries.
- *
- * This hook:
- * 1. Intercepts Mouse Button 3 (XButton1 / Back) and Mouse Button 4 (XButton2 / Forward).
- * 2. Navigates back if previous internal history exists.
- * 3. Gracefully falls back to "/#projects" if no internal history exists on a project page,
- *    mirroring the "Back to Portfolio" arrow button.
- * 4. Debounces and guards against double navigation with native popstate events.
- */
+function hasSameOriginReferrer(): boolean {
+  if (typeof document === "undefined" || !document.referrer) return false;
+  try {
+    return new URL(document.referrer).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
+// Intercepts mouse side buttons (XButton1 back / XButton2 forward) and falls
+// back to "/#projects" when a project page is opened with no internal history.
 export function useLateralMouseNavigation() {
   const router = useRouter();
   const pathname = usePathname();
@@ -107,17 +103,10 @@ export function useLateralMouseNavigation() {
           const depth = parseInt(sessionStorage.getItem(SESSION_KEY) || "0", 10);
           hasInternalHistory = depth > 1;
         } catch {
-          // Fallback check
-          hasInternalHistory =
-            window.history.length > 1 &&
-            !!document.referrer &&
-            document.referrer.startsWith(window.location.origin);
+          hasInternalHistory = window.history.length > 1 && hasSameOriginReferrer();
         }
 
-        const sameOriginReferrer =
-          typeof document !== "undefined" &&
-          !!document.referrer &&
-          document.referrer.startsWith(window.location.origin);
+        const sameOriginReferrer = hasSameOriginReferrer();
 
         const currentPath = pathnameRef.current || window.location.pathname;
         const isSubpage = currentPath !== "/" && currentPath !== "";
