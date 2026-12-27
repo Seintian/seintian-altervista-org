@@ -18,7 +18,7 @@ No Google Fonts fetch, no runtime backend, and no client data-fetching library a
 
 - Editorial typography and layout documented in [`DESIGN.md`](DESIGN.md)
 - Separate featured systems project grid and compact coursework/web archive
-- Static per-project dossier pages (`app/[repo]/page.tsx`) with per-page `generateMetadata` and previous/next navigation
+- Static per-project dossier pages (`app/[repo]/page.tsx`) with per-page `generateMetadata`, optional grouped sub-project sections (`ProjectSubprojects.tsx`), and previous/next navigation
 - Cross-section technology filtering (`ResonanceContext`) across skills, projects, and experience
 - Client-side text filtering with explicit empty states and reset controls
 - Bilingual UI (EN/IT) with localized CV links and post-hydration language detection
@@ -36,7 +36,7 @@ app/
   privacy/              # Bilingual GDPR privacy notice (/privacy/)
   [repo]/               # Statically generated project dossier pages
 components/
-  project/              # Dossier header, content sections, spec sidebar
+  project/              # Dossier header, sub-projects, content sections, spec sidebar
   sections/             # Hero, Projects, Experience, Skills, Education
   ui/                   # Header, Footer, theme/language switchers, ContactButton
   ProjectCard.tsx       # Featured card and archive row components
