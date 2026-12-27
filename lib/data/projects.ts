@@ -15,7 +15,17 @@ export const projects: ProjectType[] = [
         isPrivateRepo: true,
         themeColor: "indigo",
         roleKey: "projects.proj-yatal.role",
-        durationKey: "projects.proj-yatal.duration"
+        durationKey: "projects.proj-yatal.duration",
+        screenshots: [
+            {
+                src: "/images/projects/yatal/cli-telemetry.webp",
+                width: 1200,
+                height: 519,
+                altKey: "projects.proj-yatal.screenshots.telemetry.alt",
+                captionKey: "projects.proj-yatal.screenshots.telemetry.caption",
+                kind: "cli"
+            }
+        ]
     },
     {
         id: "proj-librbipc",
@@ -31,6 +41,16 @@ export const projects: ProjectType[] = [
         themeColor: "cyan",
         roleKey: "projects.proj-librbipc.role",
         durationKey: "projects.proj-librbipc.duration",
+        screenshots: [
+            {
+                src: "/images/projects/librbipc/cli-bench.webp",
+                width: 1200,
+                height: 541,
+                altKey: "projects.proj-librbipc.screenshots.bench.alt",
+                captionKey: "projects.proj-librbipc.screenshots.bench.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-librbipc.links.readme",
@@ -63,6 +83,16 @@ export const projects: ProjectType[] = [
         themeColor: "slate",
         roleKey: "projects.proj-anchuan.role",
         durationKey: "projects.proj-anchuan.duration",
+        screenshots: [
+            {
+                src: "/images/projects/anchuan-sccii-linux/cli-tests.webp",
+                width: 1200,
+                height: 627,
+                altKey: "projects.proj-anchuan.screenshots.tests.alt",
+                captionKey: "projects.proj-anchuan.screenshots.tests.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-anchuan.links.protocol",
@@ -95,6 +125,16 @@ export const projects: ProjectType[] = [
         themeColor: "blue",
         roleKey: "projects.proj-privvault.role",
         durationKey: "projects.proj-privvault.duration",
+        screenshots: [
+            {
+                src: "/images/projects/privvault/cli-tests.webp",
+                width: 1200,
+                height: 800,
+                altKey: "projects.proj-privvault.screenshots.tests.alt",
+                captionKey: "projects.proj-privvault.screenshots.tests.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-privvault.links.security",
@@ -166,6 +206,16 @@ export const projects: ProjectType[] = [
         themeColor: "indigo",
         roleKey: "projects.proj-6.role",
         durationKey: "projects.proj-6.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-operating-systems-24-25/cli-tests.webp",
+                width: 1200,
+                height: 670,
+                altKey: "projects.proj-6.screenshots.tests.alt",
+                captionKey: "projects.proj-6.screenshots.tests.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-6.links.design",
@@ -212,6 +262,16 @@ export const projects: ProjectType[] = [
                 durationKey: "projects.proj-blockchain.subprojects.payment-communities.duration",
                 collaboration: "solo",
                 technologies: ["Python", "Bitcoin Script", "SegWit v0", "Pydantic", "Typer", "Docker"],
+                screenshots: [
+                    {
+                        src: "/images/projects/unito-blockchain-25-26/payment-communities-cli.webp",
+                        width: 1200,
+                        height: 778,
+                        altKey: "projects.proj-blockchain.subprojects.payment-communities.screenshots.cli.alt",
+                        captionKey: "projects.proj-blockchain.subprojects.payment-communities.screenshots.cli.caption",
+                        kind: "cli"
+                    }
+                ],
                 customLinks: [
                     {
                         labelKey: "projects.proj-blockchain.subprojects.payment-communities.docs_link",
@@ -229,6 +289,16 @@ export const projects: ProjectType[] = [
                 durationKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.duration",
                 collaboration: "solo",
                 technologies: ["Solidity", "OpenZeppelin", "Hardhat", "TypeScript", "Ethers.js", "React"],
+                screenshots: [
+                    {
+                        src: "/images/projects/unito-blockchain-25-26/crowdfunding-web.webp",
+                        width: 1280,
+                        height: 820,
+                        altKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.screenshots.web.alt",
+                        captionKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.screenshots.web.caption",
+                        kind: "web"
+                    }
+                ],
                 customLinks: [
                     {
                         labelKey: "projects.proj-blockchain.subprojects.crowdfunding-protocol.adr_link",
@@ -253,6 +323,24 @@ export const projects: ProjectType[] = [
         themeColor: "emerald",
         roleKey: "projects.proj-qday.role",
         durationKey: "projects.proj-qday.duration",
+        screenshots: [
+            {
+                src: "/images/projects/qday-aevum/cop-spoof-detection.webp",
+                width: 1280,
+                height: 825,
+                altKey: "projects.proj-qday.screenshots.web.alt",
+                captionKey: "projects.proj-qday.screenshots.web.caption",
+                kind: "web"
+            },
+            {
+                src: "/images/projects/qday-aevum/cli-hw.webp",
+                width: 1200,
+                height: 605,
+                altKey: "projects.proj-qday.screenshots.cli.alt",
+                captionKey: "projects.proj-qday.screenshots.cli.caption",
+                kind: "cli"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-qday.links.architecture",
@@ -279,7 +367,17 @@ export const projects: ProjectType[] = [
         collaboration: "group",
         themeColor: "cyan",
         roleKey: "projects.proj-7.role",
-        durationKey: "projects.proj-7.duration"
+        durationKey: "projects.proj-7.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-algorithms-and-data-structures-24-25/cli-tests.webp",
+                width: 1200,
+                height: 713,
+                altKey: "projects.proj-7.screenshots.tests.alt",
+                captionKey: "projects.proj-7.screenshots.tests.caption",
+                kind: "cli"
+            }
+        ]
     },
     {
         id: "proj-1",
@@ -295,6 +393,24 @@ export const projects: ProjectType[] = [
         themeColor: "emerald",
         roleKey: "projects.proj-1.role",
         durationKey: "projects.proj-1.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-web-technologies-25-26/greenhabits-perf.webp",
+                width: 515,
+                height: 228,
+                altKey: "projects.proj-1.screenshots.perf.alt",
+                captionKey: "projects.proj-1.screenshots.perf.caption",
+                kind: "plot"
+            },
+            {
+                src: "/images/projects/unito-web-technologies-25-26/greenhabits-ui-overview.webp",
+                width: 1280,
+                height: 487,
+                altKey: "projects.proj-1.screenshots.components.alt",
+                captionKey: "projects.proj-1.screenshots.components.caption",
+                kind: "plot"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-1.docs",
@@ -321,7 +437,17 @@ export const projects: ProjectType[] = [
         collaboration: "group",
         themeColor: "blue",
         roleKey: "projects.proj-2.role",
-        durationKey: "projects.proj-2.duration"
+        durationKey: "projects.proj-2.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-human-computer-interaction-25-26/portal-home.webp",
+                width: 1280,
+                height: 820,
+                altKey: "projects.proj-2.screenshots.portal.alt",
+                captionKey: "projects.proj-2.screenshots.portal.caption",
+                kind: "web"
+            }
+        ]
     },
     {
         id: "proj-8",
@@ -337,6 +463,24 @@ export const projects: ProjectType[] = [
         themeColor: "amber",
         roleKey: "projects.proj-8.role",
         durationKey: "projects.proj-8.duration",
+        screenshots: [
+            {
+                src: "/images/projects/unito-hci-data-analysis-25-26/eda-plot-1.webp",
+                width: 1005,
+                height: 550,
+                altKey: "projects.proj-8.screenshots.dist.alt",
+                captionKey: "projects.proj-8.screenshots.dist.caption",
+                kind: "plot"
+            },
+            {
+                src: "/images/projects/unito-hci-data-analysis-25-26/eda-plot-2.webp",
+                width: 819,
+                height: 704,
+                altKey: "projects.proj-8.screenshots.hexbin.alt",
+                captionKey: "projects.proj-8.screenshots.hexbin.caption",
+                kind: "plot"
+            }
+        ],
         customLinks: [
             {
                 labelKey: "projects.proj-8.links.report",
@@ -359,6 +503,16 @@ export const projects: ProjectType[] = [
         isPrivateRepo: true,
         themeColor: "rose",
         roleKey: "projects.proj-gym.role",
-        durationKey: "projects.proj-gym.duration"
+        durationKey: "projects.proj-gym.duration",
+        screenshots: [
+            {
+                src: "/images/projects/gym-management-system/gym-home.webp",
+                width: 1280,
+                height: 820,
+                altKey: "projects.proj-gym.screenshots.home.alt",
+                captionKey: "projects.proj-gym.screenshots.home.caption",
+                kind: "web"
+            }
+        ]
     }
 ];

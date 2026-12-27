@@ -84,7 +84,9 @@
       "technologies": "Technologies",
       "previous": "Previous project",
       "next": "Next project",
-      "adjacent_nav": "Adjacent projects"
+      "adjacent_nav": "Adjacent projects",
+      "screenshots": "Captured output & interface",
+      "enlarge_screenshot": "Enlarge screenshot"
     },
     "categories": {
       "core-cs": "Core computer science",
@@ -134,7 +136,13 @@
         "Lock-free `AtomicBool` recovery fast-path (22.39 ns median reported in v2.1.4 changelog), offloaded WAL disk spooling via `spawn_blocking`, pre-built `HttpTransport` `HeaderMap`s, and cached NVML device metadata.",
         "Security fixes through v2.1.4 (2026-11-27): serialized Redfish 401 refresh, deferred Modbus DNS resolution on reconnect, finite integer-schema bounds on `bmc_power`, permanent 4xx retry cooldown bypass, validated config reloads before teardown, and IPv6 target support.",
         "Criterion benchmark suite expanded to 61 nominal, edge, adversarial, and fan-out cases with `Throughput::Elements` and `Throughput::Bytes`, plus `jiff`/`serde_json` migrations, `cargo-deny` policy (`deny.toml`), and containerized loopback InfluxDB / opt-in systemd sandboxes."
-      ]
+      ],
+      "screenshots": {
+        "telemetry": {
+          "alt": "YATAL CLI stdout exporter output showing node_memory, node_cpu, system_stats, pressure stall information, and daemon health measurements on Linux x86_64",
+          "caption": "Isolated 3-second run with the stdout exporter emitting one sample per collected measurement (memory, CPU, system stats, PSI pressure, and internal daemon health)."
+        }
+      }
     },
     "proj-librbipc": {
       "title": "librbipc: Lock-Free Shared-Memory Ring Buffer IPC",
@@ -169,6 +177,12 @@
         "readme": "Architecture docs",
         "benchmarks": "Benchmarks",
         "profiling": "Profiling analysis"
+      },
+      "screenshots": {
+        "bench": {
+          "alt": "librbipc CLI output showing ABI v3 geometry checks, wait-free unit tests passing, and the isolated 1,000,000-iteration pthread benchmark summary",
+          "caption": "Isolated run of ABI v3 geometry checks, Nikolaev wCQ wait-free unit tests, and the 1,000,000-iteration pthread scalar exchange benchmark."
+        }
       }
     },
     "proj-anchuan": {
@@ -202,6 +216,12 @@
         "protocol": "Protocol spec",
         "architecture": "Architecture",
         "matrix": "Feature matrix"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "anchuan-sccii CLI help listing device discovery, probe, unlock, lock, and capture-parsing commands followed by 105 passed pytest results",
+          "caption": "CLI command summary (`python -m anchuan_sccii --help`) and isolated unit test run without physical USB hardware (105 passed in 1.26s)."
+        }
       }
     },
     "proj-privvault": {
@@ -233,6 +253,12 @@
       ],
       "links": {
         "security": "Security policy"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "privvault CLI help listing encrypt, decrypt, verify, passwd, rotate-recovery, recover, and status subcommands followed by 172 passed pytest results",
+          "caption": "CLI command interface (`privvault --help`) and isolated pytest suite passing 172 tests in 7.93s."
+        }
       }
     },
     "proj-4": {
@@ -321,6 +347,12 @@
       ],
       "links": {
         "design": "Design report"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "Operating Systems C simulation Unity test output ending with 51 Tests 0 Failures 0 Ignored OK",
+          "caption": "Unity unit test tail from `make test` covering configuration parsing, prime sizing, and hash table operations (51 tests, 0 failures)."
+        }
       }
     },
     "proj-3": {
@@ -358,13 +390,25 @@
           "title": "payment-communities (Bitcoin Micropayment Channels & Lightning Engine)",
           "description": "Bitcoin Layer-2 engine (Python 3.14+, `uv`, `python-bitcoinlib`, Pydantic, Typer, `httpx`, `ecdsa`, `cryptography`, Docker). Simulates and validates SegWit v0 off-chain micropayment channels (Signet/Testnet/Regtest) using `CMutableTransaction` and Bitcoin Core `VerifyScript`, implementing Poon-Dryja LN-Penalty revocation with justice sweeps, BOLT #13 Watchtower (16-byte hint), BOLT #4 Sphinx onion multi-hop routing, BOLT #3 330 sat anchor outputs with 16-block CSV and CPFP/RBF bumping, PTLCs with Schnorr adaptor signatures, Eltoo (BIP 118 `SIGHASH_ANYPREVOUT`), atomic submarine swaps with BOLT #7 liquidity ads, Dijkstra routing (`base_fee` + `fee_rate_ppm`), and JSON persistence (`.data/network_state.json`), backed by 29 `pytest` test modules.",
           "duration": "Aug 2026 - Sep 2026",
-          "docs_link": "Protocol docs"
+          "docs_link": "Protocol docs",
+          "screenshots": {
+            "cli": {
+              "alt": "payment-communities Typer CLI help listing channel, watchtower, eltoo, sphinx, PTLC, and submarine swap commands followed by 163 passed pytest results",
+              "caption": "CLI command overview (`python -m payment_communities.main --help`) and isolated pytest run (163 passed in 1.90s)."
+            }
+          }
         },
         "crowdfunding-protocol": {
           "title": "crowdfunding-protocol (All-or-Nothing Dual-ERC-20 Escrow)",
           "description": "Ethereum All-or-Nothing escrow (Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, React 18.3.1 + Vite 8.4.6 frontend). Uses the Factory-Instance pattern (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) to isolate each campaign across separate funding and reward ERC-20 tokens. Enforces 100% upfront reward collateralization (`Threshold * RewardRate / RATE_PRECISION`), strict All-or-Nothing settlement exclusivity, early withdrawal before threshold, Pull-over-Push withdrawals (`SWC-128` DoS immunity), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20`, and custom errors. Verified by 53 tests using `MockERC20`, `MockFeeToken`, and `MaliciousReentrantToken` (100% statement/function/line coverage documented in the README), plus ADRs 001-004.",
           "duration": "Aug 2026 - Oct 2026",
-          "adr_link": "Architecture ADRs"
+          "adr_link": "Architecture ADRs",
+          "screenshots": {
+            "web": {
+              "alt": "All-or-Nothing Crowdfunding React web console with summary strip, status filters, wallet prompt, and empty campaign state",
+              "caption": "Crowdfunding escrow web interface built with React 18 and Vite 8.4.6 before connecting a browser wallet."
+            }
+          }
         }
       },
       "features": [
@@ -414,6 +458,16 @@
       "links": {
         "architecture": "Architecture docs",
         "context": "Hackathon context"
+      },
+      "screenshots": {
+        "web": {
+          "alt": "AevumCoP Confirmation of Payee web interface flagging a spoofed lookalike address matching 16 hex nibbles of Alice Treasury Ltd",
+          "caption": "Live `aevum-web` interface catching a spoofed lookalike address (`poisoning_suspected`, 16 matching nibbles)."
+        },
+        "cli": {
+          "alt": "aevum-cli info and hw JSON output printing QDay Aevum Testnet chain ID 44005, tUSD8 token address, and detected host CPU cache geometry",
+          "caption": "Release binary output from `aevum-cli info && aevum-cli hw` showing testnet parameters and detected cache-line tuning."
+        }
       }
     },
     "proj-7": {
@@ -438,7 +492,13 @@
         "Per-exercise directory isolation (`ex1/`, `ex2/`, `ex3/`, `ex3-4/`) each with its own `Makefile`, `src/`, `lib/`, and `tests/` separating library objects from driver and Unity test binaries.",
         "Dynamic heap management (`malloc`/`free`) audited for leaks and invalid accesses with Valgrind.",
         "Timeline note: GitHub import happened in Sep 2025; actual team history runs from 2024-10-09 to 2025-01-18 (course template begins 2024-09-17)."
-      ]
+      ],
+      "screenshots": {
+        "tests": {
+          "alt": "Algorithms and Data Structures Unity test output showing ex1 passing 20 tests and ex3-4 passing 16 tests with 0 failures",
+          "caption": "C Unity test suites for `ex1` (20 tests, 0 failures) and `ex3-4` (16 tests, 0 failures) built and executed with GCC."
+        }
+      }
     },
     "proj-1": {
       "title": "GreenHabits (Web Technologies)",
@@ -465,6 +525,16 @@
       ],
       "links": {
         "report": "Technical report"
+      },
+      "screenshots": {
+        "perf": {
+          "alt": "Grafana panel showing GreenHabits REST API average request durations across endpoints from 4.25 ms to 106 ms",
+          "caption": "Grafana average request duration panel recorded in the repository (`docs/assets/requests_average_duration.png`)."
+        },
+        "components": {
+          "alt": "GreenHabits frontend component hierarchy diagram showing Router, Layout, AuthGuard, Public Access Zone, and feature modules",
+          "caption": "Frontend component hierarchy diagram from the project presentation (`docs/presentation/assets/UI-components-1.png`)."
+        }
       }
     },
     "proj-2": {
@@ -488,7 +558,13 @@
         "React 19.2.0, TypeScript 5.9.3, `rolldown-vite@7.2.5`, Bootstrap 5.3.8, React-Bootstrap 2.10.10, React Router 7.10.1, Framer Motion 12.23.25, and React Icons 5.5.0.",
         "State managed via React Context API; linted with ESLint flat config (`typescript-eslint` 8.46.4, React Hooks/Refresh plugins).",
         "Automated build and deployment to GitHub Pages via GitHub Actions (`https://seintian.github.io/unito-human-computer-interaction-25-26`, verified HTTP 200)."
-      ]
+      ],
+      "screenshots": {
+        "portal": {
+          "alt": "School Outreach Portal homepage displaying bilingual Computer Science for Schools hero banner, navigation bar, and action links",
+          "caption": "Live GitHub Pages homepage of the bilingual Computer Science for Schools outreach portal."
+        }
+      }
     },
     "proj-8": {
       "title": "Anime Dataset Analysis (HCI)",
@@ -514,6 +590,16 @@
       ],
       "links": {
         "report": "Project report"
+      },
+      "screenshots": {
+        "dist": {
+          "alt": "Histogram and fitted normal distribution curve of anime score ratings exported from the exploratory notebook",
+          "caption": "Score distribution with fitted normal curve exported from `solution/notebooks/02_exploration.ipynb`."
+        },
+        "hexbin": {
+          "alt": "Hexbin density plot comparing member counts against score ratings exported from the exploratory notebook",
+          "caption": "Members vs. score hexbin density plot exported from `solution/notebooks/02_exploration.ipynb`."
+        }
       }
     },
     "proj-gym": {
@@ -537,7 +623,13 @@
         "Passwords hashed using PHP's salted `password_hash` API.",
         "Role-separated login flows distinguishing members from gym staff.",
         "Direct SQL queries driving attendance logs and administrative reporting."
-      ]
+      ],
+      "screenshots": {
+        "home": {
+          "alt": "Live Powerline 2.0 fitness center homepage showing navigation menu, gym contact details, and membership pricing cards",
+          "caption": "Live public homepage hosted on AlterVista (`avid3959134.altervista.org`)."
+        }
+      }
     }
   },
   "sections": {
@@ -630,6 +722,7 @@
     "footer_note": "Turin, Italy",
     "open_menu": "Open menu",
     "close_menu": "Close menu",
+    "close": "Close",
     "menu": "Menu",
     "not_found_title": "Page not found",
     "not_found_description": "The page you requested does not exist or may have moved.",
@@ -646,7 +739,7 @@
     },
     "external_resources": {
       "title": "No third-party requests on page load",
-      "body": "This website is compiled as static HTML, CSS, JavaScript, SVG, and PDF assets served from this domain. It loads no external fonts, CDNs, scripts, analytics tools, advertising tags, social embeds, or tracking pixels. Your IP address is not sent to third parties when you open a page."
+      "body": "This website is compiled as static HTML, CSS, JavaScript, SVG, WebP, and PDF assets served from this domain. It loads no external fonts, CDNs, scripts, analytics tools, advertising tags, social embeds, or tracking pixels. Your IP address is not sent to third parties when you open a page."
     },
     "hosting_logs": {
       "title": "Server access logs",

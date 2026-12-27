@@ -84,7 +84,9 @@
       "technologies": "Tecnologie",
       "previous": "Progetto precedente",
       "next": "Progetto successivo",
-      "adjacent_nav": "Progetti adiacenti"
+      "adjacent_nav": "Progetti adiacenti",
+      "screenshots": "Output acquisiti e interfacce",
+      "enlarge_screenshot": "Ingrandisci schermata"
     },
     "categories": {
       "core-cs": "Informatica di base",
@@ -134,7 +136,13 @@
         "Fast path lock-free `AtomicBool` per il recovery (22.39 ns mediani riportati nel changelog v2.1.4), spooling WAL spostato su `spawn_blocking`, `HeaderMap` pre-costruiti per `HttpTransport` e cache dei metadati NVML.",
         "Correzioni di sicurezza fino alla v2.1.4 (2026-11-27): refresh 401 serializzato su Redfish, risoluzione DNS Modbus differita al reconnect, limiti finiti sullo schema intero `bmc_power`, salto del cooldown sui 4xx permanenti, validazione config prima del teardown e supporto IPv6.",
         "Suite di benchmark Criterion estesa a 61 casi (nominali, edge, adversarial e fan-out) con `Throughput::Elements`/`Throughput::Bytes`, migrazione a `jiff`/`serde_json`, regole `cargo-deny` (`deny.toml`) e sandbox containerizzate con InfluxDB loopback e systemd opt-in."
-      ]
+      ],
+      "screenshots": {
+        "telemetry": {
+          "alt": "Output dell'exporter stdout di YATAL con metriche node_memory, node_cpu, system_stats, pressure stall information e stato del daemon su Linux x86_64",
+          "caption": "Esecuzione isolata di 3 secondi con exporter stdout: un campione per misura raccolta (memoria, CPU, statistiche di sistema, PSI e salute interna del daemon)."
+        }
+      }
     },
     "proj-librbipc": {
       "title": "librbipc: Ring buffer IPC lock-free a memoria condivisa",
@@ -169,6 +177,12 @@
         "readme": "Architettura",
         "benchmarks": "Benchmark",
         "profiling": "Analisi profiling"
+      },
+      "screenshots": {
+        "bench": {
+          "alt": "Output CLI di librbipc con verifiche di geometria ABI v3, test wait-free superati e riepilogo del benchmark pthread isolato da 1.000.000 iterazioni",
+          "caption": "Esecuzione isolata delle verifiche ABI v3, dei test unitari Nikolaev wCQ wait-free e del benchmark pthread scalare da 1.000.000 iterazioni."
+        }
       }
     },
     "proj-anchuan": {
@@ -202,6 +216,12 @@
         "protocol": "Specifica protocollo",
         "architecture": "Architettura",
         "matrix": "Matrice funzionalità"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "Help CLI di anchuan-sccii con comandi discover, probe, unlock, lock e parse-capture seguito da 105 test pytest superati",
+          "caption": "Riepilogo comandi CLI (`python -m anchuan_sccii --help`) e suite unitaria isolata senza hardware USB collegato (105 test superati in 1.26s)."
+        }
       }
     },
     "proj-privvault": {
@@ -233,6 +253,12 @@
       ],
       "links": {
         "security": "Policy di sicurezza"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "Help CLI di privvault con comandi encrypt, decrypt, verify, passwd, rotate-recovery, recover e status seguito da 172 test pytest superati",
+          "caption": "Interfaccia comandi CLI (`privvault --help`) e suite pytest isolata con 172 test superati in 7.93s."
+        }
       }
     },
     "proj-4": {
@@ -321,6 +347,12 @@
       ],
       "links": {
         "design": "Report di progetto"
+      },
+      "screenshots": {
+        "tests": {
+          "alt": "Output Unity della simulazione C di Sistemi Operativi concluso con 51 Tests 0 Failures 0 Ignored OK",
+          "caption": "Riepilogo di `make test` (Unity) su parser di configurazione, numeri primi e operazioni hash table (51 test, 0 fallimenti)."
+        }
       }
     },
     "proj-3": {
@@ -358,13 +390,25 @@
           "title": "payment-communities (Canali di micropagamento Bitcoin e motore Lightning)",
           "description": "Motore Bitcoin Layer-2 (Python 3.14+, `uv`, `python-bitcoinlib`, Pydantic, Typer, `httpx`, `ecdsa`, `cryptography`, Docker). Simula e verifica canali off-chain SegWit v0 (Signet/Testnet/Regtest) tramite `CMutableTransaction` e `VerifyScript`, implementando revoca Poon-Dryja LN-Penalty con justice sweep, Watchtower BOLT #13 (hint 16 byte), onion routing Sphinx BOLT #4, anchor output BOLT #3 da 330 sat con CSV a 16 blocchi e CPFP/RBF, PTLC con firme adaptor Schnorr, Eltoo (BIP 118 `SIGHASH_ANYPREVOUT`), submarine swap atomici con annunci di liquidità BOLT #7, routing Dijkstra (`base_fee` + `fee_rate_ppm`) e persistenza JSON (`.data/network_state.json`), verificati da 29 moduli `pytest`.",
           "duration": "Ago 2026 - Set 2026",
-          "docs_link": "Documentazione protocollo"
+          "docs_link": "Documentazione protocollo",
+          "screenshots": {
+            "cli": {
+              "alt": "Help CLI Typer di payment-communities con comandi canali, watchtower, eltoo, sphinx, PTLC e submarine swap seguito da 163 test pytest superati",
+              "caption": "Panoramica comandi CLI (`python -m payment_communities.main --help`) e suite pytest isolata (163 test superati in 1.90s)."
+            }
+          }
         },
         "crowdfunding-protocol": {
           "title": "crowdfunding-protocol (Escrow All-or-Nothing dual-ERC-20)",
           "description": "Escrow Ethereum All-or-Nothing (Solidity 0.8.24, OpenZeppelin ^5.1.0, Hardhat ^2.22.17, Ethers.js v6, TypeScript, dApp React 18.3.1 + Vite 8.4.6). Applica il pattern Factory-Instance (`CrowdfundingFactory.sol`, `CrowdfundingCampaign.sol`) per isolare ogni campagna tra due token ERC-20 distinti (funding e reward). Impone collaterale reward anticipato al 100% (`Threshold * RewardRate / RATE_PRECISION`), esclusività All-or-Nothing, ritiro anticipato prima della soglia, pattern Pull-over-Push (immunità DoS `SWC-128`), Checks-Effects-Interactions, `ReentrancyGuard`, `SafeERC20` e custom error. Verificato da 53 test con `MockERC20`, `MockFeeToken` e `MaliciousReentrantToken` (copertura statement/function/line al 100% documentata nel README), oltre agli ADR 001-004.",
           "duration": "Ago 2026 - Ott 2026",
-          "adr_link": "ADR architetturali"
+          "adr_link": "ADR architetturali",
+          "screenshots": {
+            "web": {
+              "alt": "Console web React di crowdfunding All-or-Nothing con riepilogo, filtri stato, avviso wallet e stato iniziale vuoto",
+              "caption": "Interfaccia web di escrow crowdfunding realizzata con React 18 e Vite 8.4.6 prima della connessione del wallet."
+            }
+          }
         }
       },
       "features": [
@@ -414,6 +458,16 @@
       "links": {
         "architecture": "Architettura",
         "context": "Contesto hackathon"
+      },
+      "screenshots": {
+        "web": {
+          "alt": "Interfaccia web AevumCoP Confirmation of Payee che segnala un indirizzo sosia con 16 nibble esadecimali uguali ad Alice Treasury Ltd",
+          "caption": "Interfaccia live `aevum-web` che blocca un indirizzo sosia (`poisoning_suspected`, 16 nibble corrispondenti)."
+        },
+        "cli": {
+          "alt": "Output JSON di aevum-cli info e hw con chain ID 44005 QDay Aevum Testnet, token tUSD8 e geometria cache CPU rilevata",
+          "caption": "Output del binario release `aevum-cli info && aevum-cli hw` con parametri testnet e tuning della cache line."
+        }
       }
     },
     "proj-7": {
@@ -438,7 +492,13 @@
         "Directory separate (`ex1/`, `ex2/`, `ex3/`, `ex3-4/`), ciascuna con propri `Makefile`, `src/`, `lib/` e `tests/`.",
         "Allocazioni dinamiche (`malloc`/`free`) controllate con Valgrind contro memory leak e accessi invalidi.",
         "Nota cronologica: l'import su GitHub risale a settembre 2025; la storia reale del team va dal 2024-10-09 al 2025-01-18 (template docenti dal 2024-09-17)."
-      ]
+      ],
+      "screenshots": {
+        "tests": {
+          "alt": "Output dei test Unity di Algoritmi e Strutture Dati con ex1 (20 test superati) ed ex3-4 (16 test superati, 0 fallimenti)",
+          "caption": "Suite di test C Unity per `ex1` (20 test, 0 fallimenti) ed `ex3-4` (16 test, 0 fallimenti) compilate ed eseguite con GCC."
+        }
+      }
     },
     "proj-1": {
       "title": "GreenHabits (Tecnologie Web)",
@@ -465,6 +525,16 @@
       ],
       "links": {
         "report": "Report tecnico"
+      },
+      "screenshots": {
+        "perf": {
+          "alt": "Pannello Grafana con la durata media delle richieste REST API di GreenHabits tra 4.25 ms e 106 ms",
+          "caption": "Pannello Grafana della durata media delle richieste API salvato nel repository (`docs/assets/requests_average_duration.png`)."
+        },
+        "components": {
+          "alt": "Diagramma gerarchico dei componenti frontend GreenHabits con Router, Layout, AuthGuard, area pubblica e moduli applicativi",
+          "caption": "Diagramma della gerarchia dei componenti frontend tratto dalla presentazione del progetto (`docs/presentation/assets/UI-components-1.png`)."
+        }
       }
     },
     "proj-2": {
@@ -488,7 +558,13 @@
         "React 19.2.0, TypeScript 5.9.3, `rolldown-vite@7.2.5`, Bootstrap 5.3.8, React-Bootstrap 2.10.10, React Router 7.10.1, Framer Motion 12.23.25 e React Icons 5.5.0.",
         "Stato condiviso tramite React Context API; controlli ESLint flat config (`typescript-eslint` 8.46.4, plugin React Hooks/Refresh).",
         "Build e deploy automatizzati su GitHub Pages tramite GitHub Actions (`https://seintian.github.io/unito-human-computer-interaction-25-26`, verificato HTTP 200)."
-      ]
+      ],
+      "screenshots": {
+        "portal": {
+          "alt": "Homepage del portale bilingue Computer Science for Schools con hero banner, barra di navigazione e collegamenti principali",
+          "caption": "Homepage live pubblicata su GitHub Pages del portale di divulgazione Computer Science for Schools."
+        }
+      }
     },
     "proj-8": {
       "title": "Analisi dataset anime (HCI)",
@@ -514,6 +590,16 @@
       ],
       "links": {
         "report": "Report del progetto"
+      },
+      "screenshots": {
+        "dist": {
+          "alt": "Istogramma con curva normale stimata della distribuzione dei punteggi esportato dal notebook esplorativo",
+          "caption": "Distribuzione dei punteggi con curva normale stimata esportata da `solution/notebooks/02_exploration.ipynb`."
+        },
+        "hexbin": {
+          "alt": "Grafico hexbin di densità tra numero di utenti e punteggio medio esportato dal notebook esplorativo",
+          "caption": "Grafico di densità hexbin tra utenti e punteggio esportato da `solution/notebooks/02_exploration.ipynb`."
+        }
       }
     },
     "proj-gym": {
@@ -537,7 +623,13 @@
         "Password salvate tramite l'API nativa `password_hash` con salt.",
         "Flussi di login separati tra soci e personale.",
         "Query SQL dirette per il registro presenze e la reportistica amministrativa."
-      ]
+      ],
+      "screenshots": {
+        "home": {
+          "alt": "Homepage live del centro fitness Powerline 2.0 con menu di navigazione, contatti e schede tariffe",
+          "caption": "Homepage pubblica live ospitata su AlterVista (`avid3959134.altervista.org`)."
+        }
+      }
     }
   },
   "sections": {
@@ -630,6 +722,7 @@
     "footer_note": "Torino, Italia",
     "open_menu": "Apri menu",
     "close_menu": "Chiudi menu",
+    "close": "Chiudi",
     "menu": "Menu",
     "not_found_title": "Pagina non trovata",
     "not_found_description": "La pagina richiesta non esiste oppure è stata spostata.",
@@ -646,7 +739,7 @@
     },
     "external_resources": {
       "title": "Nessuna richiesta a terze parti al caricamento",
-      "body": "Questo sito è esportato in file statici HTML, CSS, JavaScript, SVG e PDF serviti direttamente da questo dominio. Non carica font esterni, CDN, script, analytics, annunci, embed social o pixel di tracciamento. L'indirizzo IP del visitatore non viene trasmesso a terze parti durante la navigazione."
+      "body": "Questo sito è esportato in file statici HTML, CSS, JavaScript, SVG, WebP e PDF serviti direttamente da questo dominio. Non carica font esterni, CDN, script, analytics, annunci, embed social o pixel di tracciamento. L'indirizzo IP del visitatore non viene trasmesso a terze parti durante la navigazione."
     },
     "hosting_logs": {
       "title": "Log tecnici di accesso del server",
