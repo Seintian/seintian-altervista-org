@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Christian Santarelli | Systems Software Engineer",
   description:
     "Portfolio and technical project notes by Christian Santarelli: Linux telemetry, shared-memory IPC, NUMA C libraries, compilers, and web engineering.",
+  referrer: "same-origin",
 };
 
 export default function RootLayout({

@@ -473,12 +473,51 @@
     "menu": "Menu",
     "not_found_title": "Pagina non trovata",
     "not_found_description": "La pagina richiesta non esiste oppure è stata spostata.",
-    "back_home": "Torna alla home"
+    "back_home": "Torna alla home",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Informativa sulla privacy",
+    "updated": "Ultimo aggiornamento: 2026-12-27",
+    "intro": "Informativa resa ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 per i visitatori di seintian.altervista.org.",
+    "controller": {
+      "title": "Titolare del trattamento",
+      "body": "Christian Santarelli, Torino, Italia. Contatto:"
+    },
+    "external_resources": {
+      "title": "Nessuna richiesta a terze parti al caricamento",
+      "body": "Questo sito è esportato in file statici HTML, CSS, JavaScript, SVG e PDF serviti direttamente da questo dominio. Non carica font esterni, CDN, script, analytics, annunci, embed social o pixel di tracciamento. L'indirizzo IP del visitatore non viene trasmesso a terze parti durante la navigazione."
+    },
+    "hosting_logs": {
+      "title": "Log tecnici di accesso del server",
+      "body": "Il sito è ospitato su AlterVista. Quando il browser richiede una risorsa, il server web del provider può registrare log tecnici standard (come indirizzo IP, data e ora, percorso richiesto, stato HTTP e user agent) per il funzionamento e la sicurezza del servizio, sulla base del legittimo interesse (art. 6(1)(f) GDPR). Questi log non vengono esportati, combinati, profilati o condivisi dal titolare."
+    },
+    "storage": {
+      "title": "Cookie e memoria locale del browser",
+      "body": "Questo sito non imposta alcun cookie HTTP e non scrive automaticamente dati nella memoria del browser al primo accesso. Il localStorage viene scritto solo quando l'utente seleziona esplicitamente lingua o tema, rientrando nelle preferenze tecniche strettamente necessarie (art. 5(3) Direttiva ePrivacy). Non è quindi necessario un banner di consenso. Cancellando i dati del sito dal browser i valori vengono eliminati.",
+      "col_key": "Chiave",
+      "col_type": "Archivio",
+      "col_purpose": "Finalità",
+      "col_written": "Quando viene scritta",
+      "lang_purpose": "Ricorda la lingua selezionata (italiano o inglese).",
+      "lang_written": "Solo dopo il clic su EN/IT.",
+      "theme_purpose": "Ricorda il tema chiaro, scuro o di sistema.",
+      "theme_written": "Solo dopo il clic sul pulsante tema."
+    },
+    "email_and_links": {
+      "title": "Contatti email e link esterni",
+      "body": "I messaggi inviati all'indirizzo email indicato nel sito vengono trattati esclusivamente per rispondere alla richiesta (art. 6(1)(b) e 6(1)(f) GDPR). I link verso GitHub, LinkedIn o demo esterne sono normali collegamenti attivati solo su clic; l'header Referrer-Policy: same-origin evita di inviare ai domini esterni l'URL visitato. I siti esterni applicano le proprie informative privacy."
+    },
+    "rights": {
+      "title": "Diritti dell'interessato",
+      "body": "Ai sensi degli articoli 15-22 del GDPR è possibile richiedere accesso, rettifica, cancellazione, limitazione o opposizione al trattamento dei propri dati personali (ad esempio corrispondenza email) scrivendo all'indirizzo indicato sopra. È inoltre possibile proporre reclamo al Garante per la protezione dei dati personali:"
+    }
   },
   "theme": {
     "light": "Tema chiaro",
     "system": "Tema di sistema",
-    "dark": "Tema scuro"
+    "dark": "Tema scuro",
+    "switch_to": "Passa a"
   },
   "loading": "Caricamento"
 }

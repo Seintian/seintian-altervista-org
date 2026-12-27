@@ -473,12 +473,51 @@
     "menu": "Menu",
     "not_found_title": "Page not found",
     "not_found_description": "The page you requested does not exist or may have moved.",
-    "back_home": "Back to home"
+    "back_home": "Back to home",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy Notice",
+    "updated": "Last updated: 2026-12-27",
+    "intro": "Information pursuant to Article 13 of Regulation (EU) 2016/679 (GDPR) and Italian D.Lgs. 196/2003 for visitors to seintian.altervista.org.",
+    "controller": {
+      "title": "Data controller",
+      "body": "Christian Santarelli, Turin, Italy. Contact:"
+    },
+    "external_resources": {
+      "title": "No third-party requests on page load",
+      "body": "This website is compiled as static HTML, CSS, JavaScript, SVG, and PDF assets served from this domain. It loads no external fonts, CDNs, scripts, analytics tools, advertising tags, social embeds, or tracking pixels. Your IP address is not sent to third parties when you open a page."
+    },
+    "hosting_logs": {
+      "title": "Server access logs",
+      "body": "The site is hosted on AlterVista. When your browser requests a file, the hosting provider's web server may record standard technical logs (such as IP address, timestamp, requested path, HTTP status, and user agent) to operate the service and prevent abuse, under legitimate interest (GDPR Art. 6(1)(f)). I do not export, combine, profile, or share these logs."
+    },
+    "storage": {
+      "title": "Cookies and browser storage",
+      "body": "This site sets zero HTTP cookies and runs no passive storage writes on initial page load. Browser localStorage is written only when you explicitly toggle language or theme, which falls under the technical preference exemption (ePrivacy Directive Art. 5(3)). No consent banner is required. Clearing your browser site data removes these values.",
+      "col_key": "Key",
+      "col_type": "Storage",
+      "col_purpose": "Purpose",
+      "col_written": "When written",
+      "lang_purpose": "Remembers English or Italian interface selection.",
+      "lang_written": "Only after clicking EN/IT.",
+      "theme_purpose": "Remembers light, dark, or system color mode.",
+      "theme_written": "Only after clicking the theme button."
+    },
+    "email_and_links": {
+      "title": "Email contact and external links",
+      "body": "If you send an email to the address listed on this site, your message and sender details are processed solely to reply (GDPR Art. 6(1)(b) and 6(1)(f)). Links to GitHub, LinkedIn, or external project demos are plain anchors that only connect if you click them; this site sends Referrer-Policy: same-origin so external domains never receive the path you visited. Those external services follow their own privacy notices."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "Under GDPR Articles 15 to 22, you may request access, rectification, erasure, restriction, or object to processing of personal data I hold (such as email correspondence) by writing to the controller email above. You may also lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali):"
+    }
   },
   "theme": {
     "light": "Light mode",
     "system": "System theme",
-    "dark": "Dark mode"
+    "dark": "Dark mode",
+    "switch_to": "Switch to"
   },
   "loading": "Loading"
 }

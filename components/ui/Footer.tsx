@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { contacts } from "@/lib/data/contacts";
 import { useLocalizedContacts } from "@/hooks/useLocalizedContacts";
@@ -20,7 +21,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label={t("common.footer_nav_label", "External links")}>
+        <nav aria-label={t("common.footer_nav_label", "Footer links")}>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {localizedContacts.map((contact) => (
               <li key={contact.id}>
@@ -34,6 +35,14 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                href="/privacy"
+                className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline sm:min-h-0"
+              >
+                {t("common.privacy", "Privacy")}
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

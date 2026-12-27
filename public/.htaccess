@@ -48,11 +48,15 @@ ErrorDocument 404 /404/index.html
     # Prevent clickjacking by restricting framing
     Header always set X-Frame-Options "SAMEORIGIN"
 
-    # Send strict referrer information
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Keep referrer strictly same-origin so external links never receive visited paths
+    Header always set Referrer-Policy "same-origin"
 
-    # Restrict unneeded browser hardware access
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Isolate browsing context and block cross-domain Flash/PDF policies
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+
+    # Restrict unneeded browser hardware and ad-topic APIs
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()"
 
     # Enable legacy XSS filter protection
     Header always set X-XSS-Protection "1; mode=block"
