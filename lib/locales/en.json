@@ -143,8 +143,8 @@
           "caption": "Stdout exporter samples across memory, CPU, system stats, PSI, and daemon health."
         },
         "logs": {
-          "alt": "YATAL debug logs showing factory discovery, control socket setup, and staged shutdown",
-          "caption": "Lifecycle logs with `log_level: \"debug\"` (factory discovery, control socket, and shutdown)."
+          "alt": "YATAL debug startup logs through Unix control socket binding",
+          "caption": "Startup logs with `log_level: \"debug\"` through Unix control socket binding."
         }
       }
     },
