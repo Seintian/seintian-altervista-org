@@ -2,7 +2,6 @@
 
 import { useTranslation } from "react-i18next";
 import { useIsMounted } from "@/hooks/useIsMounted";
-import { languageDetector } from "@/lib/i18n";
 
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
@@ -26,7 +25,8 @@ export default function LanguageSwitcher() {
     const nextLang = isIt ? "en" : "it";
     i18n.changeLanguage(nextLang);
     try {
-      languageDetector.cacheUserLanguage(nextLang);
+      // Persist only in localStorage after an explicit user click (no cookies).
+      localStorage.setItem("i18nextLng", nextLang);
     } catch {
       // Storage may be blocked in strict browsing contexts.
     }

@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
-const SESSION_KEY = "portfolio_internal_nav_depth";
-
 function hasSameOriginReferrer(): boolean {
   if (typeof document === "undefined" || !document.referrer) return false;
   try {
@@ -16,6 +14,7 @@ function hasSameOriginReferrer(): boolean {
 
 // Intercepts mouse side buttons (XButton1 back / XButton2 forward) and falls
 // back to "/#projects" when a project page is opened with no internal history.
+// Tracks depth in memory so no passive browser storage is written on load.
 export function useLateralMouseNavigation() {
   const router = useRouter();
   const pathname = usePathname();
@@ -23,30 +22,20 @@ export function useLateralMouseNavigation() {
   const pathnameRef = useRef(pathname);
   const routerRef = useRef(router);
   const prevPathnameRef = useRef<string | null>(null);
+  const navDepthRef = useRef(1);
 
   useEffect(() => {
     pathnameRef.current = pathname;
     routerRef.current = router;
   }, [pathname, router]);
 
-  // Track session internal navigation depth
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    try {
-      if (prevPathnameRef.current === null) {
-        prevPathnameRef.current = pathname;
-        const depth = parseInt(sessionStorage.getItem(SESSION_KEY) || "0", 10);
-        if (depth === 0) {
-          sessionStorage.setItem(SESSION_KEY, "1");
-        }
-      } else if (prevPathnameRef.current !== pathname) {
-        prevPathnameRef.current = pathname;
-        const depth = parseInt(sessionStorage.getItem(SESSION_KEY) || "1", 10);
-        sessionStorage.setItem(SESSION_KEY, String(depth + 1));
-      }
-    } catch {
-      // Safe fallback if sessionStorage is inaccessible
+    if (prevPathnameRef.current === null) {
+      prevPathnameRef.current = pathname;
+      navDepthRef.current = 1;
+    } else if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      navDepthRef.current += 1;
     }
   }, [pathname]);
 
@@ -58,18 +47,12 @@ export function useLateralMouseNavigation() {
 
     const onPopState = () => {
       lastPopstateTime = Date.now();
-      try {
-        const currentDepth = parseInt(sessionStorage.getItem(SESSION_KEY) || "1", 10);
-        if (currentDepth > 1) {
-          sessionStorage.setItem(SESSION_KEY, String(currentDepth - 1));
-        }
-      } catch {
-        // Safe fallback
+      if (navDepthRef.current > 1) {
+        navDepthRef.current -= 1;
       }
     };
 
     const handleMouseDown = (e: MouseEvent) => {
-      // 3 = Mouse Back (XButton1), 4 = Mouse Forward (XButton2)
       if (e.button === 3 || e.button === 4) {
         e.preventDefault();
       }
@@ -83,44 +66,26 @@ export function useLateralMouseNavigation() {
 
     const handleMouseUp = (e: MouseEvent) => {
       if (e.button !== 3 && e.button !== 4) return;
-
       e.preventDefault();
 
       const now = Date.now();
-
-      // Debounce rapid clicks within 350ms
-      if (now - lastNavTime < 350) return;
-
-      // If native popstate fired immediately prior (< 300ms), avoid duplicate back
-      if (now - lastPopstateTime < 300) return;
-
+      if (now - lastNavTime < 350 || now - lastPopstateTime < 300) return;
       lastNavTime = now;
 
       if (e.button === 3) {
-        // Lateral Back Button
-        let hasInternalHistory = false;
-        try {
-          const depth = parseInt(sessionStorage.getItem(SESSION_KEY) || "0", 10);
-          hasInternalHistory = depth > 1;
-        } catch {
-          hasInternalHistory = window.history.length > 1 && hasSameOriginReferrer();
-        }
-
+        const hasInternalHistory = navDepthRef.current > 1;
         const sameOriginReferrer = hasSameOriginReferrer();
-
         const currentPath = pathnameRef.current || window.location.pathname;
         const isSubpage = currentPath !== "/" && currentPath !== "";
 
         if (hasInternalHistory || (window.history.length > 1 && sameOriginReferrer)) {
           routerRef.current.back();
         } else if (isSubpage) {
-          // If on a project page with no in-session history, return to portfolio projects
           routerRef.current.push("/#projects");
         } else if (window.history.length > 1) {
           routerRef.current.back();
         }
       } else if (e.button === 4) {
-        // Lateral Forward Button
         routerRef.current.forward();
       }
     };

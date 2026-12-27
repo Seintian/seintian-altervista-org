@@ -17,9 +17,10 @@ export default function Providers({ children }: { children: ReactNode }) {
     };
 
     updateDocumentLang(i18n.language || "en");
+    i18n.on("languageChanged", updateDocumentLang);
 
-    // Post-hydration language detection using i18next-browser-languagedetector
-    // Runs after React hydration completes to prevent server-client HTML mismatch
+    // Detect language after hydration to prevent SSG/client markup mismatch.
+    // Do not persist automatically; only explicit toggle clicks write localStorage.
     try {
       const detected = languageDetector.detect();
       const rawLang = Array.isArray(detected) ? detected[0] : detected;
@@ -28,14 +29,11 @@ export default function Providers({ children }: { children: ReactNode }) {
         if (target !== i18n.language) {
           i18n.changeLanguage(target);
         }
-        // Cache user language via official detector caching logic
-        languageDetector.cacheUserLanguage(target);
       }
     } catch {
-      // Safe fallback for restricted storage / security exceptions
+      // Safe fallback when browser storage is restricted.
     }
 
-    i18n.on("languageChanged", updateDocumentLang);
     return () => {
       i18n.off("languageChanged", updateDocumentLang);
     };
@@ -43,9 +41,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <ResonanceProvider>
-        {children}
-      </ResonanceProvider>
+      <ResonanceProvider>{children}</ResonanceProvider>
     </ThemeProvider>
   );
 }

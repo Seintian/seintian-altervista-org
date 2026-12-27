@@ -16,18 +16,18 @@ if (!i18n.isInitialized) {
         en: { translation: enLocales },
         it: { translation: itLocales },
       },
-      lng: "en", // Fixed deterministic base language for static SSG HTML pre-rendering
+      lng: "en", // Fixed base language for static SSG HTML output.
       fallbackLng: "en",
       defaultNS: "translation",
       interpolation: {
         escapeValue: false,
       },
+      // Avoid setting cookies or writing localStorage on passive page load.
       detection: {
-        order: ["querystring", "cookie", "localStorage", "navigator", "htmlTag"],
+        order: ["querystring", "localStorage", "navigator", "htmlTag"],
         lookupQuerystring: "lng",
-        lookupCookie: "i18next",
         lookupLocalStorage: "i18nextLng",
-        caches: ["localStorage", "cookie"],
+        caches: [],
       },
     });
 }
