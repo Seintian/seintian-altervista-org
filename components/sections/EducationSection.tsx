@@ -3,23 +3,31 @@ import { useTranslation } from "react-i18next";
 import { EducationItem } from "@/types/portfolio";
 
 interface EducationSectionProps {
-    education?: EducationItem[];
-    certifications?: string[];
+  education?: EducationItem[];
+  certifications?: string[];
 }
 
 export default function EducationSection({ education, certifications }: EducationSectionProps) {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    return (
-        <section id="education" className="border-t border-slate-200 dark:border-slate-800 pt-24 pb-24 scroll-mt-12 transition-colors duration-300">
-            <div className="mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4 transition-colors duration-300">{t("sections.education.title")}</h2>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl transition-colors duration-300">
-                    {t("sections.education.description")}
-                </p>
-            </div>
+  return (
+    <section
+      id="education"
+      className="scroll-mt-20 border-t border-[var(--rule)] py-12 md:py-16"
+    >
+      <div className="mb-8 max-w-2xl">
+        <p className="mb-2 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+          04
+        </p>
+        <h2 className="mb-2 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight text-[var(--ink)]">
+          {t("sections.education.title")}
+        </h2>
+        <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          {t("sections.education.description")}
+        </p>
+      </div>
 
-            <EducationTimeline education={education} certifications={certifications} />
-        </section>
-    );
+      <EducationTimeline education={education} certifications={certifications} />
+    </section>
+  );
 }

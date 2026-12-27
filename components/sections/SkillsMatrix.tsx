@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { Code2, Layout, Server, Cpu, Wrench, Award, Shield, Zap } from "lucide-react";
 import { SkillsMatrix as SkillsMatrixType, SkillTier } from "@/types/portfolio";
 import { useResonance, isTechMatch } from "@/lib/context/ResonanceContext";
 
@@ -9,28 +8,17 @@ interface SkillsMatrixProps {
   skills?: SkillsMatrixType;
 }
 
-const iconMap = {
-  languages: Code2,
-  frontend: Layout,
-  backend: Server,
-  core: Cpu,
-  tools: Wrench,
+const TIER_ABBR: Record<SkillTier, string> = {
+  advanced: "3/3",
+  proficient: "2/3",
+  familiar: "1/3",
 };
 
-const tierConfig = {
-  advanced: {
-    icon: Award,
-    style: "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border-blue-100 dark:border-blue-800",
-  },
-  proficient: {
-    icon: Shield,
-    style: "bg-slate-50 text-slate-600 dark:bg-slate-800/50 dark:text-slate-400 border-slate-100 dark:border-slate-700",
-  },
-  familiar: {
-    icon: Zap,
-    style: "bg-slate-50/50 text-slate-500 dark:bg-slate-900/30 dark:text-slate-500 border-slate-100/50 dark:border-slate-800",
-  }
-};
+function getTier(level: number): SkillTier {
+  if (level > 70) return "advanced";
+  if (level > 50) return "proficient";
+  return "familiar";
+}
 
 export default function SkillsMatrix({ skills }: SkillsMatrixProps) {
   const { t } = useTranslation();
@@ -41,50 +29,53 @@ export default function SkillsMatrix({ skills }: SkillsMatrixProps) {
   const categories = Object.keys(skills) as Array<keyof SkillsMatrixType>;
 
   return (
-    <section id="skills" className="border-t border-slate-200 dark:border-slate-800 pt-24 pb-24 scroll-mt-12 transition-colors duration-300">
-      <div className="mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4 transition-colors duration-300">
-          {t("sections.skills.title")}
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl transition-colors duration-300">
-          {t("sections.skills.description")}
+    <section
+      id="skills"
+      className="scroll-mt-20 border-t border-[var(--rule)] py-12 md:py-16"
+    >
+      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="mb-2 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+            03
+          </p>
+          <h2 className="mb-2 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight text-[var(--ink)]">
+            {t("sections.skills.title")}
+          </h2>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+            {t("sections.skills.description")}
+          </p>
+        </div>
+
+        <p className="font-mono text-xs text-[var(--ink-muted)]">
+          3/3 {t("sections.skills.tiers.advanced")} · 2/3{" "}
+          {t("sections.skills.tiers.proficient")} · 1/3{" "}
+          {t("sections.skills.tiers.familiar")}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
         {categories.map((category) => {
-          const Icon = iconMap[category];
-          const categorySkills = skills[category];
+          const categorySkills = skills[category].filter((skill) => skill.level > 30);
 
           return (
             <div
               key={category}
-              className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-lg dark:hover:shadow-blue-900/20 transition-all duration-300 group"
+              className="grid grid-cols-1 gap-4 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-blue-50 dark:bg-blue-900/30 rounded-2xl text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                  {t(`sections.skills.categories.${category}`)}
-                </h3>
-              </div>
+              <h3 className="font-mono text-xs font-medium text-[var(--ink-muted)] md:col-span-3">
+                {t(`sections.skills.categories.${category}`)}
+              </h3>
 
-              <div className="grid grid-cols-1 gap-2">
+              <div className="flex flex-wrap gap-2 md:col-span-9">
                 {categorySkills.map((skill) => {
-                  const level = skill.level;
-                  if (level <= 30) return null;
-
-                  let tier: SkillTier = "familiar";
-                  if (level > 70) tier = "advanced";
-                  else if (level > 50) tier = "proficient";
-                  else if (level > 30) tier = "familiar";
-
-                  const config = tierConfig[tier];
-                  const TierIcon = config.icon;
-
-                  const isMatch = isTechMatch(skill.name, activeTech || "") || isTechMatch(skill.id, activeTech || "");
-                  const isPinned = selectedTech !== null && (isTechMatch(skill.name, selectedTech) || isTechMatch(skill.id, selectedTech));
+                  const tier = getTier(skill.level);
+                  const isMatch =
+                    isTechMatch(skill.name, activeTech || "") ||
+                    isTechMatch(skill.id, activeTech || "");
+                  const isPinned =
+                    selectedTech !== null &&
+                    (isTechMatch(skill.name, selectedTech) ||
+                      isTechMatch(skill.id, selectedTech));
 
                   return (
                     <button
@@ -93,25 +84,26 @@ export default function SkillsMatrix({ skills }: SkillsMatrixProps) {
                       onClick={() => toggleSelectedTech(skill.name)}
                       onMouseEnter={() => setHoveredTech(skill.name)}
                       onMouseLeave={() => setHoveredTech(null)}
-                      className={`w-full flex items-start justify-between p-3 rounded-2xl border transition-all duration-200 cursor-pointer text-left group/skill ${
-                        isMatch
-                          ? "bg-blue-50 dark:bg-blue-900/40 border-blue-400 dark:border-blue-600 scale-[1.02] shadow-sm"
-                          : isPinned
-                          ? "bg-blue-50 dark:bg-blue-900/30 border-blue-300 dark:border-blue-700"
-                          : "border-transparent hover:border-slate-100 dark:hover:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/30"
+                      aria-pressed={isPinned}
+                      title={`${t(`sections.skills.tiers.${tier}`)} - ${t("common.click_to_filter", "Click to highlight matching projects and experience")}`}
+                      className={`inline-flex min-h-[38px] items-center gap-2 rounded-sm border px-3 py-1.5 text-sm transition-colors ${
+                        isMatch || isPinned
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
+                          : "border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
                       }`}
-                      title={`${t(`sections.skills.tiers.${tier}`)} - Click to filter portfolio`}
                     >
-                      <span className={`font-medium transition-colors leading-7 ${
-                        isMatch
-                          ? "text-blue-600 dark:text-blue-400 font-semibold"
-                          : "text-slate-700 dark:text-slate-300 group-hover/skill:text-blue-600 dark:group-hover/skill:text-blue-400"
-                      }`}>
+                      <span className={tier === "advanced" ? "font-semibold" : "font-normal"}>
                         {t(`sections.skills.items.${skill.id}`, skill.name)}
                       </span>
-                      <div className={`shrink-0 flex items-center justify-center w-7 h-7 rounded-lg border ${config.style} transition-all duration-200 group-hover/skill:scale-110`}>
-                        <TierIcon className="w-4 h-4" />
-                      </div>
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          isMatch || isPinned
+                            ? "text-[var(--accent-ink)]"
+                            : "text-[var(--ink-muted)]"
+                        }`}
+                      >
+                        {TIER_ABBR[tier]}
+                      </span>
                     </button>
                   );
                 })}

@@ -15,23 +15,19 @@ export default function Hero({ contacts }: HeroProps) {
   const localizedContacts = useLocalizedContacts(contacts);
 
   return (
-    <section className="mb-20 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-in-out">
-      <div className="max-w-3xl">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 mb-5 transition-colors duration-300">
-          {t("hero.greeting")}{" "}
-          <span className="text-blue-600 dark:text-blue-400">
-            {t("hero.name")}
-          </span>
-          .
-        </h1>
-        <h2 className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-5 transition-colors duration-300">
+    <section className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-12 md:items-end md:gap-10 md:pb-16">
+      <div className="md:col-span-8">
+        <p className="mb-3 font-mono text-xs text-[var(--ink-muted)]">
           {t("hero.role")}
-        </h2>
-        <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed mb-8 transition-colors duration-300">
+        </p>
+        <h1 className="mb-5 font-serif text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]">
+          {t("hero.name")}
+        </h1>
+        <p className="mb-8 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
           {formatCodeSpans(t("hero.description"))}
         </p>
 
-        <div className="flex flex-wrap gap-4 min-h-[48px]">
+        <div className="flex flex-wrap gap-3">
           {localizedContacts.map((contact) => (
             <ContactButton
               key={contact.id}
@@ -43,6 +39,33 @@ export default function Hero({ contacts }: HeroProps) {
           ))}
         </div>
       </div>
+
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--rule)] pt-5 text-sm md:col-span-4 md:grid-cols-1 md:border-l md:border-t-0 md:pl-7 md:pt-1">
+        <div>
+          <dt className="font-mono text-xs text-[var(--ink-muted)]">
+            {t("hero.meta.location_label", "Location")}
+          </dt>
+          <dd className="mt-0.5 text-[var(--ink)]">
+            {t("hero.meta.location_value", "Turin, Italy")}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-mono text-xs text-[var(--ink-muted)]">
+            {t("hero.meta.education_label", "Degree")}
+          </dt>
+          <dd className="mt-0.5 text-[var(--ink)]">
+            {t("hero.meta.education_value", "B.Sc. Computer Science, UniTO (2023-2026)")}
+          </dd>
+        </div>
+        <div className="col-span-2 md:col-span-1">
+          <dt className="font-mono text-xs text-[var(--ink-muted)]">
+            {t("hero.meta.focus_label", "Focus")}
+          </dt>
+          <dd className="mt-0.5 text-[var(--ink)]">
+            {t("hero.meta.focus_value", "Linux systems, telemetry, IPC, compilers")}
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }

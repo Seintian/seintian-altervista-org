@@ -3,7 +3,7 @@
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { ExperienceItem } from "@/types/portfolio";
 
 interface ExperienceSectionProps {
@@ -20,57 +20,90 @@ export default function ExperienceSection({ experience }: ExperienceSectionProps
     .toLowerCase()
     .trim();
 
-  const filteredExperience = experience?.filter((item) => {
-    if (!sanitizedQuery) return true;
+  const filteredExperience =
+    experience?.filter((item) => {
+      if (!sanitizedQuery) return true;
 
-    const role = t(item.roleKey).toLowerCase();
-    const company = t(item.companyKey).toLowerCase();
-    const description = t(item.descriptionKey).toLowerCase();
-    const technologies = item.technologies.map((tech) => tech.toLowerCase());
+      const role = t(item.roleKey).toLowerCase();
+      const company = t(item.companyKey).toLowerCase();
+      const description = t(item.descriptionKey).toLowerCase();
+      const technologies = item.technologies.map((tech) => tech.toLowerCase());
 
-    return (
-      role.includes(sanitizedQuery) ||
-      company.includes(sanitizedQuery) ||
-      description.includes(sanitizedQuery) ||
-      technologies.some((tech) => tech.includes(sanitizedQuery))
-    );
-  });
+      return (
+        role.includes(sanitizedQuery) ||
+        company.includes(sanitizedQuery) ||
+        description.includes(sanitizedQuery) ||
+        technologies.some((tech) => tech.includes(sanitizedQuery))
+      );
+    }) ?? [];
 
   return (
-    <section id="experience" className="border-t border-slate-200 dark:border-slate-800 pt-24 pb-24 scroll-mt-12 transition-colors duration-300">
-      <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="flex-1">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4 transition-colors duration-300">{t("sections.experience.title")}</h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl transition-colors duration-300">
+    <section
+      id="experience"
+      className="scroll-mt-20 border-t border-[var(--rule)] py-12 md:py-16"
+    >
+      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="mb-2 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+            02
+          </p>
+          <h2 className="mb-2 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight text-[var(--ink)]">
+            {t("sections.experience.title")}
+          </h2>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
             {t("sections.experience.description")}
           </p>
         </div>
 
-        <div className="relative w-full md:w-72 group">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Search className="h-5 w-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+        <div className="w-full shrink-0 md:w-64 lg:w-72">
+          <label
+            htmlFor="experience-search"
+            className="mb-1.5 block font-mono text-xs text-[var(--ink-muted)]"
+          >
+            {t("common.search_experience_label", "Filter experience")}
+          </label>
+          <div className="relative">
+            <input
+              id="experience-search"
+              type="search"
+              maxLength={100}
+              className={`block min-h-[44px] w-full rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] pl-3 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] ${
+                searchQuery ? "pr-11" : "pr-3"
+              }`}
+              placeholder={t("common.search_placeholder")}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute inset-y-0 right-0 inline-flex h-full w-11 items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                aria-label={t("common.clear_search", "Clear search")}
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
-          <input
-            type="text"
-            maxLength={100}
-            className="block w-full pl-10 pr-10 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-            placeholder={t("common.search_placeholder")}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery("")}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
-              aria-label={t("common.clear_search", "Clear search")}
-            >
-              <X className="h-5 w-5" />
-            </button>
-          )}
         </div>
       </div>
 
-      <ExperienceTimeline experience={filteredExperience} />
+      {filteredExperience.length === 0 ? (
+        <div className="rounded-sm border border-[var(--rule)] bg-[var(--surface)] px-5 py-8 text-sm">
+          <p className="mb-4 text-[var(--ink)]">
+            {t("experience.empty_state", "No experience entries match the current search query.")}
+          </p>
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            className="inline-flex min-h-[44px] items-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface-muted)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg)]"
+          >
+            {t("common.clear_search", "Clear search")}
+          </button>
+        </div>
+      ) : (
+        <ExperienceTimeline experience={filteredExperience} />
+      )}
     </section>
   );
 }

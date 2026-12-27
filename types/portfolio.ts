@@ -80,18 +80,8 @@ export interface ContactItem {
     };
 }
 
-export interface BentoModule {
-    id: string;
-    titleKey: string;
-    descriptionKey: string;
-    href: string;
-    colSpan: string;
-    rowSpan: string;
-}
-
 export interface SiteData {
     contacts: ContactItem[];
-    modules: BentoModule[];
     skills: SkillsMatrix;
     experience: ExperienceItem[];
     education: EducationItem[];
